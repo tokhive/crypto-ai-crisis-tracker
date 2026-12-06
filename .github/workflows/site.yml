@@ -1,64 +1,29 @@
-name: Update and deploy
+name: Deploy to GitHub Pages
 
 on:
-  schedule:
-    - cron: "39 0 * * *"   # 08:39 Singapore time (00:39 UTC) every day
-  workflow_dispatch:
-    inputs:
-      skip_update:
-        description: "Only redeploy the site, skip the Claude update"
-        type: boolean
-        default: false
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
 concurrency:
-  group: site
+  group: pages
   cancel-in-progress: false
 
 jobs:
-  update:
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.skip_update)
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -r scripts/requirements.txt
-      - name: Ask Claude for new developments
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scripts/update.py
-      - name: Commit if anything changed
-        run: |
-          if git diff --quiet -- data/events.json; then
-            echo "No new developments, nothing to commit."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add data/events.json
-          git commit -m "Daily update $(TZ=Asia/Singapore date +%F)"
-          git push
-
   deploy:
-    needs: update
-    if: always() && needs.update.result != 'failure' && needs.update.result != 'cancelled'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-        with:
-          ref: main   # pick up the commit the update job just pushed
+      - name: Check data file is valid JSON
+        run: python3 -c "import json; json.load(open('data/events.json', encoding='utf-8'))"
       - name: Collect site files
         run: |
           mkdir _site
