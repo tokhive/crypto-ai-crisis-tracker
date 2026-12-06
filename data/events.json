@@ -1,0 +1,553 @@
+{
+ "updated": "2026-12-06",
+ "status": {
+  "lvl": {
+   "en": "Elevated",
+   "zh": "警戒"
+  },
+  "text": {
+   "en": "No practical break or theft shown. Affected algorithms still undisclosed; official advice is to migrate to post-quantum cryptography now.",
+   "zh": "尚无实际攻破或被盗的证据。受影响算法仍未公开；官方建议立即开始迁移到后量子密码。"
+  }
+ },
+ "sources": {
+  "fo": {
+   "name": "Fortune",
+   "url": "https://fortune.com/2026/12/03/amazon-apple-openai-anthropic-and-other-top-ai-and-tech-companies-urge-moving-to-stronger-encryption-as-soon-as-possible-in-rare-joint-statement/"
+  },
+  "aj": {
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/4/tech-giants-sound-alarm-over-encryption-tech-what-you-need-to-know"
+  },
+  "bm": {
+   "name": "Bitcoin Magazine",
+   "url": "https://bitcoinmagazine.com/news/anthropic-openai-encryption-no-threat"
+  },
+  "cn": {
+   "name": "CryptoNews",
+   "url": "https://cryptonews.net/news/bitcoin/33856601/"
+  },
+  "ca": {
+   "name": "CoinAlertNews",
+   "url": "https://coinalertnews.com/news/2026/12/05/openai-anthropic-bitcoin-quantum-flaws"
+  },
+  "tb": {
+   "name": "The Block",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-04-ethlabs-opaque-quantum-warnings-comms-failure-450629"
+  },
+  "an": {
+   "name": {
+    "en": "Anthropic (original)",
+    "zh": "Anthropic 原文"
+   },
+   "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+  },
+  "oa": {
+   "name": {
+    "en": "OpenAI (original)",
+    "zh": "OpenAI 原文"
+   },
+   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+  },
+  "nsa": {
+   "name": {
+    "en": "NSA (original)",
+    "zh": "NSA 原文"
+   },
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/"
+  },
+  "ajr": {
+   "name": "Al Jazeera/Reuters",
+   "url": "https://www.aljazeera.com/economy/2026/12/3/bitcoin-plunges-on-encryption-warnings"
+  },
+  "ct": {
+   "name": "Cointelegraph",
+   "url": "https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat"
+  },
+  "fb": {
+   "name": "Forbes",
+   "url": "https://www.forbes.com/sites/gabrielalinzainescu/2026/12/06/post-quantum-cryptography-gets-an-ai-deadline-from-nsa-and-big-tech/"
+  },
+  "bw": {
+   "name": {
+    "en": "BitcoinWorld (via Decrypt)",
+    "zh": "BitcoinWorld（转述 Decrypt）"
+   },
+   "url": "https://bitcoinworld.co.in/google-ecdsa-p256-certificates-bitcoin/"
+  },
+  "star": {
+   "name": "Reuters (via The Star)",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/12/03/governments-central-banks-push-for-encryption-upgrade-plans-as-ai-risks-mount"
+  },
+  "bd": {
+   "name": "Breaking Defense",
+   "url": "https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/"
+  },
+  "pre": {
+   "name": {
+    "en": "Precursor Security live blog",
+    "zh": "Precursor Security 实时博客"
+   },
+   "url": "https://precursorsecurity.com/blog/ai-cryptography-discoveries-post-quantum-live-updates"
+  },
+  "db": {
+   "name": "Disruption Banking",
+   "url": "https://www.disruptionbanking.com/2026/12/05/what-do-anthropic-and-openais-cryptography-findings-mean-for-banks/"
+  },
+  "cd": {
+   "name": "Chip Dispatch",
+   "url": "https://chipdispatch.com/articles/quantum-encryption-warning-poses-no-broad-immediate-bank-threat"
+  },
+  "ce": {
+   "name": "Crypto Economy",
+   "url": "https://crypto-economy.com/vitalik-buterin-calls-ai-crypto-transparency/"
+  },
+  "ax": {
+   "name": "Axios",
+   "url": "https://www.axios.com/2026/12/03/tech-giants-join-us-in-urgent-encryption-warning"
+  }
+ },
+ "events": [
+  {
+   "id": "anth-lattice",
+   "d": "2026-11-30",
+   "cat": "lab",
+   "st": "rep",
+   "title": {
+    "en": "Anthropic publishes a theoretical quantum attack on lattice cryptography",
+    "zh": "Anthropic 发表针对格密码的理论量子攻击论文"
+   },
+   "text": {
+    "en": "The paper describes a theoretical quantum attack on the structured lattice problems behind ML-KEM and ML-DSA, needing impractically large parameters. Dates differ by source (Nov 30 or Dec 1). Both labs later said the Dec 5 findings are unrelated to these papers.",
+    "zh": "论文描述了一种针对 ML-KEM、ML-DSA 所依赖的结构化格问题的理论量子攻击，所需参数大到不现实。日期报道不一（11/30 或 12/1）。两家实验室后来表示，12/5 声明中的发现与这些论文无关。"
+   },
+   "src": [
+    "aj",
+    "tb",
+    "ce"
+   ]
+  },
+  {
+   "id": "btc-1201",
+   "d": "2026-12-01",
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "Bitcoin closes near $59,600",
+    "zh": "比特币收盘约 $59,600"
+   },
+   "text": {
+    "en": "Reference point before the selloff.",
+    "zh": "作为本轮下跌的起点参照。"
+   },
+   "src": [
+    "bm"
+   ]
+  },
+  {
+   "id": "nsa-statement",
+   "key": 1,
+   "d": "2026-12-02",
+   "cat": "gov",
+   "st": "ok",
+   "pin": 1,
+   "title": {
+    "en": "NSA press release and NSA–CISA–ONCD joint statement",
+    "zh": "NSA 新闻稿与 NSA、CISA、ONCD 联合声明"
+   },
+   "text": {
+    "en": "The NSA issued its own press release calling to \"immediately accelerate\" migration. The three agencies' joint statement said US AI companies privately disclosed discoveries that \"impact the security of some cryptography currently in use\", but that this is not an \"immediate and widespread threat\"; it urged migration to NIST post-quantum cryptography, with CNSA 2.0 prioritized for national security systems. The NSA added that this threat, alongside quantum computing concerns, presents a significant threat to systems protecting sensitive information.",
+    "zh": "NSA 单独发布新闻稿，要求\"立即加速\"迁移。三家机构的联合声明称美国 AI 公司私下披露了\"影响部分在用密码系统安全\"的发现，但这并非\"迫在眉睫且广泛的威胁\"；敦促尽快迁移到 NIST 后量子密码，国家安全系统优先采用 CNSA 2.0。NSA 另称这一威胁与量子计算的担忧叠加，对保护敏感信息的密码系统构成重大威胁。"
+   },
+   "src": [
+    "nsa",
+    "fo",
+    "aj",
+    "bm",
+    "ca"
+   ]
+  },
+  {
+   "id": "joint-9",
+   "key": 1,
+   "d": "2026-12-02",
+   "cat": "corp",
+   "st": "ok",
+   "title": {
+    "en": "Nine tech companies issue a rare joint statement",
+    "zh": "9 家科技公司罕见发表联合声明"
+   },
+   "text": {
+    "en": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle said they \"strongly support the guidance issued by the US government\" and urged organizations to accelerate migration \"as soon as possible\". The nine names follow Anthropic's original text; Fortune listed eight and Al Jazeera six, both missing Meta among others.",
+    "zh": "Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI、Oracle 表示\"强烈支持美国政府的指引\"，呼吁\"尽快加速迁移\"。以 Anthropic 官网原文的 9 家为准；Fortune 列 8 家、Al Jazeera 列 6 家，均漏了 Meta 等。"
+   },
+   "src": [
+    "an",
+    "fo",
+    "aj",
+    "ax"
+   ]
+  },
+  {
+   "id": "cloudflare-ceo",
+   "key": 1,
+   "d": "2026-12-02",
+   "cat": "corp",
+   "st": "ok",
+   "title": {
+    "en": "Cloudflare CEO: \"Do not underestimate it\"",
+    "zh": "Cloudflare CEO：不要低估它"
+   },
+   "text": {
+    "en": "Matthew Prince posted \"Do not underestimate it\" on X and said \"Yes, we were briefed on something\"; asked what is at risk, he said to \"assume anything that uses RSA or Elliptic Curve cryptography\".",
+    "zh": "Matthew Prince 在 X 上写道\"Do not underestimate it\"，承认\"我们确实被简报过一些事情\"；被问及哪些系统有风险时，他说\"假设任何使用 RSA 或椭圆曲线密码的东西\"。"
+   },
+   "src": [
+    "fo",
+    "aj"
+   ]
+  },
+  {
+   "id": "ncsc-bsi",
+   "d": "2026-12-02",
+   "cat": "gov",
+   "st": "rep",
+   "title": {
+    "en": "UK NCSC and Germany's BSI follow",
+    "zh": "英国 NCSC、德国 BSI 跟进表态"
+   },
+   "text": {
+    "en": "NCSC chief Richard Horne said the highest-priority actions should be completed by 1 January 2031 (the earlier full-migration deadline was 2035). Germany's BSI said post-quantum cryptography will be used by default.",
+    "zh": "英国 NCSC 负责人 Richard Horne 表示最高优先级行动应在 2031 年 1 月 1 日前完成（此前完整迁移期限为 2035 年）；德国 BSI 表示后量子密码将默认启用。"
+   },
+   "src": [
+    "aj"
+   ]
+  },
+  {
+   "id": "btc-crash-1203",
+   "key": 1,
+   "d": "2026-12-03",
+   "cat": "mkt",
+   "st": "ok",
+   "title": {
+    "en": "Bitcoin drops about 11–14% in a day to a two-year low",
+    "zh": "比特币单日跌约 11%–14%，创两年新低"
+   },
+   "text": {
+    "en": "Per Reuters, BTC fell intraday to about $50,700–$51,000. Liquidations reached about $1.79–2.0B in 24 hours, 90% longs, and total crypto market cap fell below $2 trillion. ETH traded near $1,500, down almost 10%.",
+    "zh": "据 Reuters，BTC 盘中跌至约 $50,700–$51,000；24 小时清算约 17.9–20 亿美元，九成为多头，加密总市值跌破 2 万亿美元。ETH 约 $1,500，跌近 10%。"
+   },
+   "src": [
+    "ajr",
+    "tb",
+    "ce",
+    "fb"
+   ]
+  },
+  {
+   "id": "regulators-1203",
+   "key": 1,
+   "d": "2026-12-03",
+   "cat": "fin",
+   "st": "rep",
+   "title": {
+    "en": "Central banks and regulators respond: BoE, ECB, Bank of Spain, FINMA",
+    "zh": "央行与监管机构回应：英国央行、欧洲央行、西班牙央行、瑞士 FINMA"
+   },
+   "text": {
+    "en": "Bank of England: working \"expediently\" to implement NCSC advice. ECB: closely monitoring implications for banking supervision and TARGET Services. Bank of Spain: quantum disruption could affect payments; coordinating a migration with the Bank of Portugal. FINMA: a survey of 60 Swiss institutions found concrete plans often lacking. An FT report that the ECB will write to eurozone bank heads is not yet confirmed.",
+    "zh": "英国央行：正\"迅速\"落实 NCSC 建议。欧洲央行：密切关注对银行监管和 TARGET 服务的影响。西班牙央行：量子冲击可能影响支付，正与葡萄牙央行协调迁移。瑞士 FINMA：对 60 家机构的调查发现很多缺少具体计划。FT 报道欧洲央行将致函欧元区银行负责人，尚未证实。"
+   },
+   "src": [
+    "star",
+    "pre",
+    "db"
+   ]
+  },
+  {
+   "id": "ft-rsa",
+   "d": "2026-12-03",
+   "cat": "lab",
+   "st": "rep",
+   "title": {
+    "en": "FT: the labs' findings do not involve RSA",
+    "zh": "FT 报道：两家实验室的发现与 RSA 无关"
+   },
+   "text": {
+    "en": "Al Jazeera, citing the Financial Times, reported that the weaknesses OpenAI and Anthropic found do not relate to RSA. Not confirmed by the labs themselves.",
+    "zh": "Al Jazeera 转引《金融时报》称 OpenAI 和 Anthropic 发现的弱点不涉及 RSA。未见实验室本身证实。"
+   },
+   "src": [
+    "aj"
+   ]
+  },
+  {
+   "id": "btc-devs",
+   "key": 1,
+   "d": "2026-12-03",
+   "cat": "dev",
+   "st": "rep",
+   "title": {
+    "en": "Nine Bitcoin developers promise draft proposals by end of January 2027",
+    "zh": "9 位比特币开发者承诺 2027 年 1 月底前提出方案草案"
+   },
+   "text": {
+    "en": "Including Pieter Wuille, Jonas Nick and Tim Ruffing, they will draft ways to transact without relying solely on elliptic curves (post-quantum signatures, Script integration, a new output type), with no activation date; they said they are \"not aware of any concrete attacks\".",
+    "zh": "包括 Pieter Wuille、Jonas Nick、Tim Ruffing，将起草不再只依赖椭圆曲线的交易方案（后量子签名、脚本集成、新输出类型），未设激活日期；他们表示\"未发现任何具体攻击\"。"
+   },
+   "src": [
+    "ca",
+    "cn"
+   ]
+  },
+  {
+   "id": "eth-buterin",
+   "d": "2026-12-03",
+   "cat": "dev",
+   "st": "rep",
+   "title": {
+    "en": "Ethereum: Buterin criticizes \"vagueposting\"; FOCIL pulled from Hegotá",
+    "zh": "以太坊：Buterin 批评\"含糊发帖\"，FOCIL 撤出 Hegotá 升级"
+   },
+   "text": {
+    "en": "Buterin criticized the past week's cryptography announcements on X and argued for publishing results openly. Ethlabs withdrew FOCIL from the scheduled Hegotá upgrade to free capacity for post-quantum work.",
+    "zh": "Buterin 在 X 上批评过去一周的密码学公告方式，主张公开结果。Ethlabs 将 FOCIL 从已排期的 Hegotá 升级中撤出，为后量子工作腾出开发资源。"
+   },
+   "src": [
+    "ce",
+    "tb"
+   ]
+  },
+  {
+   "id": "ethlabs",
+   "d": "2026-12-04",
+   "cat": "dev",
+   "st": "rep",
+   "title": {
+    "en": "Ethlabs researchers: a comms failure, but \"we aren't scrambling\"",
+    "zh": "Ethlabs 研究员：沟通失败，但\"我们没有手忙脚乱\""
+   },
+   "text": {
+    "en": "Binji Pande called the statements \"a big comms failure\" and said \"we are reprioritizing for this threat based on work we have ready\", citing EIP-8141 (Frames), which lets accounts use their own signature schemes. Julian Ma: \"Currently, there's no reason to believe that anything is broken.\"",
+    "zh": "Binji Pande 称这些声明是\"a big comms failure\"，\"我们在用已准备好的工作重新排优先级\"，并提到 EIP-8141（Frames），允许账户使用自定义签名方案。Julian Ma：\"目前没有理由相信任何东西已被攻破。\""
+   },
+   "src": [
+    "tb"
+   ]
+  },
+  {
+   "id": "csa-sg",
+   "d": "2026-12-04",
+   "cat": "gov",
+   "st": "rep",
+   "title": {
+    "en": "Singapore CSA advisory: critical infrastructure to finish migration by end-2031",
+    "zh": "新加坡网络安全局公告：关键基础设施须在 2031 年底前完成迁移"
+   },
+   "text": {
+    "en": "Advisory AD-2026-020 asks critical information infrastructure owners, which include major banks, to complete post-quantum migration by end-2031, others by 2035, and earlier where feasible. No new statement from MAS was found.",
+    "zh": "公告 AD-2026-020 要求关键信息基础设施（包括主要银行）的所有者在 2031 年底前完成后量子迁移，其他机构在 2035 年前完成，能提前则提前。未发现新加坡金管局的新声明。"
+   },
+   "src": [
+    "pre"
+   ]
+  },
+  {
+   "id": "hsbc",
+   "d": "2026-12-04",
+   "cat": "fin",
+   "st": "un",
+   "title": {
+    "en": "HSBC reportedly pauses non-essential system changes to focus on cyber resilience",
+    "zh": "据报汇丰暂停非必要系统变更，集中精力于网络韧性"
+   },
+   "text": {
+    "en": "Per a reported internal memo from the group CIO, HSBC paused non-mandatory changes for the rest of the year and aims for critical services to be quantum-safe by 2030. Based on secondary reports; HSBC has not published a statement.",
+    "zh": "据报道的集团首席信息官内部备忘录，汇丰暂停今年余下时间的非强制系统变更，目标是 2030 年前关键服务实现量子安全。来自二手报道，汇丰未发布公开声明。"
+   },
+   "src": [
+    "db"
+   ]
+  },
+  {
+   "id": "chrome-p256",
+   "key": 1,
+   "d": "2026-12-04",
+   "cat": "corp",
+   "st": "un",
+   "title": {
+    "en": "Report: Chrome to stop trusting ECDSA P-256 CA keys from 2027-03-15",
+    "zh": "据报 Chrome 将于 2027-03-15 起不再信任 ECDSA P-256 的 CA 密钥"
+   },
+   "text": {
+    "en": "Second-hand reports say Google recommends P-384 and hybrid post-quantum schemes; Google's original post has not been checked. If true, it is the most specific hint so far of which curve is in question.",
+    "zh": "二手报道称 Google 建议改用 P-384 并迁移到混合后量子方案，尚未核对 Google 原文。若属实，是迄今最具体的\"哪条曲线有问题\"的迹象。"
+   },
+   "src": [
+    "bw"
+   ]
+  },
+  {
+   "id": "pbqp-rumor",
+   "key": 1,
+   "d": "2026-12-04",
+   "cat": "rumor",
+   "st": "den",
+   "title": {
+    "en": "Rumor that OpenAI \"proved P=BQP\", denied by OpenAI",
+    "zh": "传闻\"OpenAI 已证明 P=BQP\"，遭 OpenAI 否认"
+   },
+   "text": {
+    "en": "Investor Martin Shkreli claimed OpenAI disclosed a P=BQP proof to US intelligence. OpenAI scientist Dan Roberts: \"Can confirm we do not have this result.\" Chief Research Officer Mark Chen: \"OpenAI hasn't proved P=BQP.\" Shkreli later said the proof came from an \"OpenAI-affiliated mathematician\".",
+    "zh": "投资人 Martin Shkreli 声称 OpenAI 向美国情报机构披露了 P=BQP 证明。OpenAI 科学家 Dan Roberts：\"可以确认我们没有这个结果。\"首席研究官 Mark Chen：\"OpenAI 没有证明 P=BQP。\"Shkreli 随后改称证明来自\"与 OpenAI 有关的数学家\"。"
+   },
+   "src": [
+    "bm",
+    "ca"
+   ]
+  },
+  {
+   "id": "stanchart-crash",
+   "key": 1,
+   "d": "2026-12-04",
+   "t": {
+    "en": "evening ET",
+    "zh": "晚间 ET"
+   },
+   "cat": "mkt",
+   "st": "rep",
+   "pin": 2,
+   "title": {
+    "en": "Standard Chartered cuts target; Bitcoin flash-crashes toward $42,000",
+    "zh": "渣打下调目标价，比特币闪崩至约 $42,000"
+   },
+   "text": {
+    "en": "Standard Chartered cut its year-end BTC target from $100,000 to $60,000 and estimated about 2 million BTC sit in self-custody wallets with visible public keys.",
+    "zh": "渣打将 BTC 年末目标从 $100,000 下调至 $60,000，并估计约 200 万枚 BTC 处于公钥可见的自托管钱包中。"
+   },
+   "src": [
+    "bm",
+    "cn"
+   ]
+  },
+  {
+   "id": "btc-low-1205",
+   "d": "2026-12-05",
+   "t": {
+    "en": "early ET",
+    "zh": "凌晨 ET"
+   },
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "Bitcoin bottoms near $41,000; $4.48B liquidated in 24 hours",
+    "zh": "比特币触及约 $41,000 低点，24 小时爆仓 $4.48B"
+   },
+   "text": {
+    "en": "Sources differ on the low: Bitcoin Magazine about $40,900, CoinGecko $41,034, Cointelegraph about $41,328. Long liquidations were $3.66B (CoinGlass via CoinDesk).",
+    "zh": "低点各源不一：Bitcoin Magazine 约 $40,900，CoinGecko $41,034，Cointelegraph 约 $41,328。多头爆仓 $3.66B（CoinGlass，经 CoinDesk）。"
+   },
+   "src": [
+    "bm",
+    "cn",
+    "ct"
+   ]
+  },
+  {
+   "id": "labs-statement",
+   "key": 1,
+   "d": "2026-12-05",
+   "t": {
+    "en": "12:21 ET",
+    "zh": "12:21 ET"
+   },
+   "cat": "lab",
+   "st": "ok",
+   "pin": 3,
+   "title": {
+    "en": "Anthropic and OpenAI issue a joint statement",
+    "zh": "Anthropic 与 OpenAI 发表联合声明"
+   },
+   "text": {
+    "en": "(Dec 6, 01:21 Singapore time) \"The weaknesses are in the underlying mathematics and have always existed.\" Each lab found them separately while testing unreleased models, reported them to the US government and coordinated disclosure timing with officials. \"These findings do not affect NIST's post-quantum standards.\" Methods and discovery timelines will not be published. Both moved their own migration from several years out to the first half of 2027, with critical systems sooner.",
+    "zh": "（新加坡时间 12/6 01:21）\"这些弱点存在于底层数学之中，并且一直存在。\"两家在测试未发布模型时分别发现，已报告美国政府，披露时间与官方协调；\"这些发现不影响 NIST 后量子标准\"；不公开方法和发现时间线；把自身迁移从\"几年后\"提前到 2027 年上半年，关键系统更早。"
+   },
+   "src": [
+    "oa",
+    "an",
+    "bm",
+    "cn"
+   ]
+  },
+  {
+   "id": "white-house",
+   "d": "2026-12-05",
+   "cat": "gov",
+   "st": "rep",
+   "title": {
+    "en": "White House shares the statement; official: \"Bank accounts are not being drained\"",
+    "zh": "白宫转发声明，官员称\"银行账户没有被掏空\""
+   },
+   "text": {
+    "en": "The White House shared the statement on X with comments from Director of National Intelligence Jay Clayton (per Axios). An unnamed US official said: \"Bank accounts are not being drained.\"",
+    "zh": "白宫在 X 上转发并附国家情报总监 Jay Clayton 的评论（据 Axios）。一名未具名美国官员表示：\"Bank accounts are not being drained.\""
+   },
+   "src": [
+    "bm"
+   ]
+  },
+  {
+   "id": "btc-bounce",
+   "d": "2026-12-05",
+   "t": {
+    "en": "after statement",
+    "zh": "声明后"
+   },
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "Bitcoin bounces briefly then slips; ETH falls harder",
+    "zh": "比特币短暂反弹后回落，以太坊跌幅更深"
+   },
+   "text": {
+    "en": "BTC rose from about $43,300 to $44,700 in three minutes, touched $44,900 at 12:46 ET, then slipped to about $43,200 by mid-afternoon. Over 24 hours ETH fell 13.2% versus BTC's 10.6%.",
+    "zh": "BTC 三分钟内从约 $43,300 升至 $44,700，12:46 ET 触及 $44,900，午后回落至约 $43,200。24 小时内 ETH −13.2%，BTC −10.6%。"
+   },
+   "src": [
+    "bm",
+    "cn"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "d": "2026-12-06",
+   "t": {
+    "en": "Joint statement signatories corrected from 8 to 9 companies (Meta added), per Anthropic's original text.",
+    "zh": "联合声明公司数由 8 家更正为 9 家（补上 Meta），以 Anthropic 原文为准。"
+   }
+  },
+  {
+   "d": "2026-12-06",
+   "t": {
+    "en": "Dec 3 Bitcoin low corrected from ~$56K to ~$51K, per Reuters.",
+    "zh": "12/3 比特币低点由约 $56K 更正为约 $51K，依据 Reuters。"
+   }
+  },
+  {
+   "d": "2026-12-06",
+   "t": {
+    "en": "Dec 5 Bitcoin low shown as ~$41K with the source range ($40.9K–$41.3K) instead of a single figure.",
+    "zh": "12/5 比特币低点改为约 $41K 并注明各源区间（$40.9K–$41.3K），不再只写单一数字。"
+   }
+  },
+  {
+   "d": "2026-12-06",
+   "t": {
+    "en": "NSA press release separated from the NSA–CISA–ONCD joint statement; original links added.",
+    "zh": "将 NSA 新闻稿与 NSA、CISA、ONCD 联合声明区分开，并补上原文链接。"
+   }
+  }
+ ]
+}

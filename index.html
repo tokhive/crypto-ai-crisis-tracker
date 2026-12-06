@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Crisis Tracker</title>
+<meta name="description" content="Independent, sourced tracker of the December 2026 AI-discovered cryptography weakness warnings and their impact on Bitcoin and Ethereum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE crisis desk: black, urgent but exact; every claim carries a sourcing stamp
+   IDEA a situation-room wall: alert strip, price readout, and a live event feed always on screen
+   PICTURE the live timeline panel beside the BTC crash chart, both in the first screen
+   COLOUR near-black ground in both themes, white ink, alarm red #ff3b30 for alerts and unverified, grey for quiet
+   TYPE Inter Tight for titles and figures, Inter + Noto Sans SC for text
+   LAYOUT laptop: left title, figures, chart; right a full-height scrolling timeline; phone: title, figures, timeline, chart */
+:root{color-scheme:dark;--bg:#0a0b0c;--card:#131517;--card2:#1a1d20;--ink:#f2f2f0;--soft:#a3a8ad;--line:#2a2e33;--red:#ff3b30;--redbg:#2a0d0b;--grey:#6d7378}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;font-feature-settings:"calt" 0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+html[lang=en] .zh{display:none!important}
+html[lang=zh-CN] .en{display:none!important}
+a{color:var(--ink)}
+h1,h2,h3,.num,.brand{font-family:"Inter Tight","Noto Sans SC",sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1360px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#000;border-bottom:2px solid var(--red)}
+nav .wrap{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;padding:8px max(4vw,16px)}
+.brand{font-weight:700;color:var(--red);margin-right:6px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:0 4px}
+.tabs a{padding:10px 10px 8px;color:var(--soft);border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
+.tabs a:focus-visible{outline:2px solid var(--red)}
+.view[hidden]{display:none!important}
+.foot{border-top:1px solid var(--line);padding:18px max(4vw,16px) 28px;font-size:13px;color:var(--soft)}
+.foot a{color:var(--soft)}
+nav a:hover{color:var(--red)}
+nav .upd{margin-left:auto;font-size:13px;color:var(--soft)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{font:600 14px Inter,"Noto Sans SC",sans-serif;min-height:36px;min-width:52px;padding:4px 10px;background:transparent;color:var(--soft);border:0;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#000}
+.lang button:focus-visible,.chips button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero-band{background:radial-gradient(ellipse at 15% 0%,#3a0c09 0%,transparent 55%),var(--bg);padding-top:clamp(20px,3vw,40px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,2.5vw,32px)}
+.alert{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--red);border:1px solid var(--red);background:var(--redbg);border-radius:6px;padding:3px 10px;margin-bottom:14px}
+.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:middle;box-shadow:0 0 0 0 rgba(255,59,48,.6)}
+.lede{font-size:17px;color:var(--soft);max-width:66ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:20px 0}
+.fg{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.fg .num{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.1;white-space:nowrap}
+.fg .num.hot{color:var(--red)}
+.fg small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 8px}
+.chartbox h3{margin:0 0 2px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,"Noto Sans SC",sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.note{font-size:13px;color:var(--soft)}
+.tlp{position:relative;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:8px}
+.tlin{display:flex;flex-direction:column;padding:16px 16px 0}
+@media(min-width:901px){.tlin{position:absolute;inset:0}}
+.tlhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tlhead h2{font-size:24px;margin:0 0 4px}
+.tlin>p{margin:0 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.chips button{font:600 13px Inter,"Noto Sans SC",sans-serif;min-height:34px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.tl{list-style:none;margin:0 -16px;padding:6px 16px 16px;position:relative;overflow-y:auto;flex:1;border-top:1px solid var(--line)}
+.tl::before{content:"";position:absolute;left:calc(16px + 4em + 21px);top:14px;bottom:16px;width:2px;background:var(--line)}
+.ev{display:grid;grid-template-columns:4em 20px minmax(0,1fr);gap:0 12px;padding:10px 0 12px;position:relative}
+.ev .d{font-family:"Inter Tight",sans-serif;font-weight:700;text-align:right;line-height:1.3;font-size:15px}
+.ev .d small{display:block;font-weight:500;font-size:12px;color:var(--soft)}
+.ev .pin{position:relative;margin-top:2px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font:700 11px/20px "Inter Tight",sans-serif;text-align:center}
+.ev.dim .pin{background:var(--card2);border:2px solid var(--grey)}
+.ev h4{margin:0 0 4px;font-size:16px;line-height:1.35}
+.ev .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;align-items:center}
+.ev .meta span.k{font-size:12.5px;color:var(--soft)}
+.ev p{font-size:14.5px;margin:0 0 6px;color:#d6d8da}
+.ev .src{font-size:12.5px;color:var(--soft)}
+.ev .src a{margin-right:10px;color:var(--soft)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:4px;white-space:nowrap;border:1px solid currentColor}
+.t-ok{color:var(--ink)}
+.t-rep{color:var(--soft)}
+.t-un{color:var(--red)}
+.t-den{color:var(--grey);text-decoration:line-through}
+.t-hi{background:var(--red);color:#fff;border-color:var(--red)}
+.t-md{color:var(--red)}
+.t-lo{color:var(--soft)}
+.status{background:var(--redbg);border:1px solid var(--red);border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:14.5px}
+.st1{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.lvl{font-weight:700;color:var(--red);white-space:nowrap}
+.st2{margin-top:8px;padding-top:8px;border-top:1px solid #4a1612}
+.st2 ul{margin:4px 0 0;padding-left:18px}.st2 li{margin:2px 0}
+.st2 a{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.sw input{width:18px;height:18px;accent-color:var(--red)}
+#q{flex:1;min-width:10em;font:16px Inter,"Noto Sans SC",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-height:38px}
+#q:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.t-new{background:var(--ink);color:#000;border-color:var(--ink)}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.clamp.open{display:block}
+.acts{display:flex;gap:14px;margin-top:4px}
+.acts button{font:600 12.5px Inter,"Noto Sans SC",sans-serif;background:none;border:0;padding:6px 0;color:var(--soft);cursor:pointer;text-decoration:underline}
+.acts button:hover{color:var(--ink)}
+.ev.hit{background:linear-gradient(90deg,transparent,#2a0d0b 30%);outline:1px solid var(--red);border-radius:6px}
+.empty{padding:20px 0;color:var(--soft)}
+.fixes{list-style:none;padding:0!important;font-size:14.5px}.fixes li{margin:8px 0}
+.alt{background:var(--card)}
+.alt .box{background:var(--bg)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.box{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:var(--card)}
+.box ul,.box ol{margin:6px 0 0;padding-left:20px}.box li{margin:5px 0}
+.ok{color:var(--ink)}.no{color:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td b{font-family:"Inter Tight","Noto Sans SC",sans-serif}
+.dom{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.dom .box h4{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.dom .box p{font-size:14.5px;margin:0;color:#d6d8da}
+.watch{grid-template-columns:repeat(auto-fit,minmax(12em,1fr))}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:8px;padding:18px 20px}
+.card h3{margin:0 0 2px;font-size:21px}
+.card h4{font-size:14px;margin:16px 0 6px;color:var(--soft)}
+.card h4.no{color:var(--red)}
+.card ol,.card ul{margin:0;padding-left:20px;font-size:15px;color:#d6d8da}
+.card li{margin:7px 0}
+.card li::marker{color:var(--soft)}
+.expo td{padding:7px 6px;font-size:14px}.expo td:last-child{text-align:right;width:1%}
+.vs th:not(:first-child),.vs td:not(:first-child){width:40%}
+
+@media(max-width:1000px){.who{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hl{display:contents}.hl>*{grid-column:1}.chartbox{order:3}.tlp{order:2}.tl{max-height:70vh}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:7px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft);font-weight:600}.tl::before{left:calc(16px + 3.4em + 19px)}.ev{grid-template-columns:3.4em 20px minmax(0,1fr);gap:0 10px}nav{position:static}nav .upd{display:none}nav a{font-size:14px}.tabs{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;margin:0 -6px}.tabs a{flex:none;padding:8px 8px}.brand{flex:1}}
+@media(prefers-reduced-motion:no-preference){.line{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 1.6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}.live{animation:pulse 1.6s infinite}@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap"><span class="brand"><span class="en">Crypto Crisis Tracker</span><span class="zh">加密危机追踪</span></span><div class="tabs" role="tablist">
+<a href="#overview" data-v="overview"><span class="en">Overview</span><span class="zh">概览</span></a><a href="#guide" data-v="guide"><span class="en">Action guide</span><span class="zh">行动指南</span></a><a href="#analysis" data-v="analysis"><span class="en">Analysis</span><span class="zh">算法分析</span></a><a href="#crypto" data-v="crypto"><span class="en">Crypto impact</span><span class="zh">加密货币影响</span></a><a href="#banking" data-v="banking"><span class="en">Banks &amp; legacy systems</span><span class="zh">银行与传统系统</span></a><a href="#sources" data-v="sources"><span class="en">Sources</span><span class="zh">来源与说明</span></a></div><span class="upd" id="upd"></span><span class="lang" role="group" aria-label="Language"><button type="button" id="b-en" data-l="en">EN</button><button type="button" id="b-zh" data-l="zh">中文</button></span></div></nav>
+
+<header class="band hero-band view" data-view="overview"><div class="wrap hero"><div class="hl">
+<div class="status" id="status" aria-live="polite"></div>
+<h1><span class="en">AI found weaknesses in the math behind today's encryption. Washington and Big Tech say: migrate now</span><span class="zh">AI 发现密码学底层弱点：美国政府与科技巨头敦促尽快迁移后量子密码</span></h1>
+<p class="lede en">Since Dec 2, the NSA and nine tech companies have issued warnings in quick succession. On Dec 5, Anthropic and OpenAI confirmed that unreleased models found weaknesses that "have always existed" in the underlying mathematics. Which algorithms are affected has not been disclosed, and there is no evidence of any practical break or stolen funds. Bitcoin fell about 27% in a week.</p>
+<p class="lede zh">12 月 2 日起，NSA 等机构和 9 家科技公司接连发出警告；12 月 5 日 Anthropic 与 OpenAI 确认其未发布模型发现了"一直存在于底层数学中"的弱点。具体是哪些算法至今未公开，也没有任何实际攻破或资产被盗的证据。比特币一周内跌约 27%。</p>
+<div class="figs">
+<div class="fg"><div class="num hot">−27%</div><small class="en">BTC weekly drop (to Dec 5, seven daily closes)</small><small class="zh">BTC 周跌幅（截至 12/5，七个日收盘）</small></div>
+<div class="fg"><div class="num">≈$41K</div><small class="en">BTC low on Dec 5 (sources: $40.9K–$41.3K); Dec 1 close ≈$59.6K</small><small class="zh">BTC 12/5 低点（各源 $40.9K–$41.3K），12/1 收盘约 $59.6K</small></div>
+<div class="fg"><div class="num">$4.48B</div><small class="en">Liquidations in 24 hours (to Dec 5 afternoon)</small><small class="zh">24 小时全网爆仓（截至 12/5 下午）</small></div>
+<div class="fg"><div class="num">0</div><small class="en">Affected algorithms officially named</small><small class="zh">已公开点名的受影响算法</small></div>
+</div>
+<div class="chartbox">
+<h3><span class="en">Bitcoin price and key events</span><span class="zh">比特币价格与关键事件</span></h3>
+<div class="fig" id="chart" role="img" aria-label="Bitcoin price fell from about $59,600 on Dec 1 to about $43,000 on Dec 5"><svg id="sv"></svg></div>
+<p class="note en">Price points are discrete values reported by Bitcoin Magazine, Reuters, CryptoNews/CoinGecko and Cointelegraph, not a continuous feed; sources differ slightly. Numbered pins match the timeline below.</p>
+<p class="note zh">价格点取自媒体报道的离散数值（Bitcoin Magazine、Reuters、CryptoNews/CoinGecko、Cointelegraph），不是连续行情，各源略有出入。圆形编号对应下方时间线。</p>
+</div>
+</div><aside class="tlp" id="timeline" aria-label="Timeline"><div class="tlin">
+<div class="tlhead"><h2><span class="live" aria-hidden="true"></span><span class="en">Live timeline</span><span class="zh">事件时间线</span></h2><span class="note" id="tlcount"></span></div>
+<p class="note en">Newest first. Each entry is tagged by sourcing; ET entries also show Singapore time.</p>
+<p class="note zh">最新在上。每条标注可信度；美东时间另附新加坡时间。</p>
+<div class="tools"><label class="sw"><input type="checkbox" id="keyonly"><span class="en">Key events only</span><span class="zh">只看关键事件</span></label><input type="search" id="q" autocomplete="off"></div>
+<div class="chips" id="chips" role="group" aria-label="Filter"></div>
+<ol class="tl" id="tl"></ol>
+</div></aside></div></header>
+
+<section class="band view" data-view="guide"><div class="wrap">
+<h2><span class="en">Action guide: who should do what</span><span class="zh">行动指南：谁该做什么</span></h2>
+<p class="en">Nothing has been shown to be broken in practice, so the goal is to reduce exposure and avoid scams, not to panic. Pick your group.</p>
+<p class="zh">目前没有任何实际攻破的证据，所以目标是降低暴露、避开诈骗，而不是恐慌。找到你所属的人群。</p>
+<div class="who" id="who"></div>
+<p class="note en">General security guidance, not investment advice. Version numbers reflect public releases as of this page's date.</p>
+<p class="note zh">以上为一般性安全建议，不构成投资建议。版本号以本页日期时的公开发布为准。</p>
+</div></section>
+<section class="band view" data-view="analysis"><div class="wrap">
+<h2><span class="en">What happened and what it means</span><span class="zh">事件介绍与分析</span></h2>
+<div class="cols">
+<div class="en">
+<p>The core of this story is not "an algorithm has been cracked" but an information gap. While testing unreleased models, AI companies found mathematical weaknesses in some public-key cryptography in use today and reported them privately to the US government. The government and companies then publicly urged faster migration, without saying which algorithms are affected or how serious the weaknesses are.</p>
+<p>Because the details were withheld, markets priced the worst case. Cloudflare's CEO advised people to "assume anything that uses RSA or Elliptic Curve cryptography" is at risk, and both Bitcoin and Ethereum sign transactions with elliptic curves, so selling concentrated in crypto.</p>
+<p>The official wording was also meant to reassure: the NSA, CISA and ONCD said this is not an "immediate and widespread threat", the two AI labs said NIST's post-quantum standards are unaffected, and a US official said "bank accounts are not being drained."</p>
+</div>
+<div class="zh">
+<p>这次事件的核心不是"某个算法被破解了"，而是一个信息不对称：AI 公司在测试尚未发布的模型时，发现了某些现役公钥密码在数学层面的弱点，私下报告给美国政府。政府和企业随后公开呼吁加速迁移，但没有说明是哪些算法、弱点有多严重。</p>
+<p>正因为细节被保留，市场只能按最坏情况定价。Cloudflare CEO 公开建议"假设任何使用 RSA 或椭圆曲线密码的东西"都有风险，而比特币和以太坊的签名都建立在椭圆曲线之上，于是抛售集中在加密货币。</p>
+<p>值得注意的是，官方措辞同时在"安抚"：NSA 等机构称这不构成"迫在眉睫且广泛的威胁"，两家 AI 公司说这些发现不影响 NIST 后量子标准，美国官员称"银行账户没有被掏空"。</p>
+</div>
+<div class="box">
+<h3 style="margin-top:0"><span class="en">What we know, and what we don't</span><span class="zh">我们确定什么，不确定什么</span></h3>
+<b class="ok"><span class="en">Confirmed (official or first-party statements)</span><span class="zh">已确认（官方或当事方声明）</span></b>
+<ul class="en">
+<li>AI models found weaknesses in the underlying math during pre-release testing; reported to the US government</li>
+<li>The government and nine companies urge migration to NIST post-quantum cryptography (PQC) as soon as possible</li>
+<li>Anthropic and OpenAI say NIST PQC is unaffected and moved their own migration to the first half of 2027</li>
+<li>OpenAI denied the rumor that it "proved P=BQP"</li>
+</ul>
+<ul class="zh">
+<li>AI 模型在发布前测试中发现了密码学底层数学弱点，已报告美国政府</li>
+<li>政府与 9 家公司呼吁尽快迁移到 NIST 后量子密码（PQC）</li>
+<li>Anthropic、OpenAI 称发现不影响 NIST PQC 标准，并把自身迁移提前到 2027 上半年</li>
+<li>OpenAI 否认"已证明 P=BQP"的传闻</li>
+</ul>
+<b class="no" style="display:block;margin-top:12px"><span class="en">Not confirmed</span><span class="zh">未确认</span></b>
+<ul class="en">
+<li>Which algorithms are affected (RSA? ECC? Which curve?)</li>
+<li>Whether a practical attack exists, and how much compute it needs</li>
+<li>Whether any key or asset has been compromised (none reported)</li>
+</ul>
+<ul class="zh">
+<li>受影响的是哪些具体算法（RSA？ECC？哪条曲线？）</li>
+<li>是否存在可实际执行的攻击，所需算力多大</li>
+<li>是否有任何密钥或资产因此被攻破（目前无报告）</li>
+</ul>
+</div>
+</div>
+
+<h3><span class="en">Algorithm by algorithm: status and where it is used</span><span class="zh">算法逐一看：本次状态与应用领域</span></h3>
+<div class="scroll"><table class="stack" id="t-algo">
+<thead><tr id="h-algo"></tr></thead>
+<tbody id="algos"></tbody>
+</table></div>
+<p class="note en">"Status" only reflects what sources say; items marked "background" are general cryptography knowledge, not from this week's statements.</p>
+<p class="note zh">"本次状态"只写来源中出现的说法；标注"背景知识"的是密码学常识，不来自本次声明。</p>
+
+<h3><span class="en">Which sectors should pay attention or upgrade</span><span class="zh">哪些领域需要关注或升级</span></h3>
+<p class="en">Ranked by how much is lost and how slow the fix is if the weakness turns out to be real. Anything that relies on RSA or elliptic curves for key exchange or signatures, and whose data or devices must last for years, should start an inventory now.</p>
+<p class="zh">按"弱点一旦落实，损失多大、修复多慢"排序。共同点：凡是依赖 RSA 或椭圆曲线做密钥交换或签名、且数据或设备要用很多年的，都应该现在开始盘点。</p>
+<div class="dom" id="doms"></div>
+</div></section>
+
+
+
+<section class="band view" data-view="crypto"><div class="wrap">
+<h2><span class="en">Impact on crypto: Bitcoin and Ethereum</span><span class="zh">对加密货币的影响：比特币与以太坊</span></h2>
+<div class="cols">
+<div class="en">
+<p>Both chains sign with the secp256k1 elliptic curve (Bitcoin uses ECDSA and, with Taproot, Schnorr; Ethereum's externally owned accounts use ECDSA). The hash functions behind mining and addresses (SHA-256, Keccak) are not part of this discussion. So the real question is: <b>if elliptic-curve signatures are weakened, can coins whose public keys are already exposed be spent by someone else?</b></p>
+<p>Exposure depends on whether the public key is on-chain: early P2PK outputs, reused addresses and Taproot outputs all reveal it. Standard Chartered estimates about 2 million BTC sit in self-custody wallets with visible public keys; that is an exposure estimate, not evidence of attacks. On Ethereum, any account that has sent a transaction has a recoverable public key, so exposure is wider, but its account model makes swapping signature schemes easier.</p>
+<p>In the market, ETH fell harder than BTC (24 hours to Dec 5: ETH −13.2%, BTC −10.6%). CryptoNews notes the evidence does not show the Dec 5 statement caused either the crash or the bounce; selling began after the Dec 2 NSA statement.</p>
+</div>
+<div class="zh">
+<p>两条链的签名都用 secp256k1 椭圆曲线（比特币用 ECDSA 和 Taproot 的 Schnorr，以太坊外部账户用 ECDSA）。挖矿和地址所用的哈希函数（SHA-256、Keccak）不在这次讨论范围内。所以真正的问题是：<b>如果椭圆曲线签名被削弱，已经暴露公钥的币能否被他人花掉。</b></p>
+<p>暴露面来自公钥是否已上链：比特币的早期 P2PK 输出、重复使用的地址和 Taproot 输出都直接暴露公钥。渣打估计约 200 万枚 BTC 存放在公钥可见的自托管钱包中，这是暴露规模估计，不是被攻击的证据。以太坊外部账户只要发过一笔交易，公钥就能从签名中恢复出来，暴露面更广，但它的账户体系更容易换签名方案。</p>
+<p>市场层面，ETH 跌得比 BTC 更深（12/5 的 24 小时：ETH −13.2%，BTC −10.6%）。CryptoNews 指出，现有证据并不能证明 12/5 的声明导致了暴跌或反弹，抛售在 12/2 NSA 声明后就已开始。</p>
+</div>
+<div class="box">
+<h3 style="margin-top:0"><span class="en">Is my public key exposed?</span><span class="zh">我的公钥暴露了吗？</span></h3>
+<div class="scroll"><table class="expo"><tbody id="expo"></tbody></table></div>
+<p class="note en" style="margin:10px 0 0">What to do about it is in the <a href="#guide">action guide</a>.</p>
+<p class="note zh" style="margin:10px 0 0">具体怎么做见<a href="#guide">行动指南</a>。</p>
+</div>
+</div>
+
+<h3><span class="en">Bitcoin vs Ethereum: which can respond more easily?</span><span class="zh">比特币 vs 以太坊：谁更容易应对</span></h3>
+<div class="scroll"><table class="vs stack">
+<thead><tr id="h-vs"></tr></thead>
+<tbody id="vs"></tbody>
+</table></div>
+
+<h3><span class="en">Signals to watch next</span><span class="zh">接下来要盯的信号</span></h3>
+<div class="dom watch" id="watch"></div>
+</div></section>
+
+<section class="band view" data-view="banking"><div class="wrap">
+<h2><span class="en">Banks and legacy systems: heavy exposure, no attacks reported</span><span class="zh">银行与传统系统：暴露面大，但尚无攻击报告</span></h2>
+<div class="cols">
+<div class="en">
+<p>Banking runs on the same public-key cryptography under suspicion: RSA and elliptic curves secure online banking, card chips, interbank messaging and the hardware that guards keys. What makes banks different is time. Card fleets, hardware security modules and interbank links take years to replace, and records must stay confidential for decades, so a weakness found today matters long before any attack works.</p>
+<p>So far regulators are asking for faster migration plans, not emergency action. The UK NCSC's CTO said the public "should not worry about their bank account security", and a US official said "bank accounts are not being drained." No regulator has named a specific algorithm, and no payment network (Visa, Mastercard, SWIFT) or the Fed, HKMA or MAS had issued a public statement in the sources reviewed as of this page's date.</p>
+</div>
+<div class="zh">
+<p>银行业用的正是这次受到怀疑的公钥密码：RSA 和椭圆曲线保护着网银、卡片芯片、跨行报文以及保管密钥的硬件。银行的特殊之处在于"时间"：卡片、硬件安全模块（HSM）和跨行链路要好几年才能换完，而档案需要保密几十年。所以弱点一旦被发现，在攻击真正可行之前很久就已经构成问题。</p>
+<p>目前监管的要求是加快迁移计划，而不是紧急处置。英国 NCSC 首席技术官表示公众"不必担心银行账户安全"，美国官员称"银行账户没有被掏空"。没有任何监管机构点名具体算法；截至本页日期，在已查阅的来源中，Visa、Mastercard、SWIFT 等支付网络以及美联储、香港金管局、新加坡金管局均未发表公开声明。</p>
+</div>
+</div>
+
+<h3><span class="en">How regulators and banks have responded</span><span class="zh">监管机构与银行的回应</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr id="h-breg"></tr></thead>
+<tbody id="breg"></tbody>
+</table></div>
+
+<h3><span class="en">Which banking systems are exposed</span><span class="zh">哪些银行系统受影响</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr id="h-bsys"></tr></thead>
+<tbody id="bsys"></tbody>
+</table></div>
+<p class="note en">"Background" marks general industry knowledge about which cryptography a system uses; it was not named in this week's statements.</p>
+<p class="note zh">标"背景知识"的是关于该系统所用密码的行业常识，并非本周声明中点名的内容。</p>
+
+<div class="cols" style="margin-top:22px">
+<div class="box"><h3 style="margin-top:0"><span class="en">What banks and fintechs should do now</span><span class="zh">银行与金融科技公司现在该做什么</span></h3><ol id="bdo"></ol></div>
+<div class="box"><h3 style="margin-top:0"><span class="en">What bank customers should know</span><span class="zh">银行客户需要知道什么</span></h3><ul id="bcust"></ul></div>
+</div>
+</div></section>
+<section class="band view" data-view="sources"><div class="wrap">
+<h2><span class="en">Sources and updates</span><span class="zh">来源与更新方式</span></h2>
+<div class="cols">
+<div class="en">
+<p>Content as of <span class="upd2"></span>, compiled from public reporting. Official NSA, Anthropic and OpenAI texts are cited where possible; the CISA joint statement, CNBC, the Washington Post, the FT and the Chrome blog could not be read directly, so those points come from other outlets. Where figures differ between sources (BTC low, liquidations) the entry says so.</p>
+<p><b>Source tags:</b> <span class="tag" style="color:inherit">Confirmed</span> official or first-party words; <span class="tag" style="color:inherit">Reported</span> credible outlets, original not seen; <span class="tag" style="color:var(--red)">Unverified</span> rumor or single source; <span class="tag t-den" style="color:inherit">Denied</span> denied by the party involved.</p>
+</div>
+<div class="zh">
+<p>本页内容截至 <span class="upd2"></span>，基于公开报道整理。已尽量引用 NSA、Anthropic、OpenAI 官方原文；CISA 联合声明、CNBC、《华盛顿邮报》、FT 与 Chrome 博客原文未能读取，相关说法来自其他媒体转述。部分数字各家报道不一（如 BTC 低点、清算额），已在条目中注明。</p>
+<p><b>可信度标签：</b><span class="tag" style="color:inherit">已证实</span> 官方或当事方原话；<span class="tag" style="color:inherit">有报道</span> 可信媒体报道但未见原文；<span class="tag" style="color:var(--red)">未证实</span> 传闻或单一来源；<span class="tag t-den" style="color:inherit">已否认</span> 当事方否认。</p>
+</div>
+<div class="box">
+<h3 style="margin-top:0"><span class="en">Update policy</span><span class="zh">更新方式</span></h3>
+<ol class="en">
+<li><b>Daily check:</b> news is reviewed every day around 8:40 AM Singapore time (00:40 UTC); new events are added with sources and a reliability tag.</li>
+<li><b>Verification first:</b> an event is tagged Confirmed only when an official or first-party text says it; otherwise Reported, Unverified or Denied.</li>
+<li><b>Corrections are logged:</b> any change to an earlier fact is listed in the corrections log with its date.</li>
+</ol>
+<ol class="zh">
+<li><b>每日检查：</b>每天新加坡时间上午 8:40 左右（UTC 00:40）检查新进展，新事件附来源和可信度标签加入时间线。</li>
+<li><b>先核实再标注：</b>只有官方或当事方原文才标"已证实"，其余标"有报道""未证实"或"已否认"。</li>
+<li><b>更正留痕：</b>对已发布事实的任何修改都会连同日期记入更正记录。</li>
+</ol>
+</div>
+</div>
+<div class="cols" style="margin-top:28px">
+<div class="box"><h3 style="margin-top:0"><span class="en">Corrections log</span><span class="zh">更正记录</span></h3><ul id="fixes" class="fixes"></ul></div>
+<div class="box"><h3 style="margin-top:0"><span class="en">Disclaimer</span><span class="zh">免责声明</span></h3>
+<p class="en" style="font-size:14.5px">This is an independent tracker compiled from public reporting. It is not affiliated with, or endorsed by, any company or agency named here. Information may be incomplete or change quickly; each entry links its sources and states how well it is confirmed. Nothing here is investment, legal or security advice for your specific situation. Price figures are as reported by the cited outlets.</p>
+<p class="zh" style="font-size:14.5px">本站是根据公开报道整理的独立追踪页面，与文中提到的任何公司或机构均无关联，也未获其认可。信息可能不完整或快速变化，每条事件都附有来源并标注可信度。本站内容不构成投资、法律或针对个人情况的安全建议。价格数字以所引媒体的报道为准。</p>
+</div></div>
+</div></section>
+<footer class="foot"><div class="wrap"><span class="en">Independent tracker compiled from public reporting. Not affiliated with any company named. Not investment advice. <a href="#sources">Sources, corrections and disclaimer</a></span><span class="zh">根据公开报道整理的独立追踪站，与文中公司无关联，不构成投资建议。<a href="#sources">来源、更正记录与免责声明</a></span></div></footer>
+
+<script>
+(async () => {
+const DATA = await fetch('data/events.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+// Data lives in data/events.json (updated daily by GitHub Actions) / 数据在 data/events.json，每日由 GitHub Actions 更新
+const UPDATED = DATA.updated;
+const S = Object.fromEntries(Object.entries(DATA.sources).map(([k, v]) => [k, [v.name, v.url]]));
+const EVENTS = DATA.events.map(e => ({...e, src: (e.src || []).filter(k => S[k])})).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+const STATUS = DATA.status;
+const FIXES = DATA.fixes;
+let L = 'en';
+try { const v = localStorage.getItem('ct-lang'); if (v === 'zh' || v === 'en') L = v; } catch (e) {}
+const tr = x => (x && typeof x === 'object') ? (x[L] ?? x.en) : x;
+const T = {ok:[{en:'Confirmed',zh:'已证实'},'t-ok'],rep:[{en:'Reported',zh:'有报道'},'t-rep'],un:[{en:'Unverified',zh:'未证实'},'t-un'],den:[{en:'Denied',zh:'已否认'},'t-den']};
+const CAT = {gov:{en:'Government',zh:'政府机构'},corp:{en:'Tech companies',zh:'科技公司'},lab:{en:'AI labs',zh:'AI 实验室'},mkt:{en:'Markets',zh:'市场'},dev:{en:'Developers',zh:'开发者社区'},fin:{en:'Finance',zh:'金融'},rumor:{en:'Rumors',zh:'传闻'}};
+const tg = (c,en,zh) => ({en:`<span class="tag ${c}">${en}</span> `,zh:`<span class="tag ${c}">${zh}</span> `});
+const ALGOS = [
+ {n:'RSA',k:{en:'Public-key encryption and signatures',zh:'公钥加密与签名'},use:{en:'HTTPS certificates, code and software signing, S/MIME email, VPNs, smart cards and ID documents',zh:'HTTPS 证书、代码与软件签名、邮件加密 S/MIME、VPN、智能卡与身份证件'},tag:tg('t-un','Not named','未点名'),st:{en:'Cloudflare\'s CEO said to treat it as at risk; the FT reported the findings do not involve RSA',zh:'Cloudflare CEO 建议视为有风险；FT 报道称发现与 RSA 无关'},fix:{en:'Move to ML-KEM (key encapsulation) and ML-DSA (signatures)',zh:'迁移到 ML-KEM（密钥封装）与 ML-DSA（签名）'}},
+ {n:'Elliptic curve P-256<br>ECDSA / ECDH',k:{en:'TLS certificates and key exchange',zh:'TLS 证书与密钥交换'},use:{en:'HTTPS certificates, passkeys, hardware security modules, mobile payments; P-256 verification added to Ethereum in Fusaka',zh:'HTTPS 证书、Passkey、硬件安全模块、移动支付；以太坊 Fusaka 升级新增 P-256 验证'},tag:tg('t-un','Prime suspect, unverified','嫌疑最大，未证实'),st:{en:'Chrome reportedly will distrust P-256 CA keys; Forbes says an NSA inventory flags curves other than P-384 and P-521; Bruce Schneier says reliable sources told him P-256 is broken',zh:'据报 Chrome 将停止信任 P-256 CA 密钥；Forbes 称 NSA 清单要求排查 P-384、P-521 以外的曲线；Bruce Schneier 称有可靠消息说 P-256 被破'},fix:{en:'Use P-384 for certificates and hybrid X25519 + ML-KEM for key exchange',zh:'证书改用 P-384，密钥交换上混合 X25519 + ML-KEM'}},
+ {n:'secp256k1<br>ECDSA / Schnorr',k:{en:'Blockchain signatures',zh:'区块链签名'},use:{en:'Bitcoin, Ethereum and nearly every major public chain',zh:'比特币、以太坊等几乎所有主流公链'},tag:tg('t-un','Not named','未点名'),st:{en:'A different curve from P-256, so an attack may not carry over; Bitcoin developers know of no concrete attack',zh:'与 P-256 是不同曲线，攻击未必通用；比特币开发者称不知道有具体攻击'},fix:{en:'Wait for protocol-level post-quantum schemes; avoid address reuse meanwhile',zh:'等待协议层后量子方案，期间避免地址复用'}},
+ {n:'Ed25519 / X25519',k:{en:'Signatures and key exchange',zh:'签名与密钥交换'},use:{en:'SSH, Signal, WhatsApp, Solana, default TLS 1.3 key exchange',zh:'SSH、Signal、WhatsApp、Solana、TLS 1.3 默认密钥交换'},tag:tg('t-un','Not named','未点名'),st:{en:'On the NSA inventory per Forbes, with no specific attack reported; Cloudflare\'s CEO said to treat all ECC as at risk',zh:'据 Forbes 在 NSA 排查清单内，无具体攻击报道；Cloudflare CEO 建议所有 ECC 都视为有风险'},fix:{en:'Adopt hybrid mode first (e.g. X25519 + ML-KEM), then replace signatures',zh:'先上"混合模式"（如 X25519 + ML-KEM），再逐步替换签名'}},
+ {n:'Classic Diffie-Hellman',k:{en:'Key exchange (finite-field discrete log)',zh:'密钥交换（有限域离散对数）'},use:{en:'Older IPsec VPNs, legacy TLS configurations',zh:'旧版 IPsec VPN、遗留 TLS 配置'},tag:tg('t-rep','Not mentioned','未提及'),st:{en:'Background: same discrete-log family as ECC, usually migrated together with RSA and ECC',zh:'背景知识：与 ECC 同属离散对数类，通常与 RSA、ECC 一并迁移'},fix:{en:'Replace along with VPN hardware upgrades',zh:'随 VPN 设备升级替换'}},
+ {n:'NIST PQC<br>ML-KEM / ML-DSA / SLH-DSA',k:{en:'Replacements (lattices, hashes)',zh:'替代方案（格、哈希）'},use:{en:'Being deployed by major browsers, clouds and operating systems',zh:'各大浏览器、云服务、操作系统正在部署'},tag:tg('t-ok','Confirmed unaffected','已证实不受影响'),st:{en:'Stated explicitly by both labs; Anthropic\'s earlier theoretical lattice paper is called unrelated and impractical',zh:'两家实验室明确表示；此前 Anthropic 的格密码理论攻击论文被称无关且参数不现实'},fix:{en:'The migration target; hash-based SLH-DSA is a conservative backup',zh:'迁移目标；SLH-DSA 基于哈希，可作保守备份'}},
+ {n:'Symmetric and hashes<br>AES / SHA-256 / Keccak',k:{en:'Encryption, integrity, mining',zh:'数据加密、完整性、挖矿'},use:{en:'Disk and database encryption, Bitcoin mining and addresses, Ethereum addresses',zh:'磁盘与数据库加密、比特币挖矿与地址、以太坊地址'},tag:tg('t-rep','Not mentioned','未提及'),st:{en:'Background: generally considered safe with longer keys (AES-256)',zh:'背景知识：通常认为加长密钥（AES-256）即可应对'},fix:{en:'Keep AES-256 and SHA-256 or stronger',zh:'维持 AES-256、SHA-256 以上强度'}}
+];
+const DOMS = [
+ ['hi',{en:'Websites and cloud (TLS/HTTPS)',zh:'网站与云服务（TLS/HTTPS）'},{en:'Key exchange for every public service. Cloudflare, Google and Apple are rolling out hybrid post-quantum TLS; self-hosted services should check load balancers and gateways.',zh:'所有对外服务的密钥交换。Cloudflare、Google、Apple 已在推进混合后量子 TLS，自建服务需检查负载均衡和网关是否支持。'}],
+ ['hi',{en:'"Harvest now, decrypt later" data',zh:'"先存储后解密"的敏感数据'},{en:'Government, medical, legal and financial records: attackers can capture ciphertext today and decrypt it later. The longer it must stay secret, the sooner it should migrate.',zh:'政府、医疗、法律、金融档案：攻击者可以现在截获密文，等将来解开。保密期越长越要优先迁移。'}],
+ ['hi',{en:'Certificates and code signing (PKI)',zh:'证书与代码签名（PKI）'},{en:'If root certificates or firmware signing keys fall, attackers can push fake official updates, and root replacement takes years.',zh:'根证书、固件和软件更新签名一旦失守，可冒充官方推送恶意更新，且根证书更换周期以年计。'}],
+ ['hi',{en:'Blockchains and digital assets',zh:'区块链与数字资产'},{en:'Signatures decide who can spend the money, public keys stay on-chain for years, and protocol upgrades need community consensus; see the next section.',zh:'签名直接决定"谁能花这笔钱"，而公钥长期公开在链上，协议升级又需要社区共识，见下一板块。'}],
+ ['md',{en:'Payments and banking',zh:'金融支付与银行'},{en:'EMV cards, online banking and interbank messaging (SWIFT) rely heavily on RSA and ECC and are regulated, so they need an early place on the roadmap.',zh:'卡片 EMV、网银、跨行报文（SWIFT）大量使用 RSA 与 ECC，受监管约束，需尽早列入迁移路线图。'}],
+ ['md',{en:'VPN, SSH and corporate networks',zh:'VPN、SSH 与企业内网'},{en:'The gateway to remote access and server admin. OpenSSH already defaults to hybrid post-quantum key exchange; the focus is old VPN appliances.',zh:'远程访问和服务器管理的入口；OpenSSH 已默认支持后量子混合密钥交换，重点是老旧 VPN 设备。'}],
+ ['md',{en:'Messaging',zh:'即时通讯'},{en:'Signal and iMessage already ship post-quantum protocols; in-house chat and email encryption need to follow.',zh:'Signal、iMessage 已上线后量子协议；企业自建 IM 和邮件加密需要跟进。'}],
+ ['lo',{en:'IoT and long-lived devices',zh:'物联网与长寿命设备'},{en:'Cars, industrial controls and medical devices last 10–20 years and are hard to update remotely; require post-quantum support in devices bought today.',zh:'汽车、工控、医疗器械寿命 10 到 20 年且难以远程升级，现在采购的设备就应要求支持后量子算法。'}]
+];
+const VS = [
+ [{en:'Signature scheme',zh:'签名算法'},{en:'ECDSA and Schnorr (secp256k1)',zh:'ECDSA 与 Schnorr（secp256k1）'},{en:'Accounts use ECDSA (secp256k1); validators use BLS',zh:'外部账户 ECDSA（secp256k1）；验证者用 BLS'}],
+ [{en:'Public-key exposure',zh:'公钥暴露面'},{en:'Early P2PK, reused addresses, Taproot outputs; Standard Chartered estimates ~2M BTC with visible keys',zh:'早期 P2PK、复用地址、Taproot 输出；渣打估约 200 万枚 BTC 公钥可见'},{en:'Any account that has sent a transaction has a recoverable key, so exposure is wider',zh:'发过交易的外部账户公钥均可恢复，暴露面更广'}],
+ [{en:'Upgrade path',zh:'升级路径'},{en:'Needs a soft fork for new signatures and output types; consensus is slow',zh:'需要软分叉引入新签名和新输出类型，社区共识慢'},{en:'Account abstraction and EIP-8141 (Frames) let accounts switch schemes; more flexible',zh:'账户抽象与 EIP-8141（Frames）可让账户换签名方案，路径更灵活'}],
+ [{en:'Developer response',zh:'开发者回应'},{en:'Nine core contributors promise drafts by end of January 2027, no activation date; Adam Back calls it "under control"',zh:'9 位核心贡献者承诺 2027 年 1 月底前提交草案，无激活日期；Adam Back 称"在掌控中"'},{en:'Ethlabs pulled FOCIL to make room for post-quantum work; Drake proposes finishing by Dec 2028, Foundation\'s internal deadline Dec 2029, reviewed in January',zh:'Ethlabs 撤出 FOCIL 让路后量子工作；Drake 提议 2028 年 12 月完成，基金会内部期限 2029 年 12 月，1 月复审'}],
+ [{en:'Price shock',zh:'价格冲击'},{en:'About −27% from Dec 1 to Dec 5; low near $41,000',zh:'12/1 至 12/5 约 −27%，低点约 $41,000'},{en:'−13.2% in 24 hours to Dec 5, worse than BTC',zh:'12/5 的 24 小时 −13.2%，跌幅大于 BTC'}],
+ [{en:'Hardest problem',zh:'主要难题'},{en:'What to do with dormant coins whose keys are exposed and may be lost (including Satoshi-era coins)',zh:'如何处理公钥已暴露、私钥可能遗失的"沉睡币"（含中本聪时期的币）'},{en:'Migration depends on wallets and users one by one; Buterin says most remaining work is on wallets',zh:'迁移要靠钱包和用户逐个完成，Buterin 认为剩余工作主要在钱包端'}]
+];
+const BREG = [
+ {who:{en:'UK NCSC',zh:'英国 NCSC'},what:{en:'Highest-priority migration by 1 Jan 2031; CTO: deadlines "aren\'t optional", but the public should not worry about bank accounts',zh:'最高优先级迁移 2031 年 1 月 1 日前完成；CTO 称期限"不是可选项"，但公众不必担心银行账户'},st:'rep',src:['star','bd','pre']},
+ {who:{en:'Bank of England',zh:'英国央行'},what:{en:'Working "expediently" to implement NCSC advice on crypto agility and PQC',zh:'正"迅速"落实 NCSC 关于密码可替换性与后量子迁移的建议'},st:'rep',src:['star']},
+ {who:{en:'European Central Bank',zh:'欧洲央行'},what:{en:'Monitoring implications for supervision and TARGET Services; reported plan to write to bank heads unconfirmed',zh:'关注对监管和 TARGET 服务的影响；据报将致函银行负责人，未证实'},st:'rep',src:['star','db']},
+ {who:{en:'Bank of Spain',zh:'西班牙央行'},what:{en:'Says payments could be affected; coordinating an Iberian migration with the Bank of Portugal',zh:'称支付可能受影响；与葡萄牙央行协调伊比利亚地区迁移'},st:'rep',src:['star','pre']},
+ {who:{en:'FINMA (Switzerland)',zh:'瑞士 FINMA'},what:{en:'Survey of 60 institutions: concrete strategies often missing; "action is required"',zh:'调查 60 家机构：常缺乏具体策略；"需要采取行动"'},st:'rep',src:['star','pre']},
+ {who:{en:'Singapore CSA',zh:'新加坡网络安全局'},what:{en:'Critical infrastructure (incl. major banks) to migrate by end-2031, others by 2035; no new MAS statement found',zh:'关键基础设施（含主要银行）2031 年底前迁移，其他 2035 年前；未见金管局新声明'},st:'rep',src:['pre']},
+ {who:{en:'HSBC',zh:'汇丰'},what:{en:'Reportedly paused non-mandatory changes; critical services quantum-safe by 2030',zh:'据报暂停非强制变更；2030 年前关键服务实现量子安全'},st:'un',src:['db']},
+ {who:{en:'CIBC, Royal Bank of Canada',zh:'加拿大帝国商业银行、加拿大皇家银行'},what:{en:'Said on earnings calls they are strengthening defenses',zh:'在业绩会上表示正在加强防御'},st:'un',src:['db']},
+ {who:{en:'Visa, Mastercard, SWIFT, Fed, HKMA, MAS',zh:'Visa、Mastercard、SWIFT、美联储、香港金管局、新加坡金管局'},what:{en:'No public statement found in the sources reviewed',zh:'在已查阅来源中未发现公开声明'},st:'none',src:[]}
+];
+const BSYS = [
+ {sys:{en:'Online and mobile banking',zh:'网银与手机银行'},cr:{en:'TLS with RSA or ECDHE key exchange; RSA or P-256 certificates',zh:'TLS（RSA 或 ECDHE 密钥交换）；RSA 或 P-256 证书'},ex:{en:'High. Chrome and Edge reportedly stop trusting P-256 CA chains on 15 Mar 2027',zh:'高。据报 Chrome、Edge 将于 2027-03-15 停止信任 P-256 CA 证书链'},fix:{en:'Hybrid TLS (X25519MLKEM768); plan certificate changes with your CA',zh:'混合 TLS（X25519MLKEM768）；与 CA 规划证书更换'}},
+ {sys:{en:'Mobile wallets, passkeys, app signing',zh:'移动钱包、Passkey、App 签名'},cr:{en:'ECDSA P-256 (payment tokens, FIDO passkeys)',zh:'ECDSA P-256（支付令牌、FIDO Passkey）'},ex:{en:'High if P-256 is the weak curve; named by outlets, not officials',zh:'若 P-256 确有问题则高；媒体提及，官方未点名'},fix:{en:'Track platform (Apple, Google) and FIDO Alliance updates',zh:'跟进苹果、谷歌平台与 FIDO 联盟更新'}},
+ {sys:{en:'EMV chip cards and terminals',zh:'EMV 芯片卡与终端'},cr:{en:'Background: RSA for card authentication (DDA/CDA) and issuer keys',zh:'背景知识：卡片认证（DDA/CDA）与发卡行密钥使用 RSA'},ex:{en:'Medium to high; cards live 3–5 years and terminals longer; not named this week',zh:'中到高；卡片寿命 3–5 年，终端更长；本周未被点名'},fix:{en:'Ask card schemes for their post-quantum roadmap; avoid long-validity keys in new issuance',zh:'向卡组织索取后量子路线图；新发卡避免超长有效期密钥'}},
+ {sys:{en:'Interbank messaging and RTGS (SWIFT, TARGET)',zh:'跨行报文与实时全额结算（SWIFT、TARGET）'},cr:{en:'Background: PKI certificates, signed messages, TLS links, HSM-held keys',zh:'背景知识：PKI 证书、报文签名、TLS 链路、HSM 中的密钥'},ex:{en:'High value, slow to change; ECB is monitoring TARGET Services',zh:'价值高、更换慢；欧洲央行正关注 TARGET 服务'},fix:{en:'Inventory certificates and signing keys; follow network operator guidance',zh:'盘点证书与签名密钥；按网络运营方指引执行'}},
+ {sys:{en:'Hardware security modules and key management',zh:'硬件安全模块（HSM）与密钥管理'},cr:{en:'Background: store RSA and ECC root and signing keys',zh:'背景知识：存放 RSA、ECC 根密钥与签名密钥'},ex:{en:'Foundational: if HSMs can\'t run ML-KEM or ML-DSA, nothing above can migrate',zh:'基础环节：HSM 不支持 ML-KEM/ML-DSA，上层都无法迁移'},fix:{en:'Confirm firmware support and upgrade path with HSM vendors now',zh:'立即与 HSM 厂商确认固件支持和升级路径'}},
+ {sys:{en:'Digital identity and e-signatures',zh:'电子身份与电子签名'},cr:{en:'Background: national eID cards and signing certificates use RSA or ECC',zh:'背景知识：国家电子身份卡与签名证书使用 RSA 或 ECC'},ex:{en:'High; signed contracts must stay valid for years. Estonia targets ID chips by 2030',zh:'高；已签合同需多年有效。爱沙尼亚目标 2030 年完成身份证芯片升级'},fix:{en:'Plan re-signing or long-term validation for critical documents',zh:'为关键文件规划重签或长期验证'}},
+ {sys:{en:'Archives and records (KYC, loans)',zh:'档案与记录（KYC、贷款）'},cr:{en:'Encrypted at rest with symmetric keys, often wrapped by RSA or ECC',zh:'静态数据用对称密钥加密，密钥常由 RSA 或 ECC 封装'},ex:{en:'"Harvest now, decrypt later" risk for data intercepted in transit',zh:'传输中被截获的数据存在"先存储后解密"风险'},fix:{en:'Move key wrapping to ML-KEM; keep AES-256',zh:'密钥封装迁移到 ML-KEM；保持 AES-256'}}
+];
+const BDO = [
+ {en:'Build a full cryptographic inventory covering online banking, cards, payment links, HSMs, vendors and third parties.',zh:'建立完整的密码资产清单：网银、卡片、支付链路、HSM、供应商与第三方。'},
+ {en:'Prioritize by data lifetime and replacement time: HSMs, PKI roots, interbank links and card keys first.',zh:'按数据保密期与更换周期排序：HSM、PKI 根、跨行链路与卡片密钥优先。'},
+ {en:'Turn on hybrid post-quantum TLS on customer-facing channels now; it is already supported by major browsers and CDNs.',zh:'面向客户的渠道立即启用混合后量子 TLS，主流浏览器和 CDN 已支持。'},
+ {en:'Get written post-quantum roadmaps from HSM vendors, card schemes, core-banking and payment providers.',zh:'向 HSM 厂商、卡组织、核心系统与支付服务商索取书面后量子路线图。'},
+ {en:'Prepare a board-level migration plan with dates; regulators such as FINMA and the ECB are already asking.',zh:'准备有时间表的董事会级迁移计划，FINMA、欧洲央行等已在询问。'},
+ {en:'Expect phishing that uses the news; brief customers and staff before attackers do.',zh:'预计会出现借新闻行骗的钓鱼，先于攻击者向客户和员工做好提示。'}
+];
+const BCUST = [
+ {en:'Officials say bank accounts are not being drained; there is no need to move money or close accounts.',zh:'官方表示银行账户没有被掏空，不需要转移资金或销户。'},
+ {en:'Your bank will make the changes in its systems; keep your banking app and phone updated.',zh:'系统升级由银行负责；保持银行 App 和手机系统更新即可。'},
+ {en:'Your bank will never ask for your password, PIN or one-time code because of an "encryption upgrade".',zh:'银行绝不会以"加密升级"为由索要密码、PIN 或验证码。'},
+ {en:'You may receive a new card earlier than usual as banks rotate keys; check any card-replacement notice through the bank\'s official app.',zh:'银行更换密钥时可能提前给你换卡；收到换卡通知请通过银行官方 App 核实。'}
+];
+const EXPO = [
+ [{en:'BTC: early P2PK outputs (Satoshi era)',zh:'BTC：早期 P2PK 输出（中本聪时期）'},'y'],
+ [{en:'BTC: any address you have spent from or reused',zh:'BTC：花费过或重复使用的地址'},'y'],
+ [{en:'BTC: Taproot (bc1p…) outputs',zh:'BTC：Taproot（bc1p…）输出'},'y'],
+ [{en:'BTC: fresh SegWit/legacy address, never spent',zh:'BTC：从未花费过的 SegWit/传统地址'},'n'],
+ [{en:'ETH: account that has sent any transaction',zh:'ETH：发过任何交易的账户'},'y'],
+ [{en:'ETH: address that has only received',zh:'ETH：只收过款、从未发出交易的地址'},'n']
+];
+const GUIDE = [
+ {id:'holders',h:{en:'Bitcoin and Ethereum holders',zh:'比特币与以太坊持有者'},
+  sub:{en:'Main risk today: price swings, leverage and scams, not theft',zh:'当前主要风险：价格波动、杠杆和诈骗，而不是被盗'},
+  doit:[
+   {en:'Check which of your addresses expose a public key (see the table on the Crypto impact tab). For long-term BTC savings, prefer a fresh native SegWit (bc1q…) address that has never sent funds.',zh:'先确认哪些地址的公钥已暴露（见"加密货币影响"页的表）。长期存放的 BTC，优先放在从未花费过的原生 SegWit（bc1q…）新地址。'},
+   {en:'Stop reusing addresses. Use a new receive address every time; most wallets do this by default.',zh:'停止地址复用，每次收款用新地址，多数钱包默认如此。'},
+   {en:'On Ethereum, keep long-term holdings in an address that has never sent a transaction, or a smart-contract wallet that can switch signature schemes later.',zh:'以太坊长期持仓放在从未发出交易的地址，或将来可更换签名方案的智能合约钱包里。'},
+   {en:'Cut leverage. Over $4.48B was liquidated in a day; rumor-driven moves hit leveraged positions first.',zh:'降低杠杆。一天爆仓超过 44.8 亿美元，传闻引发的波动最先伤到杠杆仓位。'},
+   {en:'For coins on exchanges, follow the exchange\'s official announcements; custody security is on them.',zh:'放在交易所的币，关注交易所官方公告，托管安全由交易所负责。'}],
+  watch:[
+   {en:'Phishing: "quantum-safe migration", "upgrade your wallet" or airdrop pages. Never type your seed phrase anywhere except your own hardware wallet.',zh:'钓鱼："量子安全迁移""钱包升级"或空投页面。助记词只在自己的硬件钱包上输入，任何网页都不行。'},
+   {en:'Scam "quantum-resistant" tokens and fake wallet apps riding the news.',zh:'借势发行的"抗量子"骗局代币和假钱包 App。'},
+   {en:'Check a claim\'s source tag before trading on it; several viral claims were denied.',zh:'交易前先看消息的可信度标签，已有多条热传说法被否认。'},
+   {en:'Real milestones: Bitcoin post-quantum drafts and Ethereum\'s timeline review, both January 2027.',zh:'真正的节点：比特币后量子草案与以太坊时间表复审，都在 2027 年 1 月。'}]},
+ {id:'devs',h:{en:'Developers and ops teams',zh:'开发者与运维'},
+  sub:{en:'Start migrating now: inventory, hybrid, agility',zh:'现在就开始迁移：盘点、混合、可替换'},
+  doit:[
+   {en:'Inventory every use of RSA, ECDSA, ECDH and Ed25519: TLS and mTLS, SSH, VPN, JWT (RS256/ES256), code and CI signing, KMS/HSM keys, key wrapping, wallets.',zh:'盘点所有 RSA、ECDSA、ECDH、Ed25519 的用处：TLS 与 mTLS、SSH、VPN、JWT（RS256/ES256）、代码与 CI 签名、KMS/HSM 密钥、密钥封装、钱包。'},
+   {en:'Turn on hybrid post-quantum key exchange (X25519MLKEM768) in TLS; it ships in OpenSSL 3.5, BoringSSL, AWS-LC, Go and major browsers and CDNs.',zh:'在 TLS 中启用混合后量子密钥交换（X25519MLKEM768），OpenSSL 3.5、BoringSSL、AWS-LC、Go 及主流浏览器和 CDN 已支持。'},
+   {en:'Upgrade OpenSSH so mlkem768x25519-sha256 is used (default in OpenSSH 10); replace VPN appliances that can\'t do post-quantum.',zh:'升级 OpenSSH 以使用 mlkem768x25519-sha256（OpenSSH 10 起默认）；不支持后量子的 VPN 设备列入更换。'},
+   {en:'Prioritize long-lived secrets ("harvest now, decrypt later") and signing roots: root CAs, firmware and release signing.',zh:'优先处理长期机密（"先存储后解密"）和签名根：根 CA、固件与发布签名。'},
+   {en:'Build crypto agility: no hard-coded algorithms or curves, shorter certificate lifetimes, and room for bigger keys (ML-DSA signatures are about 2.4–4.6 KB).',zh:'做到算法可替换：不写死算法和曲线，缩短证书有效期，为更大的密钥和签名留余量（ML-DSA 签名约 2.4–4.6 KB）。'},
+   {en:'Ask your CA about P-256 certificates and a P-384 or post-quantum path, given Chrome\'s reported March 2027 date.',zh:'鉴于据报 Chrome 2027 年 3 月的时间点，向 CA 确认 P-256 证书的替换路径（P-384 或后量子）。'}],
+  watch:[
+   {en:'Don\'t roll your own post-quantum crypto; use vetted libraries.',zh:'不要自己实现后量子密码，使用经过审计的库。'},
+   {en:'Use hybrid, don\'t drop classical algorithms outright: if one side fails, the other still protects you.',zh:'用混合模式，不要直接丢弃经典算法：一边出问题，另一边仍能保护。'},
+   {en:'Larger handshakes can break middleboxes, MTU limits and old clients; test before rollout.',zh:'更大的握手包可能触发中间设备、MTU 和旧客户端问题，上线前先测试。'},
+   {en:'If agents or bots hold wallet keys, avoid address reuse and keep funds in addresses whose keys are not exposed.',zh:'如果 AI Agent 或机器人管理钱包私钥，避免地址复用，资金放在公钥未暴露的地址。'},
+   {en:'Follow NIST, NSA CNSA 2.0 and UK NCSC (top priorities by 1 Jan 2031) for deadlines.',zh:'截止时间参考 NIST、NSA CNSA 2.0 和英国 NCSC（最高优先级 2031 年 1 月 1 日前）。'}]},
+ {id:'users',h:{en:'Everyday users',zh:'普通用户'},
+  sub:{en:'Mostly handled for you: keep updating, watch for scams',zh:'大部分由厂商处理：保持更新，提防诈骗'},
+  doit:[
+   {en:'Turn on automatic updates for your phone, computer, browser and apps; most protection arrives silently this way.',zh:'打开手机、电脑、浏览器和 App 的自动更新，大部分防护会这样悄悄到位。'},
+   {en:'Prefer messaging apps that already use post-quantum protection, such as Signal and iMessage.',zh:'优先使用已上线后量子保护的通讯软件，如 Signal、iMessage。'},
+   {en:'Keep using password managers, passkeys and two-factor login; providers will migrate them. Don\'t switch security off.',zh:'继续使用密码管理器、Passkey 和双重验证，厂商会负责迁移，不要因此关闭安全功能。'},
+   {en:'Replace devices that no longer get updates, especially old routers and phones.',zh:'更换已停止更新的设备，尤其是老旧路由器和手机。'}],
+  watch:[
+   {en:'Scams using the news: "your bank encryption is broken, verify your account now" emails, texts or calls. Banks never ask for passwords or one-time codes.',zh:'借新闻行骗："银行加密被攻破，请立即验证账户"之类的邮件、短信或电话。银行从不索要密码或验证码。'},
+   {en:'No need to panic: officials say there is no immediate, widespread threat and bank accounts are not being drained.',zh:'不必恐慌：官方称没有迫在眉睫的大范围威胁，银行账户没有被掏空。'},
+   {en:'For documents that must stay private for many years, use services that say they support post-quantum encryption.',zh:'需要保密多年的文件，选择明确支持后量子加密的服务。'}]}
+];
+const WATCH = [
+ [{en:'Are the algorithms named?',zh:'受影响算法是否公开'},{en:'The labs won\'t publish methods, but if the government or NIST names specific algorithms or curves, markets will reprice.',zh:'实验室说不公开方法，但若政府或 NIST 点名具体算法与曲线，市场会重新定价。'}],
+ [{en:'January 2027: Bitcoin drafts',zh:'2027 年 1 月：比特币草案'},{en:'Core developers promised post-quantum drafts by month end; watch for an activation path.',zh:'核心开发者承诺月底前提交后量子方案草案，看是否有激活路径。'}],
+ [{en:'January 2027: Ethereum timeline review',zh:'2027 年 1 月：以太坊时间表复审'},{en:'The Foundation will review its 2029 deadline and may move toward Drake\'s 2028 or the pqai27 proposal\'s 2027.',zh:'基金会将复审 2029 年期限，可能向 Drake 的 2028 年或 pqai27 的 2027 年靠拢。'}],
+ [{en:'Dormant coins moving on-chain',zh:'链上沉睡币异动'},{en:'If coins in early P2PK addresses suddenly move, it could be the first sign of a real attack and needs checking at once.',zh:'若早期 P2PK 地址的币突然移动，可能是首个实际攻击信号，需第一时间核实。'}],
+ [{en:'Chrome and P-256',zh:'Chrome 与 P-256'},{en:'Whether Google confirms the March 2027 distrust date for P-256 CA keys in its own post.',zh:'Google 是否在官方博客确认 2027 年 3 月停止信任 P-256 CA 密钥。'}]
+];
+const UI = {
+ upd:{en:'Data as of ',zh:'数据截至 '},all:{en:'All',zh:'全部'},src:{en:'Sources: ',zh:'来源：'},
+ count:{en:(a,b)=>`${a} of ${b} events`,zh:(a,b)=>`${a} / ${b} 条`},
+ hAlgo:{en:['Algorithm','Where it is used','Status in this event','Recommendation'],zh:['算法','主要应用领域','本次事件中的状态','建议']},
+ hVs:{en:['Aspect','Bitcoin','Ethereum'],zh:['维度','比特币','以太坊']},
+ lv:{hi:[{en:'Priority',zh:'优先'},'t-hi'],md:[{en:'Plan early',zh:'尽早规划'},'t-md'],lo:[{en:'Long term',zh:'长期'},'t-lo']},
+ mon:{en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],zh:null},
+ pins:[{en:'Government & industry warn',zh:'政府与企业警告'},{en:'StanChart cut, flash crash',zh:'渣打下调、闪崩'},{en:'Labs\' joint statement',zh:'实验室联合声明'}],
+ pts:{close:{en:'Dec 1 close $59.6K',zh:'12/1 收盘 $59.6K'},d3:{en:'Dec 3 ~$51K',zh:'12/3 ~$51K'},crash:{en:'Flash crash ~$42K',zh:'闪崩 ~$42K'},low:{en:'Low ~$41K',zh:'低点 ~$41K'}}
+};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const fmtD = d => { const [m,dd] = d.slice(-5).split('-'); return L==='zh' ? `${+m}/${+dd}` : `${UI.mon.en[+m-1]} ${+dd}`; };
+let filt = 'all';
+const drawChips = () => { $('chips').innerHTML = [['all',UI.all],...Object.entries(CAT)].map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===filt}">${tr(v)}</button>`).join(''); };
+let keyOnly = false, query = '';
+const isNew = e => (Date.parse(UPDATED) - Date.parse(e.d)) / 864e5 <= 1;
+const drawTL = () => {
+  const q = query.trim().toLowerCase();
+  const list = EVENTS.filter(e=>(filt==='all'||e.cat===filt)&&(!keyOnly||e.key)&&(!q||(tr(e.title)+' '+tr(e.text)).toLowerCase().includes(q))).slice().reverse();
+  $('tl').innerHTML = list.length ? list.map(e=>`<li class="ev${e.pin?'':' dim'}" id="ev-${e.id}"><div class="d">${fmtD(e.d)}${e.t?`<small>${esc(tr(e.t))}</small>`:''}</div><span class="pin" aria-hidden="true">${e.pin||''}</span><div class="body"><div class="meta"><span class="tag ${T[e.st][1]}">${tr(T[e.st][0])}</span><span class="k">${tr(CAT[e.cat])}</span>${isNew(e)?'<span class="tag t-new">NEW</span>':''}${e.key?`<span class="k">${tr({en:'Key',zh:'关键'})}</span>`:''}</div><h4>${esc(tr(e.title))}</h4><p class="clamp">${esc(tr(e.text))}</p><div class="src">${tr(UI.src)}${e.src.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener">${esc(tr(S[k][0]))}</a>`).join('')}</div><div class="acts"><button type="button" class="more" data-act="more" aria-expanded="false">${tr({en:'Read more',zh:'展开'})}</button><button type="button" data-act="link" data-id="${e.id}">${tr({en:'Copy link',zh:'复制链接'})}</button></div></div></li>`).join('') : `<li class="empty">${tr({en:'No events match.',zh:'没有符合条件的事件。'})}</li>`;
+  for (const p of $('tl').querySelectorAll('.clamp')) { if (p.scrollHeight <= p.clientHeight + 2) p.closest('.ev').querySelector('.more').hidden = true; }
+  $('tlcount').textContent = tr(UI.count)(list.length, EVENTS.length);
+};
+const s = $('sv');
+const PX = [
+ {h:24,p:59600,l:'close'},{h:66,p:51000,l:'d3'},{h:97,p:42000,l:'crash'},{h:106,p:41000,l:'low'},
+ {h:113.35,p:43300},{h:113.4,p:44700},{h:113.77,p:44900,raw:'$44.9K'},{h:116,p:43200},{h:117.17,p:43250,raw:'$43.25K'}
+];
+const PINS = [{h:44,n:1},{h:97,n:2},{h:113.35,n:3}];
+const draw = () => {
+  const W = s.clientWidth, H = s.clientHeight; if(!W||!H) return;
+  const m = {l:W<520?44:56,r:W<520?14:28,t:34,b:30};
+  const X = h => m.l+h/120*(W-m.l-m.r);
+  const Y = p => m.t+(1-(p-38000)/24000)*(H-m.t-m.b);
+  let g='';
+  for(let p=40000;p<=60000;p+=W<520?10000:5000){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(p)+4}" text-anchor="end">$${p/1000}K</text>`;}
+  for(let d=1;d<=5;d++){const h=(d-1)*24;g+=`<line x1="${X(h)}" x2="${X(h)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${X(h)+4}" y="${H-m.b+18}">${fmtD('12-'+d)}</text>`;}
+  PINS.forEach((p,i)=>{const x=X(p.h);g+=`<line x1="${x}" x2="${x}" y1="${m.t-6}" y2="${H-m.b}" stroke="var(--red)" stroke-width="1.5"/><circle cx="${x}" cy="${m.t-14}" r="11" fill="var(--red)"/><text x="${x}" y="${m.t-10}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:700">${p.n}</text>`;if(W>=700){const left=p.n>=2;g+=`<text x="${left?x-16:x+16}" y="${m.t-10}" text-anchor="${left?'end':'start'}">${esc(tr(UI.pins[i]))}</text>`;}});
+  let d='';
+  PX.forEach((p,i)=>{d+=(i?'L':'M')+X(p.h)+','+Y(p.p);});
+  g+=`<path class="line" d="${d}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>`;
+  PX.forEach((p,i)=>{const lab=p.l?tr(UI.pts[p.l]):p.raw;g+=`<circle cx="${X(p.h)}" cy="${Y(p.p)}" r="${lab?4.5:3}" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;
+    if(lab&&(W>=520||i===0||i===3)){const anc=i===0?'start':(p.h>110?'end':'middle');const dy=(p.p<42000||i===PX.length-1)?20:-12;g+=`<text x="${X(p.h)+(i===0?6:0)}" y="${Y(p.p)+dy}" text-anchor="${anc}" style="fill:var(--ink)">${esc(lab)}</text>`;}});
+  s.innerHTML = g;
+};
+const render = () => {
+  document.documentElement.lang = L==='zh' ? 'zh-CN' : 'en';
+  document.title = L==='zh' ? '加密危机追踪' : 'Crypto Crisis Tracker';
+  $('b-en').setAttribute('aria-pressed', L==='en'); $('b-zh').setAttribute('aria-pressed', L==='zh');
+  $('upd').textContent = tr(UI.upd)+UPDATED;
+  document.querySelectorAll('.upd2').forEach(e=>e.textContent=UPDATED);
+  $('h-algo').innerHTML = tr(UI.hAlgo).map(h=>`<th>${h}</th>`).join('');
+  $('h-vs').innerHTML = tr(UI.hVs).map(h=>`<th>${h}</th>`).join('');
+  $('algos').innerHTML = ALGOS.map(a=>`<tr><td><b>${a.n}</b><br><span class="note">${tr(a.k)}</span></td><td>${tr(a.use)}</td><td>${tr(a.tag)}${tr(a.st)}</td><td>${tr(a.fix)}</td></tr>`).join('');
+  $('doms').innerHTML = DOMS.map(x=>`<div class="box"><h4>${tr(x[1])}<span class="tag ${UI.lv[x[0]][1]}">${tr(UI.lv[x[0]][0])}</span></h4><p>${tr(x[2])}</p></div>`).join('');
+  $('vs').innerHTML = VS.map(r=>`<tr><td><b>${tr(r[0])}</b></td><td>${tr(r[1])}</td><td>${tr(r[2])}</td></tr>`).join('');
+  $('expo').innerHTML = EXPO.map(r=>`<tr><td>${tr(r[0])}</td><td><span class="tag ${r[1]==='y'?'t-un':'t-rep'}">${r[1]==='y'?tr({en:'Exposed',zh:'已暴露'}):tr({en:'Hidden',zh:'未暴露'})}</span></td></tr>`).join('');
+  $('who').innerHTML = GUIDE.map(g=>`<article class="card" id="g-${g.id}"><h3>${tr(g.h)}</h3><p class="note">${tr(g.sub)}</p><h4>${tr({en:'Do now',zh:'现在就做'})}</h4><ol>${g.doit.map(x=>`<li>${tr(x)}</li>`).join('')}</ol><h4 class="no">${tr({en:'Watch out for',zh:'需要警惕'})}</h4><ul>${g.watch.map(x=>`<li>${tr(x)}</li>`).join('')}</ul></article>`).join('');
+  $('h-breg').innerHTML = tr({en:['Who','What they said or did','Status','Sources'],zh:['机构','表态或行动','可信度','来源']}).map(h=>`<th>${h}</th>`).join('');
+  $('breg').innerHTML = BREG.map(r=>`<tr><td><b>${tr(r.who)}</b></td><td>${tr(r.what)}</td><td>${r.st==='none'?'<span class="note">–</span>':`<span class="tag ${T[r.st][1]}">${tr(T[r.st][0])}</span>`}</td><td class="note">${r.src.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener">${esc(tr(S[k][0]))}</a>`).join('<br>')}</td></tr>`).join('');
+  $('h-bsys').innerHTML = tr({en:['System','Cryptography used','Exposure','Recommended action'],zh:['系统','所用密码','暴露程度','建议行动']}).map(h=>`<th>${h}</th>`).join('');
+  $('bsys').innerHTML = BSYS.map(r=>`<tr><td><b>${tr(r.sys)}</b></td><td>${tr(r.cr)}</td><td>${tr(r.ex)}</td><td>${tr(r.fix)}</td></tr>`).join('');
+  $('bdo').innerHTML = BDO.map(x=>`<li>${tr(x)}</li>`).join('');
+  $('bcust').innerHTML = BCUST.map(x=>`<li>${tr(x)}</li>`).join('');
+  $('watch').innerHTML = WATCH.map(w=>`<div class="box"><h4>${tr(w[0])}</h4><p>${tr(w[1])}</p></div>`).join('');
+  document.querySelectorAll('.stack td[data-l]').forEach(c=>c.removeAttribute('data-l'));
+  const nw = EVENTS.filter(isNew).slice().reverse();
+  $('status').innerHTML = `<div class="st1"><span class="lvl"><span class="live" aria-hidden="true"></span>${tr({en:'Threat level',zh:'威胁等级'})}: ${esc(tr(STATUS.lvl))}</span><span>${esc(tr(STATUS.text))}</span></div><div class="st2"><b>${tr({en:'Last 24 hours',zh:'最近 24 小时'})}</b> <span class="note">(${tr({en:'to',zh:'截至'})} ${UPDATED})</span><ul>${nw.map(e=>`<li><a href="#ev-${e.id}" data-go="${e.id}">${esc(tr(e.title))}</a></li>`).join('')}</ul></div>`;
+  $('fixes').innerHTML = FIXES.map(x=>`<li><span class="note">${x.d}</span> ${esc(tr(x.t))}</li>`).join('');
+  $('q').placeholder = tr({en:'Search events',zh:'搜索事件'});
+  $('q').setAttribute('aria-label', $('q').placeholder);
+  drawChips(); drawTL(); draw();
+};
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('ct-lang',L);}catch(err){}render();});
+const goTo = id => { const el = document.getElementById('ev-'+id); if (!el) { filt='all'; keyOnly=false; query=''; $('keyonly').checked=false; $('q').value=''; drawChips(); drawTL(); } const t = document.getElementById('ev-'+id); if (!t) return; document.querySelectorAll('.ev.hit').forEach(x=>x.classList.remove('hit')); t.classList.add('hit'); const box=$('tl'); if (getComputedStyle(box).overflowY==='auto') { box.scrollTo({top:t.offsetTop-box.offsetTop-8,behavior:'smooth'}); if (window.innerWidth<=900) $('timeline').scrollIntoView({behavior:'smooth'}); else window.scrollTo({top:0,behavior:'smooth'}); } else t.scrollIntoView({behavior:'smooth',block:'start'}); };
+$('status').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();try{history.replaceState(null,'','#ev-'+a.dataset.go);}catch(err){}goTo(a.dataset.go);});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;
+  if(b.dataset.act==='more'){const p=b.closest('.ev').querySelector('.clamp');const open=p.classList.toggle('open');b.setAttribute('aria-expanded',open);b.textContent=open?tr({en:'Show less',zh:'收起'}):tr({en:'Read more',zh:'展开'});}
+  else {const url=location.href.split('#')[0]+'#ev-'+b.dataset.id;try{history.replaceState(null,'','#ev-'+b.dataset.id);}catch(err){}const done=()=>{const o=b.textContent;b.textContent=tr({en:'Link copied',zh:'已复制'});setTimeout(()=>b.textContent=o,1600);};if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,()=>{b.textContent='#ev-'+b.dataset.id;});}else b.textContent='#ev-'+b.dataset.id;}});
+$('keyonly').addEventListener('change',e=>{keyOnly=e.target.checked;drawTL();});
+$('q').addEventListener('input',e=>{query=e.target.value;drawTL();});
+const VIEWS = ['overview','guide','analysis','crypto','banking','sources'];
+let view = 'overview';
+const show = v => { view = VIEWS.includes(v) ? v : 'overview';
+  document.querySelectorAll('.view').forEach(el=>{el.hidden = el.dataset.view !== view;});
+  document.querySelectorAll('.tabs a').forEach(a=>{ if (a.dataset.v===view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if (view==='overview') draw(); };
+const route = () => { const h = location.hash.slice(1);
+  if (h.startsWith('ev-')) { show('overview'); setTimeout(()=>goTo(h.slice(3)),60); }
+  else { show(h || 'overview'); window.scrollTo(0,0); } };
+window.addEventListener('hashchange',route);
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.k;drawChips();drawTL();});
+const ro = new ResizeObserver(draw); ro.observe(s);
+render();
+route();
+})().catch(err => { const t = document.getElementById('tl'); if (t) t.innerHTML = '<li class="empty">Could not load data/events.json. If you opened the file directly, serve the folder over HTTP (e.g. python3 -m http.server). / 无法加载数据文件，请通过 HTTP 访问。</li>'; console.error(err); });
+</script>
+</body>
+</html>
