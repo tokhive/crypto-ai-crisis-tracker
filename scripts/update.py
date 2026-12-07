@@ -29,7 +29,7 @@ DATA = ROOT / "data" / "events.json"
 MODEL = os.environ.get("TRACKER_MODEL", "claude-opus-5-5")
 SGT = dt.timezone(dt.timedelta(hours=8))
 
-CATS = {"gov", "corp", "lab", "mkt", "dev", "fin", "rumor"}
+CATS = {"gov", "corp", "lab", "mkt", "dev", "fin", "voice", "rumor"}
 STATUSES = {"ok", "rep", "un", "den"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,60}$")
 KEY_RE = re.compile(r"^[a-z0-9]{2,16}$")
@@ -49,7 +49,7 @@ Rules:
 - No investment advice, no price predictions, no speculation presented as fact.
 - Market events: only notable moves (large daily moves, new lows/highs, record liquidations) with figures from named sources.
 - Dates are calendar dates of when the event happened; use US Eastern dates for US events. Optional "t" is a short time label like {"en":"14:00 ET","zh":"14:00 ET"}.
-- "cat" is one of: gov (governments, agencies), corp (tech companies), lab (AI labs), mkt (markets), dev (developer communities), fin (banks, regulators, finance), rumor.
+- "cat" is one of: gov (governments, agencies), corp (tech companies), lab (AI labs), mkt (markets), dev (developer communities), fin (banks, regulators, finance), voice (named experts and commentators), rumor.
 - Set "key": 1 only for events that materially change the picture.
 - Update "status" only if the overall situation changed (e.g. affected algorithms named, a practical attack shown, funds stolen). Otherwise set it to null.
 - If nothing new and verifiable happened, return "no_change": true with empty lists.

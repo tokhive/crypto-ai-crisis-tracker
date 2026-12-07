@@ -82,6 +82,7 @@ svg text{font:13px Inter,"Noto Sans SC",sans-serif;fill:var(--soft);paint-order:
 .ev p{font-size:14.5px;margin:0 0 6px;color:#d6d8da}
 .ev .src{font-size:12.5px;color:var(--soft)}
 .ev .src a{margin-right:10px;color:var(--soft)}
+.ev .src a.prim{color:var(--ink);font-weight:600}
 .tag{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:4px;white-space:nowrap;border:1px solid currentColor}
 .t-ok{color:var(--ink)}
 .t-rep{color:var(--soft)}
@@ -156,7 +157,7 @@ td b{font-family:"Inter Tight","Noto Sans SC",sans-serif}
 <div class="fg"><div class="num hot">−27%</div><small class="en">BTC weekly drop (to Dec 5, seven daily closes)</small><small class="zh">BTC 周跌幅（截至 12/5，七个日收盘）</small></div>
 <div class="fg"><div class="num">≈$41K</div><small class="en">BTC low on Dec 5 (sources: $40.9K–$41.3K); Dec 1 close ≈$59.6K</small><small class="zh">BTC 12/5 低点（各源 $40.9K–$41.3K），12/1 收盘约 $59.6K</small></div>
 <div class="fg"><div class="num">$4.48B</div><small class="en">Liquidations in 24 hours (to Dec 5 afternoon)</small><small class="zh">24 小时全网爆仓（截至 12/5 下午）</small></div>
-<div class="fg"><div class="num">0</div><small class="en">Affected algorithms officially named</small><small class="zh">已公开点名的受影响算法</small></div>
+<div class="fg"><div class="num">0</div><small class="en">Algorithms named by the government or AI labs (the EF separately flagged BN254)</small><small class="zh">政府或 AI 实验室点名的算法（以太坊基金会另行点名 BN254）</small></div>
 </div>
 <div class="chartbox">
 <h3><span class="en">Bitcoin price and key events</span><span class="zh">比特币价格与关键事件</span></h3>
@@ -245,11 +246,13 @@ td b{font-family:"Inter Tight","Noto Sans SC",sans-serif}
 <div class="en">
 <p>Both chains sign with the secp256k1 elliptic curve (Bitcoin uses ECDSA and, with Taproot, Schnorr; Ethereum's externally owned accounts use ECDSA). The hash functions behind mining and addresses (SHA-256, Keccak) are not part of this discussion. So the real question is: <b>if elliptic-curve signatures are weakened, can coins whose public keys are already exposed be spent by someone else?</b></p>
 <p>Exposure depends on whether the public key is on-chain: early P2PK outputs, reused addresses and Taproot outputs all reveal it. Standard Chartered estimates about 2 million BTC sit in self-custody wallets with visible public keys; that is an exposure estimate, not evidence of attacks. On Ethereum, any account that has sent a transaction has a recoverable public key, so exposure is wider, but its account model makes swapping signature schemes easier.</p>
+<p><b>Dec 6 update:</b> the Ethereum Foundation said the BN254 curve, used by zk-SNARK privacy apps such as Tornado Cash and RAILGUN and by many rollups and bridges, should be treated as insecure. This is separate from secp256k1: Ethereum L1, ETH and tokens in ordinary wallets are not affected. Other chains such as Tron and Litecoin were not named; what matters is whether an app on a given chain verifies BN254 proofs.</p>
 <p>In the market, ETH fell harder than BTC (24 hours to Dec 5: ETH −13.2%, BTC −10.6%). CryptoNews notes the evidence does not show the Dec 5 statement caused either the crash or the bounce; selling began after the Dec 2 NSA statement.</p>
 </div>
 <div class="zh">
 <p>两条链的签名都用 secp256k1 椭圆曲线（比特币用 ECDSA 和 Taproot 的 Schnorr，以太坊外部账户用 ECDSA）。挖矿和地址所用的哈希函数（SHA-256、Keccak）不在这次讨论范围内。所以真正的问题是：<b>如果椭圆曲线签名被削弱，已经暴露公钥的币能否被他人花掉。</b></p>
 <p>暴露面来自公钥是否已上链：比特币的早期 P2PK 输出、重复使用的地址和 Taproot 输出都直接暴露公钥。渣打估计约 200 万枚 BTC 存放在公钥可见的自托管钱包中，这是暴露规模估计，不是被攻击的证据。以太坊外部账户只要发过一笔交易，公钥就能从签名中恢复出来，暴露面更广，但它的账户体系更容易换签名方案。</p>
+<p><b>12/6 更新：</b>以太坊基金会表示，Tornado Cash、RAILGUN 等 zk-SNARK 隐私应用以及许多 Rollup 和跨链桥使用的 BN254 曲线应视为不安全。这与 secp256k1 无关：以太坊主网、普通钱包里的 ETH 和代币不受影响。Tron、Litecoin 等其他链并未被点名；关键在于某条链上的应用是否验证 BN254 证明。</p>
 <p>市场层面，ETH 跌得比 BTC 更深（12/5 的 24 小时：ETH −13.2%，BTC −10.6%）。CryptoNews 指出，现有证据并不能证明 12/5 的声明导致了暴跌或反弹，抛售在 12/2 NSA 声明后就已开始。</p>
 </div>
 <div class="box">
@@ -316,12 +319,12 @@ td b{font-family:"Inter Tight","Noto Sans SC",sans-serif}
 <div class="box">
 <h3 style="margin-top:0"><span class="en">Update policy</span><span class="zh">更新方式</span></h3>
 <ol class="en">
-<li><b>Regular checks:</b> news is reviewed regularly; new events are added with sources and a reliability tag, and the "Data as of" date shows the last update.</li>
+<li><b>Daily check:</b> news is reviewed every day around 8:40 AM Singapore time; new events are added with sources and a reliability tag, and the "Data as of" date shows the last update.</li>
 <li><b>Verification first:</b> an event is tagged Confirmed only when an official or first-party text says it; otherwise Reported, Unverified or Denied.</li>
 <li><b>Corrections are logged:</b> any change to an earlier fact is listed in the corrections log with its date.</li>
 </ol>
 <ol class="zh">
-<li><b>定期检查：</b>定期检查新进展，新事件附来源和可信度标签加入时间线，页面上的"数据截至"日期即最近一次更新。</li>
+<li><b>每日检查：</b>每天新加坡时间上午 8:40 左右（UTC 00:40）检查新进展，新事件附来源和可信度标签加入时间线。</li>
 <li><b>先核实再标注：</b>只有官方或当事方原文才标"已证实"，其余标"有报道""未证实"或"已否认"。</li>
 <li><b>更正留痕：</b>对已发布事实的任何修改都会连同日期记入更正记录。</li>
 </ol>
@@ -339,9 +342,9 @@ td b{font-family:"Inter Tight","Noto Sans SC",sans-serif}
 <script>
 (async () => {
 const DATA = await fetch('data/events.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-// Data lives in data/events.json (updated daily by GitHub Actions) / 数据在 data/events.json，每日由 GitHub Actions 更新
+// Data lives in data/events.json / 数据在 data/events.json
 const UPDATED = DATA.updated;
-const S = Object.fromEntries(Object.entries(DATA.sources).map(([k, v]) => [k, [v.name, v.url]]));
+const S = Object.fromEntries(Object.entries(DATA.sources).map(([k, v]) => [k, [v.name, v.url, v.primary ? 1 : 0]]));
 const EVENTS = DATA.events.map(e => ({...e, src: (e.src || []).filter(k => S[k])})).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
 const STATUS = DATA.status;
 const FIXES = DATA.fixes;
@@ -349,12 +352,13 @@ let L = 'en';
 try { const v = localStorage.getItem('ct-lang'); if (v === 'zh' || v === 'en') L = v; } catch (e) {}
 const tr = x => (x && typeof x === 'object') ? (x[L] ?? x.en) : x;
 const T = {ok:[{en:'Confirmed',zh:'已证实'},'t-ok'],rep:[{en:'Reported',zh:'有报道'},'t-rep'],un:[{en:'Unverified',zh:'未证实'},'t-un'],den:[{en:'Denied',zh:'已否认'},'t-den']};
-const CAT = {gov:{en:'Government',zh:'政府机构'},corp:{en:'Tech companies',zh:'科技公司'},lab:{en:'AI labs',zh:'AI 实验室'},mkt:{en:'Markets',zh:'市场'},dev:{en:'Developers',zh:'开发者社区'},fin:{en:'Finance',zh:'金融'},rumor:{en:'Rumors',zh:'传闻'}};
+const CAT = {gov:{en:'Government',zh:'政府机构'},corp:{en:'Tech companies',zh:'科技公司'},lab:{en:'AI labs',zh:'AI 实验室'},mkt:{en:'Markets',zh:'市场'},dev:{en:'Developers',zh:'开发者社区'},fin:{en:'Finance',zh:'金融'},voice:{en:'Expert voices',zh:'业内观点'},rumor:{en:'Rumors',zh:'传闻'}};
 const tg = (c,en,zh) => ({en:`<span class="tag ${c}">${en}</span> `,zh:`<span class="tag ${c}">${zh}</span> `});
 const ALGOS = [
  {n:'RSA',k:{en:'Public-key encryption and signatures',zh:'公钥加密与签名'},use:{en:'HTTPS certificates, code and software signing, S/MIME email, VPNs, smart cards and ID documents',zh:'HTTPS 证书、代码与软件签名、邮件加密 S/MIME、VPN、智能卡与身份证件'},tag:tg('t-un','Not named','未点名'),st:{en:'Cloudflare\'s CEO said to treat it as at risk; the FT reported the findings do not involve RSA',zh:'Cloudflare CEO 建议视为有风险；FT 报道称发现与 RSA 无关'},fix:{en:'Move to ML-KEM (key encapsulation) and ML-DSA (signatures)',zh:'迁移到 ML-KEM（密钥封装）与 ML-DSA（签名）'}},
  {n:'Elliptic curve P-256<br>ECDSA / ECDH',k:{en:'TLS certificates and key exchange',zh:'TLS 证书与密钥交换'},use:{en:'HTTPS certificates, passkeys, hardware security modules, mobile payments; P-256 verification added to Ethereum in Fusaka',zh:'HTTPS 证书、Passkey、硬件安全模块、移动支付；以太坊 Fusaka 升级新增 P-256 验证'},tag:tg('t-un','Prime suspect, unverified','嫌疑最大，未证实'),st:{en:'Chrome reportedly will distrust P-256 CA keys; Forbes says an NSA inventory flags curves other than P-384 and P-521; Bruce Schneier says reliable sources told him P-256 is broken',zh:'据报 Chrome 将停止信任 P-256 CA 密钥；Forbes 称 NSA 清单要求排查 P-384、P-521 以外的曲线；Bruce Schneier 称有可靠消息说 P-256 被破'},fix:{en:'Use P-384 for certificates and hybrid X25519 + ML-KEM for key exchange',zh:'证书改用 P-384，密钥交换上混合 X25519 + ML-KEM'}},
  {n:'secp256k1<br>ECDSA / Schnorr',k:{en:'Blockchain signatures',zh:'区块链签名'},use:{en:'Bitcoin, Ethereum and nearly every major public chain',zh:'比特币、以太坊等几乎所有主流公链'},tag:tg('t-un','Not named','未点名'),st:{en:'A different curve from P-256, so an attack may not carry over; Bitcoin developers know of no concrete attack',zh:'与 P-256 是不同曲线，攻击未必通用；比特币开发者称不知道有具体攻击'},fix:{en:'Wait for protocol-level post-quantum schemes; avoid address reuse meanwhile',zh:'等待协议层后量子方案，期间避免地址复用'}},
+ {n:'BN254 (alt_bn128)',k:{en:'Pairing curve for zk-SNARKs',zh:'zk-SNARK 用的配对曲线'},use:{en:'Tornado Cash, RAILGUN, Privacy Pools, many rollups and bridges that verify SNARK proofs; Ethereum precompiles (EIP-196/197)',zh:'Tornado Cash、RAILGUN、Privacy Pools，以及许多验证 SNARK 证明的 Rollup 和跨链桥；以太坊预编译（EIP-196/197）'},tag:tg('t-hi','Declared insecure','已宣布不安全'),st:{en:'Ethereum Foundation, Dec 6: treat as insecure even against classical attackers; no attack details or security level given',zh:'以太坊基金会 12/6：即使面对经典攻击者也应视为不安全；未给出攻击细节或安全强度'},fix:{en:'Users: withdraw from affected apps calmly; builders: move to BLS12-381 or STARK-based proofs and add defence in depth',zh:'用户：从受影响应用中冷静提取；开发者：迁移到 BLS12-381 或基于 STARK 的证明，增加纵深防御'}},
  {n:'Ed25519 / X25519',k:{en:'Signatures and key exchange',zh:'签名与密钥交换'},use:{en:'SSH, Signal, WhatsApp, Solana, default TLS 1.3 key exchange',zh:'SSH、Signal、WhatsApp、Solana、TLS 1.3 默认密钥交换'},tag:tg('t-un','Not named','未点名'),st:{en:'On the NSA inventory per Forbes, with no specific attack reported; Cloudflare\'s CEO said to treat all ECC as at risk',zh:'据 Forbes 在 NSA 排查清单内，无具体攻击报道；Cloudflare CEO 建议所有 ECC 都视为有风险'},fix:{en:'Adopt hybrid mode first (e.g. X25519 + ML-KEM), then replace signatures',zh:'先上"混合模式"（如 X25519 + ML-KEM），再逐步替换签名'}},
  {n:'Classic Diffie-Hellman',k:{en:'Key exchange (finite-field discrete log)',zh:'密钥交换（有限域离散对数）'},use:{en:'Older IPsec VPNs, legacy TLS configurations',zh:'旧版 IPsec VPN、遗留 TLS 配置'},tag:tg('t-rep','Not mentioned','未提及'),st:{en:'Background: same discrete-log family as ECC, usually migrated together with RSA and ECC',zh:'背景知识：与 ECC 同属离散对数类，通常与 RSA、ECC 一并迁移'},fix:{en:'Replace along with VPN hardware upgrades',zh:'随 VPN 设备升级替换'}},
  {n:'NIST PQC<br>ML-KEM / ML-DSA / SLH-DSA',k:{en:'Replacements (lattices, hashes)',zh:'替代方案（格、哈希）'},use:{en:'Being deployed by major browsers, clouds and operating systems',zh:'各大浏览器、云服务、操作系统正在部署'},tag:tg('t-ok','Confirmed unaffected','已证实不受影响'),st:{en:'Stated explicitly by both labs; Anthropic\'s earlier theoretical lattice paper is called unrelated and impractical',zh:'两家实验室明确表示；此前 Anthropic 的格密码理论攻击论文被称无关且参数不现实'},fix:{en:'The migration target; hash-based SLH-DSA is a conservative backup',zh:'迁移目标；SLH-DSA 基于哈希，可作保守备份'}},
@@ -427,6 +431,7 @@ const GUIDE = [
    {en:'Check which of your addresses expose a public key (see the table on the Crypto impact tab). For long-term BTC savings, prefer a fresh native SegWit (bc1q…) address that has never sent funds.',zh:'先确认哪些地址的公钥已暴露（见"加密货币影响"页的表）。长期存放的 BTC，优先放在从未花费过的原生 SegWit（bc1q…）新地址。'},
    {en:'Stop reusing addresses. Use a new receive address every time; most wallets do this by default.',zh:'停止地址复用，每次收款用新地址，多数钱包默认如此。'},
    {en:'On Ethereum, keep long-term holdings in an address that has never sent a transaction, or a smart-contract wallet that can switch signature schemes later.',zh:'以太坊长期持仓放在从未发出交易的地址，或将来可更换签名方案的智能合约钱包里。'},
+   {en:'If you use Tornado Cash, RAILGUN or Privacy Pools, follow the Ethereum Foundation\'s BN254 advice: withdraw calmly over the coming weeks, to a fresh address, and never share your note.',zh:'如果你用过 Tornado Cash、RAILGUN 或 Privacy Pools，按以太坊基金会关于 BN254 的建议：在未来几周内冷静提取到新地址，绝不泄露你的 note（存款凭证）。'},
    {en:'Cut leverage. Over $4.48B was liquidated in a day; rumor-driven moves hit leveraged positions first.',zh:'降低杠杆。一天爆仓超过 44.8 亿美元，传闻引发的波动最先伤到杠杆仓位。'},
    {en:'For coins on exchanges, follow the exchange\'s official announcements; custody security is on them.',zh:'放在交易所的币，关注交易所官方公告，托管安全由交易所负责。'}],
   watch:[
@@ -487,8 +492,8 @@ let keyOnly = false, query = '';
 const isNew = e => (Date.parse(UPDATED) - Date.parse(e.d)) / 864e5 <= 1;
 const drawTL = () => {
   const q = query.trim().toLowerCase();
-  const list = EVENTS.filter(e=>(filt==='all'||e.cat===filt)&&(!keyOnly||e.key)&&(!q||(tr(e.title)+' '+tr(e.text)).toLowerCase().includes(q))).slice().reverse();
-  $('tl').innerHTML = list.length ? list.map(e=>`<li class="ev${e.pin?'':' dim'}" id="ev-${e.id}"><div class="d">${fmtD(e.d)}${e.t?`<small>${esc(tr(e.t))}</small>`:''}</div><span class="pin" aria-hidden="true">${e.pin||''}</span><div class="body"><div class="meta"><span class="tag ${T[e.st][1]}">${tr(T[e.st][0])}</span><span class="k">${tr(CAT[e.cat])}</span>${isNew(e)?'<span class="tag t-new">NEW</span>':''}${e.key?`<span class="k">${tr({en:'Key',zh:'关键'})}</span>`:''}</div><h4>${esc(tr(e.title))}</h4><p class="clamp">${esc(tr(e.text))}</p><div class="src">${tr(UI.src)}${e.src.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener">${esc(tr(S[k][0]))}</a>`).join('')}</div><div class="acts"><button type="button" class="more" data-act="more" aria-expanded="false">${tr({en:'Read more',zh:'展开'})}</button><button type="button" data-act="link" data-id="${e.id}">${tr({en:'Copy link',zh:'复制链接'})}</button></div></div></li>`).join('') : `<li class="empty">${tr({en:'No events match.',zh:'没有符合条件的事件。'})}</li>`;
+  const list = EVENTS.filter(e=>(filt==='all'||e.cat===filt)&&(!keyOnly||e.key)&&(!q||(tr(e.title)+' '+tr(e.text)).toLowerCase().includes(q))).map((e,i)=>[e,i]).sort((a,b)=>(b[0].d<a[0].d?-1:b[0].d>a[0].d?1:0)||b[1]-a[1]).map(x=>x[0]);
+  $('tl').innerHTML = list.length ? list.map(e=>`<li class="ev${e.pin?'':' dim'}" id="ev-${e.id}"><div class="d">${fmtD(e.d)}${e.t?`<small>${esc(tr(e.t))}</small>`:''}</div><span class="pin" aria-hidden="true">${e.pin||''}</span><div class="body"><div class="meta"><span class="tag ${T[e.st][1]}">${tr(T[e.st][0])}</span><span class="k">${tr(CAT[e.cat])}</span>${isNew(e)?'<span class="tag t-new">NEW</span>':''}${e.key?`<span class="k">${tr({en:'Key',zh:'关键'})}</span>`:''}</div><h4>${esc(tr(e.title))}</h4><p class="clamp">${esc(tr(e.text))}</p><div class="src">${tr(UI.src)}${e.src.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener"${S[k][2]?' class="prim"':''}>${esc(tr(S[k][0]))}${S[k][2]?' ↗':''}</a>`).join('')}</div><div class="acts"><button type="button" class="more" data-act="more" aria-expanded="false">${tr({en:'Read more',zh:'展开'})}</button><button type="button" data-act="link" data-id="${e.id}">${tr({en:'Copy link',zh:'复制链接'})}</button></div></div></li>`).join('') : `<li class="empty">${tr({en:'No events match.',zh:'没有符合条件的事件。'})}</li>`;
   for (const p of $('tl').querySelectorAll('.clamp')) { if (p.scrollHeight <= p.clientHeight + 2) p.closest('.ev').querySelector('.more').hidden = true; }
   $('tlcount').textContent = tr(UI.count)(list.length, EVENTS.length);
 };

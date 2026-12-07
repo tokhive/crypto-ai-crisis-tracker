@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "status": {
   "lvl": {
    "en": "Elevated",
    "zh": "警戒"
   },
   "text": {
-   "en": "No practical break or theft shown. Affected algorithms still undisclosed; official advice is to migrate to post-quantum cryptography now.",
-   "zh": "尚无实际攻破或被盗的证据。受影响算法仍未公开；官方建议立即开始迁移到后量子密码。"
+   "en": "No theft shown. The first named casualty is BN254, used by zk-SNARK privacy apps; Ethereum L1 and ordinary wallets are not affected. The algorithms behind the Dec 2–5 warnings are still undisclosed.",
+   "zh": "尚无被盗证据。首个被点名的是 zk-SNARK 隐私应用使用的 BN254 曲线；以太坊主网和普通钱包不受影响。12 月 2–5 日警告背后的算法仍未公开。"
   }
  },
  "sources": {
@@ -40,21 +40,24 @@
     "en": "Anthropic (original)",
     "zh": "Anthropic 原文"
    },
-   "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+   "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+   "primary": true
   },
   "oa": {
    "name": {
     "en": "OpenAI (original)",
     "zh": "OpenAI 原文"
    },
-   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+   "primary": true
   },
   "nsa": {
    "name": {
     "en": "NSA (original)",
     "zh": "NSA 原文"
    },
-   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/"
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/",
+   "primary": true
   },
   "ajr": {
    "name": "Al Jazeera/Reuters",
@@ -98,6 +101,110 @@
    "name": "Chip Dispatch",
    "url": "https://chipdispatch.com/articles/quantum-encryption-warning-poses-no-broad-immediate-bank-threat"
   },
+  "efbn": {
+   "name": {
+    "en": "Ethereum Foundation (original)",
+    "zh": "以太坊基金会原文"
+   },
+   "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+   "primary": true
+  },
+  "cnews": {
+   "name": "crypto.news",
+   "url": "https://crypto.news/ethereum-foundation-bn254-security-warning-tornado/"
+  },
+  "brep": {
+   "name": "Blockchain Reporter",
+   "url": "https://blockchainreporter.net/ethereum-foundation-bn254-insecure-warning/"
+  },
+  "wh": {
+   "name": {
+    "en": "White House PDF (original)",
+    "zh": "白宫 PDF 原文"
+   },
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf",
+   "primary": true
+  },
+  "xprince": {
+   "name": {
+    "en": "@eastdakota on X (original)",
+    "zh": "@eastdakota 的 X 原帖"
+   },
+   "url": "https://x.com/eastdakota/status/2128329678633287903",
+   "primary": true
+  },
+  "ibt": {
+   "name": "IBTimes UK",
+   "url": "https://www.ibtimes.co.uk/cloudflare-post-quantum-cryptography-transition-2027-1836788"
+  },
+  "xvb1": {
+   "name": {
+    "en": "@VitalikButerin on X (original)",
+    "zh": "@VitalikButerin 的 X 原帖"
+   },
+   "url": "https://x.com/VitalikButerin/status/2128284044098220408",
+   "primary": true
+  },
+  "xvb2": {
+   "name": {
+    "en": "@VitalikButerin on X, 2nd post",
+    "zh": "@VitalikButerin 第二条原帖"
+   },
+   "url": "https://x.com/VitalikButerin/status/2128284046774120870",
+   "primary": true
+  },
+  "xvb3": {
+   "name": {
+    "en": "@VitalikButerin on X (original)",
+    "zh": "@VitalikButerin 的 X 原帖"
+   },
+   "url": "https://x.com/VitalikButerin/status/2128766956413259954",
+   "primary": true
+  },
+  "tftc": {
+   "name": "TFTC",
+   "url": "https://www.tftc.io/bn254-insecure-ethereum-foundation-tornado-cash-withdrawal-warning"
+  },
+  "smb": {
+   "name": {
+    "en": "Bellovin's SMBlog (original)",
+    "zh": "Bellovin 博客原文"
+   },
+   "url": "https://www.cs.columbia.edu/~smb/blog/2026-12/2026-12-03.html",
+   "primary": true
+  },
+  "schn": {
+   "name": {
+    "en": "Schneier on Security (original)",
+    "zh": "Schneier 博客原文"
+   },
+   "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+   "primary": true
+  },
+  "fv": {
+   "name": {
+    "en": "Filippo Valsorda (original)",
+    "zh": "Filippo Valsorda 原文"
+   },
+   "url": "https://words.filippo.io/nsa-advisory/",
+   "primary": true
+  },
+  "bits": {
+   "name": {
+    "en": "Bitsight blog (original)",
+    "zh": "Bitsight 博客原文"
+   },
+   "url": "https://www.bitsight.com/blog/is-nist-p-256-elliptic-curve-broken",
+   "primary": true
+  },
+  "pxb": {
+   "name": "PrimeXBT News",
+   "url": "https://primexbt.com/news/adam-back-dismisses-ai-threat-to-bitcoin-cryptography-after-rumor-surge/"
+  },
+  "kuc": {
+   "name": "KuCoin Blog",
+   "url": "https://www.kucoin.com/blog/can-ai-break-bitcoin"
+  },
   "ce": {
    "name": "Crypto Economy",
    "url": "https://crypto-economy.com/vitalik-buterin-calls-ai-crypto-transparency/"
@@ -108,6 +215,24 @@
   }
  },
  "events": [
+  {
+   "id": "adam-back-1129",
+   "d": "2026-11-29",
+   "cat": "voice",
+   "st": "rep",
+   "title": {
+    "en": "Adam Back (Blockstream): \"AI is not magic\"",
+    "zh": "Adam Back（Blockstream）：\"AI 不是魔法\""
+   },
+   "text": {
+    "en": "Before the official warnings, Blockstream's CEO dismissed talk of AI breaking Bitcoin's cryptography as \"generic speculation. P!=NP, EC unaffected, RSA unaffected. AI is not magic.\" This predates the Dec 2–5 statements and Schneier's P-256 claim.",
+    "zh": "在官方警告之前，Blockstream CEO 称 AI 攻破比特币密码的说法是\"泛泛的猜测。P≠NP，椭圆曲线不受影响，RSA 不受影响。AI 不是魔法。\"该言论早于 12 月 2–5 日的声明和 Schneier 关于 P-256 的说法。"
+   },
+   "src": [
+    "pxb",
+    "kuc"
+   ]
+  },
   {
    "id": "anth-lattice",
    "d": "2026-11-30",
@@ -161,6 +286,7 @@
    },
    "src": [
     "nsa",
+    "wh",
     "fo",
     "aj",
     "bm",
@@ -203,8 +329,10 @@
     "zh": "Matthew Prince 在 X 上写道\"Do not underestimate it\"，承认\"我们确实被简报过一些事情\"；被问及哪些系统有风险时，他说\"假设任何使用 RSA 或椭圆曲线密码的东西\"。"
    },
    "src": [
+    "xprince",
     "fo",
-    "aj"
+    "aj",
+    "ibt"
    ]
   },
   {
@@ -315,8 +443,68 @@
     "zh": "Buterin 在 X 上批评过去一周的密码学公告方式，主张公开结果。Ethlabs 将 FOCIL 从已排期的 Hegotá 升级中撤出，为后量子工作腾出开发资源。"
    },
    "src": [
+    "xvb1",
+    "xvb2",
     "ce",
     "tb"
+   ]
+  },
+  {
+   "id": "bellovin-1203",
+   "d": "2026-12-03",
+   "cat": "voice",
+   "st": "ok",
+   "title": {
+    "en": "Steven Bellovin (Columbia): \"This is not an emergency\"",
+    "zh": "Steven Bellovin（哥伦比亚大学）：\"这不是紧急状况\""
+   },
+   "text": {
+    "en": "The veteran cryptographer wrote that the NSA advisory is a signal to put migration on the radar, not an emergency, adding: \"Their threat model is probably not your threat model!\" He called Anthropic's lattice result of little immediate practical relevance.",
+    "zh": "这位资深密码学家在博客中写道，NSA 公告是提醒把迁移提上日程，而不是紧急状况，并说：\"他们的威胁模型很可能不是你的威胁模型！\"他认为 Anthropic 的格密码结果目前几乎没有实际影响。"
+   },
+   "src": [
+    "smb"
+   ]
+  },
+  {
+   "id": "schneier-1203",
+   "key": 1,
+   "d": "2026-12-03",
+   "cat": "voice",
+   "st": "un",
+   "title": {
+    "en": "Bruce Schneier: a reliable source says P-256 is broken (claim unconfirmed)",
+    "zh": "Bruce Schneier：可靠消息称 P-256 已被攻破（说法未证实）"
+   },
+   "text": {
+    "en": "Schneier's post is real; the claim in it is not confirmed. He wrote: \"I just heard from a reliable source that ECC P-256 was broken. I don't know the details (and they matter).\" He also said the panicked statements are not warranted, \"but this seems real and important.\"",
+    "zh": "Schneier 的博文属实，但其中的说法尚未证实。他写道：\"我刚从可靠消息来源听说 ECC P-256 被攻破了。我不知道细节（而细节很重要）。\"他也表示恐慌性言论没有必要，\"但这看起来是真实且重要的。\""
+   },
+   "src": [
+    "schn"
+   ]
+  },
+  {
+   "id": "valsorda-1203",
+   "d": "2026-12-03",
+   "t": {
+    "en": "by Dec 3",
+    "zh": "12/3 前"
+   },
+   "cat": "voice",
+   "st": "rep",
+   "title": {
+    "en": "Filippo Valsorda: the NSA advisory singles out P-256 and Ed25519 by exclusion",
+    "zh": "Filippo Valsorda：NSA 公告以排除法点出了 P-256 和 Ed25519"
+   },
+   "text": {
+    "en": "In an analysis of the NSA advisory, quoted by Schneier, the cryptographer wrote: \"They are explicitly calling out the P-256 elliptic curve (by exclusion), and Ed25519.\" Bitsight summarizes his view as the 256-bit curves being likely broken or significantly weaker than thought.",
+    "zh": "这位密码学家分析 NSA 公告时写道（Schneier 引用）：\"他们（以排除法）明确点出了 P-256 椭圆曲线和 Ed25519。\"Bitsight 将其观点概括为：256 位曲线很可能已被攻破，或比想象中弱得多。"
+   },
+   "src": [
+    "fv",
+    "schn",
+    "bits"
    ]
   },
   {
@@ -432,6 +620,41 @@
    ]
   },
   {
+   "id": "bitsight-1204",
+   "d": "2026-12-04",
+   "cat": "voice",
+   "st": "ok",
+   "title": {
+    "en": "Bitsight's João Cruz: \"No fire yet, but plenty of smoke\" around P-256",
+    "zh": "Bitsight 的 João Cruz：P-256\"还没起火，但浓烟不少\""
+   },
+   "text": {
+    "en": "\"Nobody has demonstrated a break of P-256, no official body has said it's broken, and we're not going to say it either.\" He added: \"Smoke tells you something is happening. It doesn't tell you how big the fire is.\"",
+    "zh": "\"没有人演示过攻破 P-256，没有任何官方机构说它被攻破了，我们也不会这么说。\"他补充道：\"烟只告诉你有事发生，却不告诉你火有多大。\""
+   },
+   "src": [
+    "bits"
+   ]
+  },
+  {
+   "id": "buterin-1204",
+   "d": "2026-12-04",
+   "cat": "voice",
+   "st": "rep",
+   "title": {
+    "en": "Vitalik Buterin outlines a phased path to quantum-safe privacy on Ethereum",
+    "zh": "Vitalik Buterin 提出以太坊隐私功能分阶段走向量子安全的路线"
+   },
+   "text": {
+    "en": "In an X post, Buterin described a phased migration centred on EIP-8288, batching STARK proofs off-chain, and said 2027 is an aspiration, not a commitment.",
+    "zh": "Buterin 在 X 上描述了以 EIP-8288 为核心、在链下批量处理 STARK 证明的分阶段迁移方案，并表示 2027 年是目标而非承诺。"
+   },
+   "src": [
+    "xvb3",
+    "tftc"
+   ]
+  },
+  {
    "id": "btc-low-1205",
    "d": "2026-12-05",
    "t": {
@@ -517,6 +740,43 @@
    "src": [
     "bm",
     "cn"
+   ]
+  },
+  {
+   "id": "ef-bn254",
+   "key": 1,
+   "d": "2026-12-06",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "Ethereum Foundation: the BN254 curve should now be treated as insecure",
+    "zh": "以太坊基金会：BN254 曲线应视为不安全"
+   },
+   "text": {
+    "en": "In a blog post by Justin Drake and Antonio Sanso, the EF said BN254 \"should now be treated as insecure, including against classical, non-quantum attackers.\" BN254 (alt_bn128, Ethereum precompiles from EIP-196/197) underpins many zk-SNARK systems. Named: Tornado Cash (users should \"calmly withdraw their funds in the coming weeks\", one transaction per deposit, to a fresh address), RAILGUN and Privacy Pools (follow those apps' guidance). Rollups, bridges and apps using BN254 proofs \"on any chain\" should re-examine their defences. \"Ethereum L1 is not at risk\"; ordinary wallets need no action. No attack details, cause or security level were given, and the post does not link it to the AI findings.",
+    "zh": "Justin Drake 与 Antonio Sanso 在以太坊基金会博客发文称，BN254\"即使面对经典（非量子）攻击者，也应视为不安全\"。BN254（alt_bn128，即 EIP-196/197 引入的以太坊预编译）是大量 zk-SNARK 系统的基础。点名：Tornado Cash（用户应\"在未来几周内冷静提取资金\"，每笔存款一笔交易，提到新地址）、RAILGUN 和 Privacy Pools（按各自项目指引操作）。\"任何链上\"使用 BN254 证明的 Rollup、跨链桥和应用都应重新检查防御。\"以太坊主网没有风险\"，普通钱包无需操作。文章未给出攻击细节、原因或安全强度，也没有把它与 AI 发现联系起来。"
+   },
+   "src": [
+    "efbn",
+    "cnews",
+    "brep"
+   ]
+  },
+  {
+   "id": "bn254-market",
+   "d": "2026-12-06",
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "Privacy tokens fall after the BN254 warning; ETH rebounds",
+    "zh": "BN254 警告后隐私代币下跌，ETH 反弹"
+   },
+   "text": {
+    "en": "Per CoinGecko data cited by Blockchain Reporter, TORN fell 10.8% and RAIL 19.7% in the 24 hours to 15:44 UTC, while ETH rose about 10.6% to $1,440 and BTC about 9.6%. The report notes the data does not show the advisory caused these moves.",
+    "zh": "据 Blockchain Reporter 引用的 CoinGecko 数据，截至 UTC 15:44 的 24 小时内，TORN 跌 10.8%，RAIL 跌 19.7%；ETH 涨约 10.6% 至 $1,440，BTC 涨约 9.6%。报道指出数据不能证明这些波动由该公告引起。"
+   },
+   "src": [
+    "brep"
    ]
   }
  ],
