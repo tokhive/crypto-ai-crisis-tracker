@@ -212,6 +212,105 @@
   "ax": {
    "name": "Axios",
    "url": "https://www.axios.com/2026/12/03/tech-giants-join-us-in-urgent-encryption-warning"
+  },
+  "gch": {
+   "name": {
+    "en": "Google Chrome blog (original)",
+    "zh": "Google Chrome 博客原文"
+   },
+   "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+   "primary": true
+  },
+  "ccadb": {
+   "name": {
+    "en": "Chrome Root Program on CCADB list (original)",
+    "zh": "Chrome 根证书计划 CCADB 邮件列表原文"
+   },
+   "url": "https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o",
+   "primary": true
+  },
+  "bcp": {
+   "name": "BleepingComputer",
+   "url": "https://bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings"
+  },
+  "thnc": {
+   "name": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html"
+  },
+  "moz": {
+   "name": {
+    "en": "Mozilla blog (original)",
+    "zh": "Mozilla 博客原文"
+   },
+   "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
+   "primary": true
+  },
+  "bcl": {
+   "name": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/"
+  },
+  "giz": {
+   "name": "Gizmodo",
+   "url": "https://gizmodo.com/nsa-asks-ai-labs-to-please-stop-trying-to-break-cryptography-2000848817"
+  },
+  "bmnsa": {
+   "name": "Bitcoin Magazine",
+   "url": "https://bitcoinmagazine.com/news/nsa-openai-anthropic-pause-cryptography-research"
+  },
+  "cyn": {
+   "name": "Cybernews",
+   "url": "https://cybernews.com/ai-news/openai-anthropic-encryption-research/"
+  },
+  "xdrake": {
+   "name": {
+    "en": "@drakefjustin on X (original)",
+    "zh": "@drakefjustin 的 X 原帖"
+   },
+   "url": "https://x.com/drakefjustin/status/2128545577956782355",
+   "primary": true
+  },
+  "unch": {
+   "name": "Unchained",
+   "url": "https://unchainedcrypto.com/justin-drake-says-ai-found-an-attack-on-bitcoins-curve-tells-binance-to-migrate-asap/"
+  },
+  "xbsc": {
+   "name": {
+    "en": "@BTCconsortium on X (original)",
+    "zh": "@BTCconsortium 的 X 原帖"
+   },
+   "url": "https://x.com/BTCconsortium/status/2128559616460194182",
+   "primary": true
+  },
+  "bmbsc": {
+   "name": "Bitcoin Magazine",
+   "url": "https://bitcoinmagazine.com/news/bitcoin-security-consortium-valsorda"
+  },
+  "ctimes": {
+   "name": "The Crypto Times",
+   "url": "https://www.cryptotimes.io/2026/12/04/bitcoin-group-pushes-back-on-fears-after-us-post-quantum-advisory/"
+  },
+  "cnbcr": {
+   "name": "CNBC (Reuters)",
+   "url": "https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html"
+  },
+  "tbr": {
+   "name": "The Block",
+   "url": "https://www.theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823"
+  },
+  "spk": {
+   "name": {
+    "en": "Reuters (via The Spokesman-Review)",
+    "zh": "Reuters（转载于 The Spokesman-Review）"
+   },
+   "url": "https://www.spokesman.com/stories/2026/dec/06/exclusive-us-nsa-weighing-restrictions-on-ai-power/"
+  },
+  "cn2": {
+   "name": "CryptoNews",
+   "url": "https://cryptonews.net/news/bitcoin/33858639/"
+  },
+  "yh46": {
+   "name": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rises-46-5k-encryption-005635596.html"
   }
  },
  "events": [
@@ -508,6 +607,106 @@
    ]
   },
   {
+   "id": "chrome-p256",
+   "key": 1,
+   "d": "2026-12-03",
+   "cat": "corp",
+   "st": "rep",
+   "title": {
+    "en": "Chrome to stop trusting ECDSA P-256 CA keys from 2027-03-15",
+    "zh": "Chrome 将于 2027-03-15 起不再信任 ECDSA P-256 的 CA 密钥"
+   },
+   "text": {
+    "en": "Google's Chrome Security Team said Chrome plans to block TLS certificates that chain to its root store if any CA certificate in the chain has an ECDSA P-256 key; a site's own P-256 key is not affected. Chrome's estimate is about 330 subordinate and 3 root CA certificates run by 8 CA owners, covering about 25% of unexpired certificates it trusts. Google recommends P-384 or RSA of at least 3072 bits (CNSA 1.0) and hybrid X25519MLKEM768, and says it expects to accelerate Merkle Tree Certificates. Google's post gives no reason beyond the recent events and does not say P-256 is broken; its text was seen only through search results, as the page could not be opened.",
+    "zh": "Google Chrome 安全团队表示，Chrome 计划拦截链到其根证书库、且链中任一 CA 证书使用 ECDSA P-256 密钥的 TLS 证书；网站自身使用 P-256 密钥不受影响。Chrome 估计涉及约 330 张中间 CA 证书和 3 张根证书，由 8 家 CA 运营，约占其信任的未过期证书的 25%。Google 建议改用 P-384 或至少 3072 位的 RSA（CNSA 1.0），以及混合方案 X25519MLKEM768，并称预计会加快推进 Merkle Tree 证书。Google 原文除\"近期事件\"外未给出原因，也没有说 P-256 已被攻破；原文页面无法打开，内容仅经搜索结果核对。"
+   },
+   "src": [
+    "gch",
+    "ccadb",
+    "bcp",
+    "thnc",
+    "bw"
+   ]
+  },
+  {
+   "id": "mozilla-p256",
+   "d": "2026-12-03",
+   "cat": "corp",
+   "st": "rep",
+   "title": {
+    "en": "Mozilla speeds up its post-quantum plans and moves to rank P-384 above P-256",
+    "zh": "Mozilla 加快后量子计划，并将 P-384 排在 P-256 之前"
+   },
+   "text": {
+    "en": "Mozilla said Firefox will keep preferring hybrid X25519MLKEM768 key exchange but will promote P-384 ahead of X25519 and P-256 where hybrid post-quantum is unavailable. It is evaluating ways to move the Web PKI off weaker algorithms such as P-256 and working with certificate authorities, but set no deadline, unlike Chrome. Mozilla said there are no publicly trusted post-quantum CAs yet and that it sees Merkle Tree Certificates as the way forward.",
+    "zh": "Mozilla 表示，Firefox 将继续优先使用混合密钥交换 X25519MLKEM768，在无法使用混合后量子方案时，把 P-384 排在 X25519 和 P-256 之前。Mozilla 正在评估让 Web PKI 摆脱 P-256 等较弱算法的办法，并与证书颁发机构合作，但与 Chrome 不同，没有设定期限。Mozilla 称目前还没有公开受信任的后量子 CA，并认为 Merkle Tree 证书是今后的方向。"
+   },
+   "src": [
+    "moz",
+    "bcl"
+   ]
+  },
+  {
+   "id": "nyt-nsa-pause",
+   "d": "2026-12-03",
+   "cat": "gov",
+   "st": "rep",
+   "title": {
+    "en": "NYT: NSA asked OpenAI and Anthropic to pause cryptography research",
+    "zh": "《纽约时报》：NSA 曾要求 OpenAI 和 Anthropic 暂停密码学研究"
+   },
+   "text": {
+    "en": "The New York Times reported that in recent weeks, before the rumors spread, the NSA asked OpenAI and Anthropic to pause their cryptography research and to keep any later work within a small team in close contact with the agency. As of Dec 4, the NSA and both companies had not commented on the report.",
+    "zh": "《纽约时报》报道，NSA 在最近几周、相关传闻扩散之前，要求 OpenAI 和 Anthropic 暂停密码学研究，并把此后的任何工作限制在与该机构密切联系的小团队内。截至 12 月 4 日，NSA 和两家公司均未对该报道置评。"
+   },
+   "src": [
+    "giz",
+    "bmnsa",
+    "cyn"
+   ]
+  },
+  {
+   "id": "drake-1203",
+   "d": "2026-12-03",
+   "t": {
+    "en": "12:43 ET",
+    "zh": "12:43 ET"
+   },
+   "cat": "voice",
+   "st": "rep",
+   "title": {
+    "en": "Justin Drake: AI found an improved classical attack on elliptic curves, \"do not panic\"",
+    "zh": "Justin Drake：AI 找到了更强的椭圆曲线经典攻击，\"不要恐慌\""
+   },
+   "text": {
+    "en": "Ethereum Foundation researcher Justin Drake posted that \"frontier mathematical superintelligence has found an improved classical attack on elliptic curve discrete log\" and that the industry is in \"cryptographic war mode\", while urging people not to panic and asking custodians and operators to act. He said the attack's runtime is not public and called his figures speculative; in one scenario he described, secp256k1 security could fall from 128 to about 85 bits. No AI lab or government agency has confirmed such an attack.",
+    "zh": "以太坊基金会研究员 Justin Drake 发帖称，\"前沿数学超级智能已找到针对椭圆曲线离散对数的更强经典攻击\"，并说业界已进入\"密码战争状态\"，同时呼吁大家不要恐慌，要求托管方和运营方采取行动。他表示该攻击的运行时间并未公开，并称自己的数字是推测；在他描述的一种情形下，secp256k1 的安全强度可能从 128 位降至约 85 位。目前没有任何 AI 实验室或政府机构证实存在这样的攻击。"
+   },
+   "src": [
+    "xdrake",
+    "unch"
+   ]
+  },
+  {
+   "id": "btc-consortium",
+   "d": "2026-12-03",
+   "cat": "dev",
+   "st": "rep",
+   "title": {
+    "en": "Bitcoin Security Consortium: no public attack threatens secp256k1",
+    "zh": "比特币安全联盟：没有已公开的攻击威胁 secp256k1"
+   },
+   "text": {
+    "en": "The industry group said no public research shows a practical attack on secp256k1 and that neither the NSA document nor the three-agency joint statement names secp256k1, SHA-256 or Bitcoin. It stressed that a theoretical weakening is not a practical attack, noted Bitcoin stores no encrypted data that could be harvested now and decrypted later, and asked that relevant findings reach developers through responsible disclosure. The statement covers only public evidence, since the underlying findings are unpublished.",
+    "zh": "该行业团体表示，没有公开研究显示对 secp256k1 存在可行攻击，NSA 文件和三机构联合声明也都没有点名 secp256k1、SHA-256 或比特币。它强调理论上的削弱不等于可行攻击，指出比特币没有存储可被\"先收集、后解密\"的加密数据，并要求相关发现通过负责任披露渠道告知开发者。由于相关发现未公开，该声明只针对公开证据。"
+   },
+   "src": [
+    "xbsc",
+    "bmbsc",
+    "ctimes"
+   ]
+  },
+  {
    "id": "ethlabs",
    "d": "2026-12-04",
    "cat": "dev",
@@ -556,24 +755,6 @@
    },
    "src": [
     "db"
-   ]
-  },
-  {
-   "id": "chrome-p256",
-   "key": 1,
-   "d": "2026-12-04",
-   "cat": "corp",
-   "st": "un",
-   "title": {
-    "en": "Report: Chrome to stop trusting ECDSA P-256 CA keys from 2027-03-15",
-    "zh": "据报 Chrome 将于 2027-03-15 起不再信任 ECDSA P-256 的 CA 密钥"
-   },
-   "text": {
-    "en": "Second-hand reports say Google recommends P-384 and hybrid post-quantum schemes; Google's original post has not been checked. If true, it is the most specific hint so far of which curve is in question.",
-    "zh": "二手报道称 Google 建议改用 P-384 并迁移到混合后量子方案，尚未核对 Google 原文。若属实，是迄今最具体的\"哪条曲线有问题\"的迹象。"
-   },
-   "src": [
-    "bw"
    ]
   },
   {
@@ -778,9 +959,54 @@
    "src": [
     "brep"
    ]
+  },
+  {
+   "id": "btc-rebound-1206",
+   "d": "2026-12-06",
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "Bitcoin rebounds above $46,000",
+    "zh": "比特币反弹至 $46,000 上方"
+   },
+   "text": {
+    "en": "Bitcoin climbed back above $46,000 on Sunday after Saturday's low near $41,000, with reports putting the peak near $47,250 (sources give $47,247–$47,268). CryptoNews, citing Bitcoin Magazine, described a short squeeze with about $26 million of short positions liquidated in an hour; Yahoo Finance reported BTC up 8% to about $46,564 at 19:14 ET. BTC was still down more than 20% over the week.",
+    "zh": "比特币在周六跌至约 $41,000 后，周日回升到 $46,000 上方，报道称高点约 $47,250（各源为 $47,247–$47,268）。CryptoNews 引述 Bitcoin Magazine 称出现空头挤压，一小时内约 2,600 万美元空头仓位被清算；Yahoo Finance 报道，截至 19:14 ET，BTC 上涨 8% 至约 $46,564。按周计算，BTC 仍下跌超过 20%。"
+   },
+   "src": [
+    "cn2",
+    "yh46"
+   ]
+  },
+  {
+   "id": "nsa-restrict-1206",
+   "d": "2026-12-06",
+   "key": 1,
+   "cat": "gov",
+   "st": "rep",
+   "title": {
+    "en": "Reuters: NSA weighs restrictions on AI-powered cryptography research",
+    "zh": "Reuters：NSA 考虑限制由 AI 驱动的密码学研究"
+   },
+   "text": {
+    "en": "Citing two unnamed sources, Reuters reported that the NSA is weighing security clearances for sensitive cryptography work in the AI industry, limits on commercial AI tools finding encryption weaknesses, and a first look at major AI code-breaking findings. Google, OpenAI and Anthropic have already paused AI-powered cryptography research at the NSA's request, the sources said. The NSA has shared the proposals with AI companies, but it is unclear whether they will become formal requirements or how they would be enforced.",
+    "zh": "Reuters 援引两名匿名消息人士报道，NSA 正在考虑要求 AI 行业中从事敏感密码学工作的人员持有安全许可、限制商用 AI 工具寻找加密弱点，并要求优先获知重大的 AI 破解成果。消息人士称，Google、OpenAI 和 Anthropic 已应 NSA 要求暂停了由 AI 驱动的密码学研究。NSA 已向 AI 公司分享这些提议，但尚不清楚它们是否会成为正式要求，以及将如何执行。"
+   },
+   "src": [
+    "spk",
+    "cnbcr",
+    "tbr"
+   ]
   }
  ],
  "fixes": [
+  {
+   "d": "2026-12-07",
+   "t": {
+    "en": "Chrome P-256 item re-dated to Dec 3 and upgraded from unconfirmed to reported: Google's own post and Chrome Root Program notice are now cited (seen via search results).",
+    "zh": "Chrome P-256 条目日期改为 12/3，可信度由\"未证实\"升为\"有报道\"：已引用 Google 原文和 Chrome 根证书计划公告（经搜索结果核对）。"
+   }
+  },
   {
    "d": "2026-12-06",
    "t": {
