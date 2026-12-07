@@ -58,7 +58,9 @@ Since the `updated` date (include that day itself, since late-day events may be 
 1. Run `python3 scripts/validate.py` and fix every problem it reports.
 2. If `git diff --quiet` says nothing changed, stop: do not commit or push.
 3. Commit with the message `Daily update YYYY-MM-DD` (Singapore date), with a short list of what was added or corrected in the body.
-4. Push the commit to `main` (`git push origin HEAD:main`). If that push is refused, push the same commit to the branch `claude/daily-update` instead (`git push -f origin HEAD:claude/daily-update`); a GitHub Action then moves `main` to it and deploys. Do not open a pull request.
+4. Push the commit to `main` (`git push origin HEAD:main`). If that push is refused, push the same commit to the branch `claude/daily-update` instead (`git push origin HEAD:claude/daily-update`, never force); a GitHub Action then moves `main` to it and deploys. Do not open a pull request.
+   If both pushes fail, say so plainly at the top of the summary with the exact error, and still give the summary of what would have been added.
+   If a news site cannot be opened because of the network, rely on search results from several outlets, tag the item `rep` at most, and say in the summary which sites were blocked.
 5. Finish with a short summary in Chinese: what was added or corrected (titles), or one line saying there was nothing new.
 
 Change nothing outside `data/events.json` unless an event makes visible text in `index.html` plainly wrong; in that case leave `index.html` alone and mention it in the summary instead.
