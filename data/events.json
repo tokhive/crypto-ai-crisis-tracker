@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -311,6 +311,18 @@
   "yh46": {
    "name": "Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rises-46-5k-encryption-005635596.html"
+  },
+  "f24alt": {
+   "name": "France 24 (AFP)",
+   "url": "https://www.france24.com/en/live-news/20261207-openai-s-altman-says-us-government-to-oversee-cryptography"
+  },
+  "bafin": {
+   "name": {
+    "en": "BaFin (original)",
+    "zh": "BaFin 原文"
+   },
+   "url": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Meldung/2026/meldung_2026_12_07_am_quantencomputing.html",
+   "primary": true
   }
  },
  "events": [
@@ -996,6 +1008,40 @@
     "spk",
     "cnbcr",
     "tbr"
+   ]
+  },
+  {
+   "id": "altman-1206",
+   "d": "2026-12-06",
+   "cat": "lab",
+   "st": "rep",
+   "title": {
+    "en": "Sam Altman: the US government will set the rules for AI labs' cryptography work",
+    "zh": "Sam Altman：美国政府将为 AI 实验室的密码学研究制定规则"
+   },
+   "text": {
+    "en": "On \"The a16z Show\" podcast, posted Sunday, OpenAI CEO Sam Altman said cryptography is a national security issue and the government has \"correctly decided\" it gets to make the call, setting \"the plan and the rules of engagement.\" He said he expects models that are very good at math to find serious flaws in current cryptographic systems, but does not know of \"an impending immediate crisis.\" AFP reported the remarks; the episode itself was not seen.",
+    "zh": "OpenAI CEO Sam Altman 在周日发布的《The a16z Show》播客中表示，密码学是国家安全问题，政府\"正确地决定\"由自己来做决定，并将制定\"计划和交战规则\"。他说，预计非常擅长数学的模型会在现有密码系统中发现严重缺陷，但他不知道有\"迫在眉睫的危机\"。此番言论由法新社报道，节目原片未经核实。"
+   },
+   "src": [
+    "f24alt"
+   ]
+  },
+  {
+   "id": "bafin-1207",
+   "d": "2026-12-07",
+   "cat": "fin",
+   "st": "ok",
+   "title": {
+    "en": "Germany's BaFin tells financial firms to start the post-quantum transition now",
+    "zh": "德国 BaFin 要求金融企业立即启动后量子迁移"
+   },
+   "text": {
+    "en": "Germany's financial supervisor BaFin published supervisory notice 11/2026 on ICT risks during the transition to post-quantum cryptography, saying it expects banks and insurers to \"act now\" because the migration takes many years and encrypted data can already be harvested for later decryption. The notice follows the G7 and EU roadmaps; BaFin's announcement does not mention AI or the labs' findings.",
+    "zh": "德国金融监管机构 BaFin 发布第 11/2026 号监管通告，涉及向后量子密码迁移期间的信息通信技术风险，表示期望银行和保险公司\"立即行动\"，因为迁移需要多年，且加密数据现在就可能被截存以待日后解密。该通告依据七国集团和欧盟的路线图；BaFin 的公告未提及 AI 或各实验室的发现。"
+   },
+   "src": [
+    "bafin"
    ]
   }
  ],
