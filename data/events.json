@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -323,6 +323,45 @@
    },
    "url": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Meldung/2026/meldung_2026_12_07_am_quantencomputing.html",
    "primary": true
+  },
+  "nyt1207": {
+   "name": "The New York Times",
+   "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html"
+  },
+  "tbecc": {
+   "name": "The Block",
+   "url": "https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185"
+  },
+  "dececc": {
+   "name": "Decrypt",
+   "url": "https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report"
+  },
+  "dlvpq": {
+   "name": "Delving Bitcoin",
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
+   "primary": true
+  },
+  "tbbtcpq": {
+   "name": "The Block",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186"
+  },
+  "anthcl": {
+   "name": "Anthropic (Claude changelog)",
+   "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+   "primary": true
+  },
+  "bcanth": {
+   "name": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/"
+  },
+  "msblog": {
+   "name": "Microsoft",
+   "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+   "primary": true
+  },
+  "cnbcms": {
+   "name": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html"
   }
  },
  "events": [
@@ -1042,6 +1081,80 @@
    },
    "src": [
     "bafin"
+   ]
+  },
+  {
+   "id": "nyt-ecc-1207",
+   "d": "2026-12-07",
+   "cat": "lab",
+   "st": "rep",
+   "key": 1,
+   "title": {
+    "en": "NYT: the labs' finding is a mathematical attack on elliptic-curve cryptography",
+    "zh": "《纽约时报》：两家实验室的发现是针对椭圆曲线密码的数学攻击"
+   },
+   "text": {
+    "en": "Citing people familiar with the matter, The New York Times reported that Anthropic's models found a \"serious mathematical attack\" on elliptic-curve cryptography in October and that OpenAI largely replicated it in November. Some sources said the attack is practical and needs no quantum computer, while one said it appears to affect only a weaker version of ECC; the Times could not determine its severity and named no curve. The report also said the NSA asked both labs to limit further cryptography research to small teams working closely with the agency. Both labs only pointed to their Dec 5 joint statement.",
+    "zh": "《纽约时报》援引知情人士报道，Anthropic 的模型在 10 月发现了一种针对椭圆曲线密码的“严重数学攻击”，OpenAI 在 11 月基本复现了这一结果。部分消息人士称该攻击是实际可行的、无需量子计算机，但另一人称它似乎只影响较弱版本的椭圆曲线密码；《纽约时报》无法确定其严重程度，也未点名任何曲线。报道还称，NSA 要求两家实验室将后续密码研究限制在与该机构密切合作的小型团队内。两家实验室仅援引其 12 月 5 日的联合声明作答。"
+   },
+   "src": [
+    "nyt1207",
+    "dececc",
+    "tbecc"
+   ]
+  },
+  {
+   "id": "btc-pq-design-1207",
+   "d": "2026-12-07",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "Bitcoin developers publish a design for a post-quantum output type without secp256k1",
+    "zh": "比特币开发者公布不含 secp256k1 的后量子输出类型设计"
+   },
+   "text": {
+    "en": "On Delving Bitcoin, Antoine Poinsot posted, on behalf of a group including Pieter Wuille and Matt Corallo, a design for a new output type committing to a Merkle tree of scripts. Spending paths use the hash-based SHRINCS signature scheme, a SHRINCS–P-521 hybrid, or P-521 alone, with a \"tripwire\" so P-521 paths could be disabled by a later soft fork if that curve were broken; secp256k1 is deliberately left out. Some commenters argued for keeping an optional secp256k1 path. The Block reports the Bitcoin Security Consortium (members include BlackRock, Fidelity Digital Assets, Coinbase and Strategy) pledged support on Dec 8.",
+    "zh": "Antoine Poinsot 代表包括 Pieter Wuille 和 Matt Corallo 在内的一组开发者，在 Delving Bitcoin 论坛发布了一种新输出类型的设计，该输出承诺一棵脚本默克尔树。花费路径可使用基于哈希的 SHRINCS 签名方案、SHRINCS 与 P-521 的混合方案，或单独使用 P-521，并设有“绊线”机制，以便在 P-521 曲线被攻破时通过后续软分叉禁用 P-521 路径；设计有意不包含 secp256k1。部分评论者主张保留可选的 secp256k1 路径。据 The Block 报道，比特币安全联盟（成员包括贝莱德、富达数字资产、Coinbase 和 Strategy）于 12 月 8 日表态支持。"
+   },
+   "src": [
+    "dlvpq",
+    "tbbtcpq"
+   ]
+  },
+  {
+   "id": "anth-policy-1208",
+   "d": "2026-12-08",
+   "cat": "lab",
+   "st": "ok",
+   "title": {
+    "en": "Anthropic bars using Claude to develop new attacks on widely used cryptography",
+    "zh": "Anthropic 禁止用 Claude 开发针对广泛使用密码的新攻击"
+   },
+   "text": {
+    "en": "Anthropic updated its Usage Policy to prohibit using Claude to develop novel or improved methods to break widely used cryptography, including solving the mathematical problems its security rests on, and said new safeguards are live on Claude Opus 5.5, Fable 5.2 and Mythos 5.2 for all customers, including its Cyber Verification Program. Fixing cryptography bugs, weak configurations and adding encryption to apps remain allowed. Anthropic said the safeguards may wrongly block some number-theory and cryptography-design research and expects them to affect under 0.006% of Opus sessions.",
+    "zh": "Anthropic 更新了使用政策，禁止用 Claude 开发破解广泛使用密码的新方法或改进方法，包括求解这些密码安全性所依赖的数学难题，并表示新的防护措施已在 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 上对所有客户生效，包括其网络安全验证计划的成员。修复密码实现漏洞、修正不安全配置以及为应用添加加密仍然允许。Anthropic 表示，这些措施可能误拦部分数论和密码设计研究，预计受影响的 Opus 会话不到 0.006%。"
+   },
+   "src": [
+    "anthcl",
+    "bcanth"
+   ]
+  },
+  {
+   "id": "msft-1208",
+   "d": "2026-12-08",
+   "cat": "corp",
+   "st": "ok",
+   "title": {
+    "en": "Microsoft's Brad Smith calls for limits on private AI built to break encryption",
+    "zh": "微软总裁布拉德·史密斯呼吁限制私营方部署用于破解加密的 AI"
+   },
+   "text": {
+    "en": "In a blog post, Microsoft president Brad Smith wrote that \"there should be clear limits on the ability of private parties to deploy AI applications\" designed to break encryption, as part of a call for Congress to pass AI safety legislation in the first half of 2027, including power to block model releases. He wrote that experts are now assessing how much computing power AI would need to break strong encryption. The post does not describe the labs' findings.",
+    "zh": "微软总裁布拉德·史密斯在博客中写道，“应当明确限制私营方部署”用于破解加密的 AI 应用，这是他呼吁国会在 2027 年上半年通过 AI 安全立法（包括赋予阻止模型发布的权力）的一部分。他写道，专家正在评估 AI 破解强加密需要多少算力。该文未描述实验室的具体发现。"
+   },
+   "src": [
+    "msblog",
+    "cnbcms"
    ]
   }
  ],
