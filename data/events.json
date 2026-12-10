@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -362,6 +362,55 @@
   "cnbcms": {
    "name": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html"
+  },
+  "msedge": {
+   "name": "Microsoft Edge Blog",
+   "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/",
+   "primary": true
+  },
+  "wredge": {
+   "name": "Windows Report",
+   "url": "https://windowsreport.com/microsoft-edge-will-block-websites-using-certain-https-certificates-starting-march-2027/"
+  },
+  "efwar": {
+   "name": {
+    "en": "Ethereum Foundation Blog",
+    "zh": "以太坊基金会博客"
+   },
+   "url": "https://blog.ethereum.org/2026/12/08/pqai-2",
+   "primary": true
+  },
+  "tqiwar": {
+   "name": "The Quantum Insider",
+   "url": "https://thequantuminsider.com/2026/12/09/ethereum-foundation-enters-war-mode-backs-q1-2027-quantum-security-upgrade/"
+  },
+  "ecbeld": {
+   "name": {
+    "en": "ECB Banking Supervision (speech)",
+    "zh": "欧洲央行银行监管（演讲）"
+   },
+   "url": "https://www.bankingsupervision.europa.eu/press/speeches/date/2026/html/ssm.sp261209~f9285d8a10.en.html",
+   "primary": true
+  },
+  "cbeld": {
+   "name": "Crypto Briefing",
+   "url": "https://cryptobriefing.com/ecb-elderson-ai-cryptography-risks-banks"
+  },
+  "tbcq": {
+   "name": "The Block",
+   "url": "https://www.theblock.co/news/markets/2026-12-09-cryptoquant-bitcoin-price-outlook-depends-progress-toward-quantum-resistance-452685"
+  },
+  "cnkal": {
+   "name": "CryptoNews",
+   "url": "https://cryptonews.net/news/bitcoin/33877437/"
+  },
+  "ws247": {
+   "name": "24/7 Wall St.",
+   "url": "https://247wallst.com/investing/2026/12/09/bitcoin-btc-usd-today-whats-driving-the-cryptocurrencys-price-and-what-investors-should-watch-next/"
+  },
+  "fb1209": {
+   "name": "Forbes",
+   "url": "https://www.forbes.com/sites/digital-assets/2026/12/09/bitcoin-prices-surge-as-markets-bounce-back-from-cryptography-fears/"
   }
  },
  "events": [
@@ -887,6 +936,24 @@
    ]
   },
   {
+   "id": "edge-p256-1204",
+   "d": "2026-12-04",
+   "cat": "corp",
+   "st": "ok",
+   "title": {
+    "en": "Microsoft Edge to stop trusting ECDSA P-256 CA keys by 2027-03-15",
+    "zh": "微软 Edge 将于 2027-03-15 前停止信任 ECDSA P-256 CA 密钥"
+   },
+   "text": {
+    "en": "In a Dec 4 blog post, Microsoft said that by March 15, 2027, Edge plans to stop trusting ECDSA P-256 (secp256r1) keys in certification authority certificates, matching Chrome's date; sites whose chains include such a key will show a full-page warning, and the change also applies to apps using WebView2. The post cites the NSA's Dec 2 advisory and the growing urgency of moving to post-quantum cryptography, but does not say P-256 is broken. Microsoft also said it is working toward Merkle Tree Certificates for post-quantum authentication in early 2027.",
+    "zh": "微软在 12 月 4 日的博客中表示，Edge 计划在 2027 年 3 月 15 日前停止信任证书颁发机构（CA）证书中的 ECDSA P-256（secp256r1）密钥，与 Chrome 的日期一致；证书链中含此类密钥的网站将显示整页警告，这一变更也适用于使用 WebView2 的应用。该文援引 NSA 12 月 2 日的公告以及向后量子密码迁移日益紧迫的形势，但并未称 P-256 已被攻破。微软还表示，正努力在 2027 年初支持用于后量子认证的默克尔树证书（Merkle Tree Certificates）。"
+   },
+   "src": [
+    "msedge",
+    "wredge"
+   ]
+  },
+  {
    "id": "btc-low-1205",
    "d": "2026-12-05",
    "t": {
@@ -1155,6 +1222,78 @@
    "src": [
     "msblog",
     "cnbcms"
+   ]
+  },
+  {
+   "id": "ef-war-mode-1208",
+   "d": "2026-12-08",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "Ethereum Foundation enters \"war mode\" on post-quantum security",
+    "zh": "以太坊基金会就后量子安全进入“战时状态”"
+   },
+   "text": {
+    "en": "In a blog post titled \"PQAI #2: Cryptographic War Mode\", the Ethereum Foundation said it is \"in war mode\" until Ethereum is post-quantum on Mainnet, that this is now \"the top priority of everyone at the EF\", and that it will come \"even at the expense of progress on other roadmaps and internal initiatives\", citing frontier AI developments. It favors shipping the Hegotá upgrade to Mainnet in Q1 2027 so users can opt into post-quantum signatures on the execution layer, and is exploring paths to a post-quantum consensus layer in the same quarter, with a full proposal expected on All Core Devs. These are goals, not confirmed dates.",
+    "zh": "以太坊基金会在题为《PQAI #2：密码学战时状态》的博客中表示，在以太坊主网实现后量子安全之前，基金会处于“战时状态”，这项工作现在是“EF 每个人的首要任务”，即使“以牺牲其他路线图和内部项目的进展为代价”，并援引了前沿 AI 的进展作为理由。基金会倾向于在 2027 年第一季度将 Hegotá 升级部署到主网，使用户能在执行层选择使用后量子签名，并正在探索在同一季度让共识层实现后量子安全的路径，完整提案预计将在全体核心开发者会议上提出。这些是目标，并非已确定的日期。"
+   },
+   "src": [
+    "efwar",
+    "tqiwar"
+   ]
+  },
+  {
+   "id": "ecb-elderson-1209",
+   "d": "2026-12-09",
+   "cat": "fin",
+   "st": "ok",
+   "title": {
+    "en": "ECB's Elderson: banks must manage cryptography risk now; ECB is checking their readiness",
+    "zh": "欧洲央行 Elderson：银行须立即管理密码风险，欧洲央行正在检查其准备情况"
+   },
+   "text": {
+    "en": "In opening remarks at the Grand Continent Summit in Aosta titled \"Bank resilience in the age of AI and emerging risks to cryptography\", ECB Executive Board member Frank Elderson said \"Cryptography must become something you manage, not something you assume\", called post-quantum migration a \"complex, multi-year undertaking\", and said the ECB has started interacting with banks to understand their preparedness. The speech cites the NSA's Dec 2 advisory but does not name any AI lab or describe the labs' findings, and announces no new rules.",
+    "zh": "欧洲央行执行委员会委员 Frank Elderson 在奥斯塔举行的 Grand Continent 峰会上发表题为《AI 时代的银行韧性与新兴密码风险》的开幕致辞，表示“密码必须成为需要管理的东西，而不是默认可靠的东西”，称向后量子密码迁移是“复杂的、需要多年的工程”，并表示欧洲央行已开始与银行沟通以了解其准备程度。演讲援引了 NSA 12 月 2 日的公告，但未点名任何 AI 实验室，也未描述其发现，且未宣布新规。"
+   },
+   "src": [
+    "ecbeld",
+    "cbeld"
+   ]
+  },
+  {
+   "id": "cryptoquant-1209",
+   "d": "2026-12-09",
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "CryptoQuant: 34% of BTC supply sits in addresses with exposed public keys; old coins and Binance move to new addresses",
+    "zh": "CryptoQuant：34% 的比特币位于公钥已暴露的地址；早期币与币安资金转入新地址"
+   },
+   "text": {
+    "en": "According to The Block, CryptoQuant research head Julio Moreno said about 6.86 million BTC (34.1% of supply) sit in addresses whose public keys are visible onchain, describing this as maximum exposure if elliptic-curve signatures were broken, and warned the NSA guidance \"should not be treated as confirmation that the undisclosed findings break secp256k1.\" About 18,800 Satoshi-era BTC moved to new addresses, not exchanges, between Dec 3 and 7, and Binance moved 340,526 BTC to new cold wallets on Dec 6. Moreno said the price outlook depends on progress toward quantum-resistant signatures, which could take all of 2027 or longer.",
+    "zh": "据 The Block 报道，CryptoQuant 研究主管 Julio Moreno 表示，约 686 万枚比特币（占供应量 34.1%）位于公钥已在链上公开的地址中，他称这是椭圆曲线签名一旦被攻破时的最大暴露规模，并提醒 NSA 的指引“不应被视为未公开的发现能攻破 secp256k1 的证据”。12 月 3 日至 7 日，约 18,800 枚中本聪时代的比特币被转入新地址而非交易所；币安于 12 月 6 日将 340,526 枚比特币转入新的冷钱包。Moreno 表示，价格前景取决于抗量子签名的推进情况，而这一过程可能持续整个 2027 年甚至更久。"
+   },
+   "src": [
+    "tbcq"
+   ]
+  },
+  {
+   "id": "btc-rebound-1209",
+   "d": "2026-12-09",
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "Bitcoin climbs back above $50,000",
+    "zh": "比特币重回 5 万美元上方"
+   },
+   "text": {
+    "en": "Bitcoin rose roughly 8–10% on Wednesday: 24/7 Wall St. put it near $50,560 in the morning, up about 8% in 24 hours, and CryptoNews, citing Kalshi, reported it back above $51,000. Reports cited about $632 million of spot ETF inflows on Dec 7–8, and markets were awaiting the Federal Reserve's rate decision. BTC was still well below its level a week earlier; reported early-December lows differ ($40,800 vs $43,042).",
+    "zh": "比特币周三上涨约 8%–10%：24/7 Wall St. 称其早盘约为 50,560 美元，24 小时涨约 8%；CryptoNews 援引 Kalshi 报道称其重回 51,000 美元上方。报道提到 12 月 7 日至 8 日现货 ETF 净流入约 6.32 亿美元，市场同时在等待美联储利率决议。比特币仍明显低于一周前的水平；各方报道的 12 月初低点不一（40,800 美元与 43,042 美元）。"
+   },
+   "src": [
+    "ws247",
+    "cnkal",
+    "fb1209"
    ]
   }
  ],
