@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -411,6 +411,43 @@
   "fb1209": {
    "name": "Forbes",
    "url": "https://www.forbes.com/sites/digital-assets/2026/12/09/bitcoin-prices-surge-as-markets-bounce-back-from-cryptography-fears/"
+  },
+  "d1briefing": {
+   "name": "Defense One / Nextgov",
+   "url": "https://www.defenseone.com/threats/2026/12/classified-briefing-prompts-lawmakers-back-faster-shift-quantum-resistant-encryption/417710/"
+  },
+  "hshrg": {
+   "name": {
+    "en": "House Homeland Security Committee (hearing page)",
+    "zh": "美国众议院国土安全委员会（听证会页面）"
+   },
+   "url": "https://homeland.house.gov/hearing/not-if-but-when-frontier-ai-encryption-risks-and-americas-readiness-for-a-major-incident/",
+   "primary": true
+  },
+  "hsadv": {
+   "name": {
+    "en": "House Homeland Security Committee (media advisory)",
+    "zh": "美国众议院国土安全委员会（媒体通告）"
+   },
+   "url": "https://homeland.house.gov/2026/12/03/media-advisory-ogles-announces-hearing-to-assess-us-resilience-against-ai-threats-encryption-risks-and-major-it-failures/",
+   "primary": true
+  },
+  "pqorbit": {
+   "name": "Ethereum Magicians",
+   "url": "https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718",
+   "primary": true
+  },
+  "cbpqo": {
+   "name": "Crypto Briefing",
+   "url": "https://cryptobriefing.com/ethereum-pq-orbit-post-quantum-consensus/"
+  },
+  "fool1210": {
+   "name": "The Motley Fool",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/10/crypto-market-today-dec-10-bitcoin-falls-back-below-usd50-000-as-sticky-inflation-and-quantum-computing-fears-rattle-crypto/"
+  },
+  "fo1210": {
+   "name": "Fortune",
+   "url": "https://fortune.com/article/price-of-bitcoin-12-10-2026/"
   }
  },
  "events": [
@@ -1294,6 +1331,81 @@
     "ws247",
     "cnkal",
     "fb1209"
+   ]
+  },
+  {
+   "id": "house-briefing-1209",
+   "d": "2026-12-09",
+   "cat": "gov",
+   "st": "rep",
+   "title": {
+    "en": "OpenAI and Anthropic give House Homeland Security members a classified briefing",
+    "zh": "OpenAI 和 Anthropic 向众议院国土安全委员会议员作机密简报"
+   },
+   "text": {
+    "en": "OpenAI and Anthropic briefed House Homeland Security Committee members behind closed doors; no administration officials took part, Nextgov/Defense One reported. Rep. Walkinshaw said \"we probably need to accelerate\" the move to post-quantum standards, and Chairman Garbarino said Congress should consider funding to help agencies adopt them. Democrats Walkinshaw, Thompson and Ramirez said they had \"more questions than answers\" and asked CISA, NIST, ODNI and ONCD for briefings; several senators said they had not yet been briefed.",
+    "zh": "据 Nextgov/Defense One 报道，OpenAI 和 Anthropic 向众议院国土安全委员会议员作了闭门简报，政府官员未参加。众议员 Walkinshaw 表示向后量子标准迁移\"我们可能需要加快\"，委员会主席 Garbarino 表示国会应考虑拨款帮助联邦机构采用这些标准。民主党议员 Walkinshaw、Thompson 和 Ramirez 表示\"问题比答案多\"，并要求 CISA、NIST、ODNI 和 ONCD 提供简报；多名参议员表示尚未获得简报。"
+   },
+   "src": [
+    "d1briefing"
+   ]
+  },
+  {
+   "id": "house-hearing-1210",
+   "d": "2026-12-10",
+   "cat": "gov",
+   "st": "ok",
+   "t": {
+    "en": "10:00 ET",
+    "zh": "10:00 ET"
+   },
+   "title": {
+    "en": "House subcommittee holds hearing on frontier AI and encryption risks",
+    "zh": "众议院小组委员会就前沿 AI 与加密风险举行听证会"
+   },
+   "text": {
+    "en": "The House Homeland Security cybersecurity subcommittee, chaired by Rep. Andy Ogles, held a public hearing titled \"Not If, But When: Frontier AI, Encryption Risks, and America's Readiness for a Major Incident.\" Witnesses were Rob Lee (Dragos), Stacy O'Mara (Armadin), Tatyana Bolton (OT Cybersecurity Coalition) and Aya Ibrahim (AI Now Institute); no AI lab testified. Written testimony is posted on the committee site; no detailed press coverage of what was said had been found by the time of this update.",
+    "zh": "由众议员 Andy Ogles 担任主席的众议院国土安全委员会网络安全小组委员会举行公开听证会，题为\"不是会不会，而是何时：前沿 AI、加密风险与美国应对重大事件的准备\"。出席作证的有 Rob Lee（Dragos）、Stacy O'Mara（Armadin）、Tatyana Bolton（OT 网络安全联盟）和 Aya Ibrahim（AI Now 研究所）；没有 AI 实验室出席作证。书面证词已发布在委员会网站上；截至本次更新，尚未找到关于听证内容的详细报道。"
+   },
+   "src": [
+    "hshrg",
+    "hsadv"
+   ]
+  },
+  {
+   "id": "eth-pqorbit-1210",
+   "d": "2026-12-10",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "Ethlabs researchers propose pq-orbit, a fast path to post-quantum Ethereum consensus",
+    "zh": "Ethlabs 研究人员提出 pq-orbit：以太坊共识层后量子化的快速路径"
+   },
+   "text": {
+    "en": "Francesco, Barnabé and Caspar posted pq-orbit on Ethereum Magicians: validators would switch from BLS to hash-based leanXMSS signatures (about 2.2 KB vs 96 bytes) without waiting for leanVM, with the largest validators attesting every epoch and seats rotating among the rest. The target is Q1 2027, with a devnet in 1–2 weeks and a testnet in about two months; the max effective balance would rise from 2,048 to 8,192 ETH. It is a proposal, not an approved upgrade; Crypto Briefing reports implementation work has started in the Prysm client.",
+    "zh": "Francesco、Barnabé 和 Caspar 在 Ethereum Magicians 论坛发布 pq-orbit 方案：验证者将从 BLS 签名改用基于哈希的 leanXMSS 签名（约 2.2 KB，对比 96 字节），无需等待 leanVM；每个周期由质押量最大的验证者全部参与投票，其余席位在其他验证者中轮换。目标为 2027 年第一季度，1–2 周内上线开发网，约两个月后上线测试网；最大有效余额将从 2,048 ETH 提高到 8,192 ETH。这只是提案，尚未获批；据 Crypto Briefing 报道，Prysm 客户端已开始实现工作。"
+   },
+   "src": [
+    "pqorbit",
+    "cbpqo"
+   ]
+  },
+  {
+   "id": "btc-drop-1210",
+   "d": "2026-12-10",
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "Bitcoin falls back below $50,000",
+    "zh": "比特币再度跌破 5 万美元"
+   },
+   "text": {
+    "en": "Bitcoin fell about 6% in 24 hours to roughly $47,300 by late afternoon ET, per The Motley Fool citing CoinGecko; Fortune had it near $48,200 at 8 a.m. ET. ETH fell about 3% to about $1,460. The Motley Fool attributed the drop mainly to the November inflation report a day after the Fed raised rates, with quantum-security concerns still weighing on sentiment.",
+    "zh": "据 The Motley Fool 援引 CoinGecko 数据，比特币 24 小时下跌约 6%，至美东时间傍晚约 47,300 美元；Fortune 记录的美东早上 8 点价格约为 48,200 美元。ETH 下跌约 3%，至约 1,460 美元。The Motley Fool 将下跌主要归因于美联储加息次日公布的 11 月通胀数据，同时量子安全担忧仍在压制市场情绪。"
+   },
+   "src": [
+    "fool1210",
+    "fo1210"
    ]
   }
  ],
