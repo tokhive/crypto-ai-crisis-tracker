@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-13",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -448,6 +448,27 @@
   "fo1210": {
    "name": "Fortune",
    "url": "https://fortune.com/article/price-of-bitcoin-12-10-2026/"
+  },
+  "cnewscb": {
+   "name": "crypto.news",
+   "url": "https://crypto.news/coinbase-code-red-post-quantum-security/"
+  },
+  "dec1211": {
+   "name": "Decrypt",
+   "url": "https://decrypt.co/385009/bitcoin-slides-under-46k-as-dollar-strength-and-fed-rate-hikes-weigh-on-crypto"
+  },
+  "arch1212": {
+   "name": "Archyde",
+   "url": "https://www.archyde.com/bitcoin-falls-second-day-on-ai-quantum-security-fears-fed-hawkishness/"
+  },
+  "dlvruff": {
+   "name": "Delving Bitcoin",
+   "url": "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588",
+   "primary": true
+  },
+  "tbruff": {
+   "name": "The Block",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046"
   }
  },
  "events": [
@@ -841,6 +862,23 @@
     "xbsc",
     "bmbsc",
     "ctimes"
+   ]
+  },
+  {
+   "id": "coinbase-code-red-1203",
+   "d": "2026-12-03",
+   "cat": "corp",
+   "st": "rep",
+   "title": {
+    "en": "Coinbase CEO declares a \"Code Red\" to speed up post-quantum protections",
+    "zh": "Coinbase CEO 宣布进入“红色警报”状态，加快后量子防护"
+   },
+   "text": {
+    "en": "In a staff memo shared on X, Brian Armstrong said Coinbase faced \"no immediate threat\" but called a \"Code Red\", letting security teams pull in staff from other projects to strengthen protections for customer assets through the end of 2026. He said most of the Bitcoin Coinbase holds in custody sits at addresses whose public keys have not been disclosed.",
+    "zh": "Brian Armstrong 在一份发布到 X 上的内部备忘录中表示，Coinbase 面临“没有迫在眉睫的威胁”，但宣布进入“红色警报”状态，允许安全团队从其他项目抽调人手，在 2026 年底前加强对客户资产的保护。他说，Coinbase 托管的比特币大部分位于公钥尚未公开的地址。"
+   },
+   "src": [
+    "cnewscb"
    ]
   },
   {
@@ -1406,6 +1444,42 @@
    "src": [
     "fool1210",
     "fo1210"
+   ]
+  },
+  {
+   "id": "btc-drop-1211",
+   "d": "2026-12-11",
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "Bitcoin slides to about $45,700",
+    "zh": "比特币跌至约 45,700 美元"
+   },
+   "text": {
+    "en": "Bitcoin fell about 4% on Friday to roughly $45,700 (Decrypt: $45,685; Bloomberg, as cited by Archyde: $45,643), a second day of losses. Decrypt puts the drop down mainly to the Fed's rate hike and a strong dollar, with quantum fears as a secondary factor; Archyde links it to AI and quantum security fears as well as a hawkish Fed.",
+    "zh": "比特币周五下跌约 4%，至约 45,700 美元（Decrypt 称 45,685 美元；Archyde 援引 Bloomberg 称 45,643 美元），连续第二天下跌。Decrypt 认为下跌主要源于美联储加息和美元走强，量子担忧是次要因素；Archyde 则将其归因于对 AI 和量子安全的担忧以及美联储的鹰派立场。"
+   },
+   "src": [
+    "dec1211",
+    "arch1212"
+   ]
+  },
+  {
+   "id": "ruffing-delving-1212",
+   "d": "2026-12-12",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "libsecp256k1 maintainer Tim Ruffing: moving off secp256k1 quickly \"has to be Bitcoin's top priority\"",
+    "zh": "libsecp256k1 维护者 Tim Ruffing：尽快弃用 secp256k1“必须是比特币的首要任务”"
+   },
+   "text": {
+    "en": "In a Delving Bitcoin post, Ruffing argued that Bitcoin cannot wait for proof of an attack: \"If we wait for a proof, then they decide when Bitcoin migrates, not us.\" Developers in the thread disagreed on the path; Sjors Provoost suggested adding P-521 support first and leaving quantum resistance to a later upgrade. The same day, Strategy's Michael Saylor posted on X that Bitcoin's elliptic-curve cryptography \"is secure\", according to The Block.",
+    "zh": "Ruffing 在 Delving Bitcoin 论坛发帖称，比特币不能等到攻击被证实再行动：“如果我们等待证明，那么决定比特币何时迁移的就是他们，而不是我们。”帖中开发者对路径看法不一；Sjors Provoost 建议先加入对 P-521 的支持，抗量子能力留待后续升级。据 The Block 报道，同日 Strategy 的 Michael Saylor 在 X 上发文称，比特币的椭圆曲线密码“是安全的”。"
+   },
+   "src": [
+    "dlvruff",
+    "tbruff"
    ]
   }
  ],
