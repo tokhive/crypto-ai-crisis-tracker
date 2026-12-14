@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -469,6 +469,32 @@
   "tbruff": {
    "name": "The Block",
    "url": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046"
+  },
+  "bip2407": {
+   "name": "bitcoin/bips PR #2407 (GitHub)",
+   "url": "https://github.com/bitcoin/bips/pull/2407",
+   "primary": true
+  },
+  "letr": {
+   "name": {
+    "en": "Open letter from cryptography researchers",
+    "zh": "密码学研究者公开信"
+   },
+   "url": "https://cryptography-letter.ai",
+   "primary": true
+  },
+  "chna": {
+   "name": "Chainalysis",
+   "url": "https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/",
+   "primary": true
+  },
+  "bcvit": {
+   "name": "Bitcoin.com News",
+   "url": "https://news.bitcoin.com/crypto-news/vitalik-buterin-refuses-to-sell-eth-despite-ai-cybersecurity-threats"
+  },
+  "cnback": {
+   "name": "crypto.news",
+   "url": "https://crypto.news/adam-back-bitcoin-shrincs-p521-ai-quantum-security"
   }
  },
  "events": [
@@ -1447,6 +1473,23 @@
    ]
   },
   {
+   "id": "shrincs-bip-1210",
+   "d": "2026-12-10",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "Draft BIP for the SHRINCS hash-based signature scheme submitted",
+    "zh": "基于哈希的 SHRINCS 签名方案 BIP 草案提交"
+   },
+   "text": {
+    "en": "Developer conduition opened pull request #2407 in the bitcoin/bips repository with a full specification and reference code for SHRINCS, a hash-based, semi-stateful post-quantum signature scheme for authorizing Bitcoin transactions. Review is ongoing: some developers raised concerns about state reuse during fee bumps and on-chain privacy, and Jeremy Rubin posted a concept NACK preferring separate key types for stateful and stateless signing.",
+    "zh": "开发者 conduition 在 bitcoin/bips 仓库提交第 2407 号拉取请求，给出 SHRINCS 的完整规范和参考代码。SHRINCS 是一种基于哈希、半有状态的后量子签名方案，用于比特币交易授权。审阅仍在进行：部分开发者对手续费追加时的状态重用和链上隐私提出担忧，Jeremy Rubin 则提出概念性反对（concept NACK），主张为有状态和无状态签名使用不同的密钥类型。"
+   },
+   "src": [
+    "bip2407"
+   ]
+  },
+  {
    "id": "btc-drop-1211",
    "d": "2026-12-11",
    "cat": "mkt",
@@ -1465,6 +1508,40 @@
    ]
   },
   {
+   "id": "crypto-letter-1211",
+   "d": "2026-12-11",
+   "cat": "voice",
+   "st": "ok",
+   "title": {
+    "en": "Cryptographers' open letter asks Anthropic and OpenAI to reverse cryptanalysis restrictions",
+    "zh": "密码学家公开信要求 Anthropic 和 OpenAI 撤回密码分析限制"
+   },
+   "text": {
+    "en": "An open letter dated Dec 11 asks Anthropic and OpenAI to reverse their recent restrictions on using their models to study widely used cryptography and to give the cryptography community access to state-of-the-art models \"under narrow safeguards against misuse\", arguing that restricting defenders could help attackers. Signatories include Dan Boneh, Martin Hellman, Bruce Schneier, Matthew Green, Cynthia Dwork and Phil Zimmermann; the letter's site listed 255 signatories when checked, while news reports gave lower, earlier counts. Neither company had publicly responded to the letter, according to reports.",
+    "zh": "一封落款日期为 12 月 11 日的公开信要求 Anthropic 和 OpenAI 撤回近期关于禁止用其模型研究广泛使用的密码的限制，并“在防止滥用的有限保障措施下”向密码学界开放最先进的模型，认为限制防御者反而可能帮助攻击者。签名者包括 Dan Boneh、Martin Hellman、Bruce Schneier、Matthew Green、Cynthia Dwork 和 Phil Zimmermann；查看时公开信网站列出 255 名签名者，新闻报道给出的是更早、更低的数字。据报道，两家公司尚未公开回应。"
+   },
+   "src": [
+    "letr"
+   ]
+  },
+  {
+   "id": "chainalysis-1211",
+   "d": "2026-12-11",
+   "cat": "mkt",
+   "st": "ok",
+   "title": {
+    "en": "Chainalysis: over $30 billion in BTC left quantum-vulnerable addresses in about a week",
+    "zh": "Chainalysis：约一周内超过 300 亿美元比特币转出量子易受攻击地址"
+   },
+   "text": {
+    "en": "Chainalysis said more than $30 billion in bitcoin moved out of addresses with on-chain exposed public keys in roughly a week, across more than 610,000 transactions, cutting the share of supply in such addresses from 35.9% to 33%. Nearly $1 billion of coins dormant for over 10 years moved, including coins mined in May 2009, but only about 1% of the roughly 2 million long-dormant BTC in vulnerable addresses moved. CryptoQuant's earlier estimate (34.1%) used a different method.",
+    "zh": "Chainalysis 表示，约一周内有超过 300 亿美元的比特币通过超过 61 万笔交易，从公钥已在链上暴露的地址转出，此类地址持有的供应量占比由 35.9% 降至 33%。其中包括近 10 亿美元沉睡超过 10 年的比特币，最早的挖出于 2009 年 5 月；但位于易受攻击地址中约 200 万枚长期沉睡的比特币只有约 1% 被转移。CryptoQuant 此前给出的估算（34.1%）采用了不同的方法。"
+   },
+   "src": [
+    "chna"
+   ]
+  },
+  {
    "id": "ruffing-delving-1212",
    "d": "2026-12-12",
    "cat": "dev",
@@ -1480,6 +1557,24 @@
    "src": [
     "dlvruff",
     "tbruff"
+   ]
+  },
+  {
+   "id": "back-buterin-1213",
+   "d": "2026-12-13",
+   "cat": "voice",
+   "st": "rep",
+   "title": {
+    "en": "Adam Back backs the SHRINCS–P-521 upgrade; Vitalik Buterin says he is \"not selling\"",
+    "zh": "Adam Back 支持 SHRINCS–P-521 升级；Vitalik Buterin 称“不卖”"
+   },
+   "text": {
+    "en": "In an X thread, Blockstream's Adam Back said combining SHRINCS with the P-521 curve would cover different risks while keeping existing wallet features, adding: \"Don't panic: bitcoin is upgrading defensively, phasing in algorithms is normal, AI is not magic.\" The same day Ethereum co-founder Vitalik Buterin posted that if Ethereum broke in an \"AI cybersecurity apocalypse\" his net worth would drop by about 90%, \"and I am not selling.\" The original posts could not be opened; quotes are as reported by crypto.news and Bitcoin.com News.",
+    "zh": "Blockstream 的 Adam Back 在 X 上发帖表示，将 SHRINCS 与 P-521 曲线结合可以应对不同风险，同时保留现有钱包功能，并称：“别恐慌：比特币正在进行防御性升级，分阶段引入算法很正常，AI 不是魔法。”同日，以太坊联合创始人 Vitalik Buterin 发帖称，如果以太坊在“AI 网络安全末日”中被攻破，他的个人净资产将缩水约 90%，“而我不会卖出”。原帖无法打开，引文依据 crypto.news 和 Bitcoin.com News 的报道。"
+   },
+   "src": [
+    "cnback",
+    "bcvit"
    ]
   }
  ],
