@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -495,6 +495,27 @@
   "cnback": {
    "name": "crypto.news",
    "url": "https://crypto.news/adam-back-bitcoin-shrincs-p521-ai-quantum-security"
+  },
+  "cbs1213": {
+   "name": "CBS News",
+   "url": "https://www.cbsnews.com/news/9-takeaways-anthropic-ceo-dario-amodeis-60-minutes-interview/",
+   "primary": true
+  },
+  "tkam": {
+   "name": "Tae Kim (Substack)",
+   "url": "https://taekim.substack.com/p/anthropics-dario-amodei-5-most-interesting"
+  },
+  "axdelay": {
+   "name": "Axios (via Yahoo News)",
+   "url": "https://www.yahoo.com/news/politics/articles/nsa-coordination-delayed-openai-anthropics-100004588.html"
+  },
+  "cnhego": {
+   "name": "crypto.news",
+   "url": "https://crypto.news/ethereum-launches-quantum-resistant-hegota-devnet-ahead-of-2027-upgrade/"
+  },
+  "cthego": {
+   "name": "The Crypto Times",
+   "url": "https://www.cryptotimes.io/2026/12/14/ethereum-launches-hegota-devnet-0-for-post-quantum-security-tests/"
   }
  },
  "events": [
@@ -1575,6 +1596,60 @@
    "src": [
     "cnback",
     "bcvit"
+   ]
+  },
+  {
+   "id": "amodei-60min-1213",
+   "d": "2026-12-13",
+   "cat": "lab",
+   "st": "ok",
+   "title": {
+    "en": "Dario Amodei on 60 Minutes: \"our codes were never as secure as we thought they were\"",
+    "zh": "Dario Amodei 接受《60 分钟》采访：“我们的密码从来没有我们以为的那么安全”"
+   },
+   "text": {
+    "en": "In a 60 Minutes interview with Ross Douthat, Anthropic CEO Dario Amodei said AI models had not created the weakness but discovered that existing codes \"were never as secure as we thought,\" adding that \"every secret can be broken\" and that other models would have found the same flaws. A published excerpt also quotes him saying \"We have not broken the cryptography of the internet\" and that Chinese models would make the same discovery \"six to 12 months later\"; Axios summarized this as about six months. He did not name any algorithm.",
+    "zh": "Anthropic 首席执行官 Dario Amodei 在接受 Ross Douthat 的《60 分钟》采访时表示，弱点并非 AI 模型造成，而是模型发现了现有密码“从来没有我们以为的那么安全”，并称“每个秘密都可以被破解”，即使不是 Anthropic 的模型，其他模型也会发现同样的缺陷。一份已发布的节选还引述他说“我们并没有破解互联网的密码体系”，以及中国的模型会在“6 到 12 个月后”做出同样的发现；Axios 将其概括为约六个月。他没有点名任何算法。"
+   },
+   "src": [
+    "cbs1213",
+    "tkam",
+    "axdelay"
+   ]
+  },
+  {
+   "id": "axios-nsa-delay-1214",
+   "d": "2026-12-14",
+   "cat": "gov",
+   "st": "rep",
+   "title": {
+    "en": "Axios: government coordination delayed the labs' industry briefings by about six weeks",
+    "zh": "Axios：政府协调使两家实验室向业界通报推迟约六周"
+   },
+   "text": {
+    "en": "Axios reported, citing one person familiar with the discussions, that US government involvement delayed OpenAI's and Anthropic's ability to brief industry on the encryption findings by roughly six weeks (its headline says up to seven). NSA director Gen. Joshua Rudd said the agency's work with the companies is meant to protect US technological advances, not hinder them, and that foreign intelligence services are targeting the companies' models, research and staff. OpenAI and Anthropic did not respond to Axios.",
+    "zh": "Axios 援引一位知情人士报道称，美国政府的介入使 OpenAI 和 Anthropic 就加密研究发现向业界通报的时间推迟了约六周（标题称最多七周）。NSA 局长 Joshua Rudd 上将表示，该机构与两家公司的合作旨在保护美国的技术优势而非加以阻碍，并称外国情报机构正在针对这些公司的模型、研究和员工。OpenAI 和 Anthropic 未回应 Axios 的置评请求。"
+   },
+   "src": [
+    "axdelay"
+   ]
+  },
+  {
+   "id": "eth-hegota-devnet-1214",
+   "d": "2026-12-14",
+   "cat": "dev",
+   "st": "rep",
+   "title": {
+    "en": "Ethereum launches Hegotá devnet-0 to test post-quantum transactions",
+    "zh": "以太坊上线 Hegotá devnet-0，测试后量子交易"
+   },
+   "text": {
+    "en": "Core developer Terence Tsao announced hegota-devnet-0, the first joint execution- and consensus-layer test network for the planned Hegotá upgrade. It tests transactions signed with the hash-based leanSPHINCS scheme, moving ordinary accounts away from ECDSA, and post-quantum key registration for validators and block builders. It is a developer network with no real value; testing an EIP there does not mean it will ship, and no mainnet date has been agreed. Reports differ on which account-migration EIP is included.",
+    "zh": "核心开发者 Terence Tsao 宣布上线 hegota-devnet-0，这是计划中的 Hegotá 升级首个同时覆盖执行层和共识层的联合测试网络。它测试使用基于哈希的 leanSPHINCS 方案签名的交易、让普通账户迁离 ECDSA，以及验证者和区块构建者的后量子密钥注册。这是一个没有真实价值的开发者网络；在其中测试的 EIP 不代表一定会上线，主网日期也尚未确定。各报道对其中包含哪个账户迁移 EIP 说法不一。"
+   },
+   "src": [
+    "cnhego",
+    "cthego"
    ]
   }
  ],
