@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -516,6 +516,15 @@
   "cthego": {
    "name": "The Crypto Times",
    "url": "https://www.cryptotimes.io/2026/12/14/ethereum-launches-hegota-devnet-0-for-post-quantum-security-tests/"
+  },
+  "em160": {
+   "name": "Ethereum Magicians (Vitalik Buterin)",
+   "url": "https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775",
+   "primary": true
+  },
+  "tb160": {
+   "name": "The Block",
+   "url": "https://www.theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403"
   }
  },
  "events": [
@@ -1650,6 +1659,24 @@
    "src": [
     "cnhego",
     "cthego"
+   ]
+  },
+  {
+   "id": "vitalik-160bit-1214",
+   "d": "2026-12-14",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "Vitalik Buterin proposes 160 bits as Ethereum's long-term security level",
+    "zh": "Vitalik Buterin 提议将 160 位作为以太坊的长期安全级别"
+   },
+   "text": {
+    "en": "In an Ethereum Magicians forum post, Buterin argued that, having raised the post-quantum signature schemes leanSPHINCS and leanXMSS to 160 bits, Ethereum should design all future major features to that level rather than the usual 128 bits, citing \"great uncertainty about AI cryptanalysis capabilities on hashes.\" He estimated the cost at up to about 1.25x for some components and about 1.56x for signatures and STARK proofs, and said 160 bits avoids the address-format change that 192 bits would require. The Block reported the proposal on Dec 15, giving a 25–50% cost range.",
+    "zh": "Buterin 在 Ethereum Magicians 论坛发帖称，既然后量子签名方案 leanSPHINCS 和 leanXMSS 已提升到 160 位，以太坊今后所有重大功能都应按这一级别设计，而不是通常的 128 位，理由是“AI 对哈希函数的密码分析能力存在很大不确定性”。他估计部分组件的成本最多增加约 1.25 倍，签名和 STARK 证明约增加 1.56 倍，并表示 160 位可以避免 192 位所需的地址格式变更。The Block 于 12 月 15 日报道了这一提议，给出的成本增幅为 25–50%。"
+   },
+   "src": [
+    "em160",
+    "tb160"
    ]
   }
  ],
