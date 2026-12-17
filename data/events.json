@@ -558,6 +558,29 @@
   "bm1216": {
    "name": "Bitcoin Magazine",
    "url": "https://bitcoinmagazine.com/news/ai-built-paper-claims-new-method-bitcoin"
+  },
+  "cn1215db": {
+   "name": "Crypto Briefing (via Cryptonews.net)",
+   "url": "https://cryptonews.net/news/bitcoin/33904264/"
+  },
+  "tp1215": {
+   "name": "TokenPost",
+   "url": "https://www.tokenpost.com/news/technology/75548"
+  },
+  "ibt1216": {
+   "name": "IBTimes UK",
+   "url": "https://www.ibtimes.co.uk/gpt-6-3-astra-phone-pins-handwriting-privacy-1839211"
+  },
+  "rw1212": {
+   "name": "RuntimeWire",
+   "url": "https://runtimewire.com/article/gpt-6-3-astra-typing-inference"
+  },
+  "astrasc": {
+   "name": {
+    "en": "awesome-astra-side-channel (GitHub test log)",
+    "zh": "awesome-astra-side-channel（GitHub 测试汇总）"
+   },
+   "url": "https://github.com/sumleo/awesome-astra-side-channel"
   }
  },
  "events": [
@@ -1764,6 +1787,60 @@
    "src": [
     "zhang",
     "bm1216"
+   ]
+  },
+  {
+   "id": "shrincs-bip363-1215",
+   "d": "2026-12-15",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "SHRINCS post-quantum signature draft is assigned BIP 363",
+    "zh": "SHRINCS 后量子签名草案获分配 BIP 363 编号"
+   },
+   "text": {
+    "en": "BIP editor Jon Atack assigned number 363 to the SHRINCS pull request in the bitcoin/bips repository, which is now titled \"BIP 363\". The number does not mean adoption: the PR is still open for review, the BIP covers only the signature scheme, and using it on Bitcoin would need separate consensus and script proposals.",
+    "zh": "BIP 编辑 Jon Atack 为 bitcoin/bips 仓库中的 SHRINCS 拉取请求分配了 363 号，该请求现已更名为“BIP 363”。获得编号不代表被采纳：该 PR 仍在审阅中，此 BIP 只涵盖签名方案本身，要在比特币上使用还需另行提出共识和脚本方面的提案。"
+   },
+   "src": [
+    "bip2407"
+   ]
+  },
+  {
+   "id": "deutsche-bank-1215",
+   "d": "2026-12-15",
+   "cat": "fin",
+   "st": "rep",
+   "title": {
+    "en": "Deutsche Bank: investors now question Bitcoin's cryptography, not just its price",
+    "zh": "德意志银行：投资者开始质疑比特币的密码学，而不只是价格"
+   },
+   "text": {
+    "en": "Reported on Dec 15, a research note dated Dec 8 by Deutsche Bank analysts Marion Laboure and Camilla Siazon ties Bitcoin's recent weakness to concern over secp256k1 amid AI and quantum advances. The note says no actual quantum attack has occurred, that developers have not agreed on a post-quantum plan, and that any fix would require holders to move coins, with dormant wallets such as Satoshi Nakamoto's a further complication.",
+    "zh": "据 12 月 15 日的报道，德意志银行分析师 Marion Laboure 和 Camilla Siazon 一份日期为 12 月 8 日的研究报告，将比特币近期的疲软与 AI 和量子进展下对 secp256k1 的担忧联系起来。报告称尚未发生任何实际的量子攻击，开发者尚未就后量子方案达成一致，任何修复都需要持有者转移币，而中本聪等休眠钱包会让过渡更加复杂。"
+   },
+   "src": [
+    "cn1215db",
+    "tp1215"
+   ]
+  },
+  {
+   "id": "astra-sidechannel-1216",
+   "d": "2026-12-16",
+   "cat": "rumor",
+   "st": "un",
+   "title": {
+    "en": "Unverified claims that OpenAI's GPT-6.3 Astra can infer typing and phone PINs from video",
+    "zh": "未经证实：OpenAI 的 GPT-6.3 Astra 可从视频推断打字内容和手机密码"
+   },
+   "text": {
+    "en": "After OpenAI released GPT-6.3 Astra on Dec 11 with native video and audio input, a Dec 12 X post claimed it could reconstruct typed text from a phone video of someone's hands; RuntimeWire found the underlying Reddit test relied mostly on keystroke audio. On Dec 16 the startup Intelligence said Astra named the correct PIN within 10 guesses in 4 of 5 webcam videos with the screen hidden, but it did not publish its method. This is a side-channel privacy risk, not a break of cryptography, and none of the claims has been independently replicated.",
+    "zh": "OpenAI 于 12 月 11 日发布支持原生视频和音频输入的 GPT-6.3 Astra 后，12 月 12 日一条 X 帖子称它能从手机拍摄的手部视频还原打字内容；RuntimeWire 发现其所依据的 Reddit 测试主要靠的是按键声音。12 月 16 日，初创公司 Intelligence 称在 5 段遮住屏幕的网络摄像头视频中，Astra 有 4 段在 10 次猜测内猜中了 PIN，但未公开测试方法。这属于侧信道隐私风险，并非密码算法被攻破，且以上说法均未经独立复现。"
+   },
+   "src": [
+    "rw1212",
+    "ibt1216",
+    "astrasc"
    ]
   }
  ],
