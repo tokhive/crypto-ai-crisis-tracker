@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -525,6 +525,39 @@
   "tb160": {
    "name": "The Block",
    "url": "https://www.theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403"
+  },
+  "osfi1211": {
+   "name": "OSFI",
+   "url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/osfi-expects-institutions-accelerate-post-quantum-cryptography-pqc-migration",
+   "primary": true
+  },
+  "dj1214": {
+   "name": "Digital Journal",
+   "url": "https://www.digitaljournal.com/article/banks-and-insurers-told-to-speed-up-encryption-upgrades/"
+  },
+  "golditree": {
+   "name": {
+    "en": "bitcoindev mailing list",
+    "zh": "bitcoindev 邮件列表"
+   },
+   "url": "https://groups.google.com/g/bitcoindev/c/eFSmJfBDeY0",
+   "primary": true
+  },
+  "cg1215": {
+   "name": "CoinGabbar",
+   "url": "https://www.coingabbar.com/en/golditree-bitcoin-soft-fork-orlovsky-proposal-key-security"
+  },
+  "zhang": {
+   "name": {
+    "en": "Kaiyi Zhang (GitHub preprint)",
+    "zh": "Kaiyi Zhang（GitHub 预印本）"
+   },
+   "url": "https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026",
+   "primary": true
+  },
+  "bm1216": {
+   "name": "Bitcoin Magazine",
+   "url": "https://bitcoinmagazine.com/news/ai-built-paper-claims-new-method-bitcoin"
   }
  },
  "events": [
@@ -1572,6 +1605,24 @@
    ]
   },
   {
+   "id": "osfi-1211",
+   "d": "2026-12-11",
+   "cat": "fin",
+   "st": "ok",
+   "title": {
+    "en": "Canada's OSFI tells banks and insurers to \"immediately accelerate\" post-quantum migration",
+    "zh": "加拿大 OSFI 要求银行和保险公司“立即加快”后量子迁移"
+   },
+   "text": {
+    "en": "In a letter dated Dec 11, Canada's financial regulator OSFI said federally regulated institutions should \"immediately accelerate their transition to post-quantum cryptography,\" citing advances in quantum computing and AI-assisted cryptographic research, the Canadian Cyber Centre's guidance on AI and the NSA advisory. It asks firms to prioritize algorithms at the highest security level and says \"uncertainty about when quantum threats may materialize should not delay these efforts.\" The letter sets no fixed deadline; OSFI will check progress through supervision.",
+    "zh": "加拿大金融监管机构 OSFI 在 12 月 11 日的信函中表示，联邦监管机构应“立即加快向后量子密码的过渡”，理由是量子计算和 AI 辅助密码研究的进展、加拿大网络安全中心关于 AI 的指引以及 NSA 的通告。信函要求机构优先采用最高安全级别的算法，并称“量子威胁何时出现的不确定性不应拖延这些工作”。信函没有设定具体期限，OSFI 将通过日常监管检查进展。"
+   },
+   "src": [
+    "osfi1211",
+    "dj1214"
+   ]
+  },
+  {
    "id": "ruffing-delving-1212",
    "d": "2026-12-12",
    "cat": "dev",
@@ -1677,6 +1728,42 @@
    "src": [
     "em160",
     "tb160"
+   ]
+  },
+  {
+   "id": "golditree-1214",
+   "d": "2026-12-14",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "Golditree: draft Bitcoin soft fork would replace secp256k1 with Decaf448 at spend time",
+    "zh": "Golditree：比特币软分叉草案提议在花费时以 Decaf448 取代 secp256k1"
+   },
+   "text": {
+    "en": "Maxim Orlovsky of LNP/BP Labs posted Golditree to the bitcoindev mailing list: six draft BIPs plus the existing BIP-54 consensus cleanup. It adds an optional SegWit v2 output type (P2ST) that hides public keys until spend and uses Decaf448 signatures, which the author says raise classical security from about 128 to about 223 bits; a second stage about six months later would add hash-based signatures. Upgrading is voluntary, with no freezes or deadlines for old coins; the proposal is a draft awaiting review.",
+    "zh": "LNP/BP Labs 的 Maxim Orlovsky 在 bitcoindev 邮件列表发布 Golditree：六份 BIP 草案加上现有的 BIP-54 共识清理。它新增一种可选的 SegWit v2 输出类型（P2ST），在花费前隐藏公钥，并使用 Decaf448 签名，作者称可将经典安全性从约 128 位提升到约 223 位；约六个月后的第二阶段将加入基于哈希的签名。升级为自愿，旧币没有冻结或期限；该提案仍是待审议的草案。"
+   },
+   "src": [
+    "golditree",
+    "cg1215"
+   ]
+  },
+  {
+   "id": "zhang-ecdlp-1215",
+   "d": "2026-12-15",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "AI-written preprint claims an L[1/2]-time elliptic-curve attack; developers say it is slower than existing attacks",
+    "zh": "AI 撰写的预印本声称实现 L[1/2] 时间的椭圆曲线攻击；开发者称其比现有攻击更慢"
+   },
+   "text": {
+    "en": "Tsinghua postdoc Kaiyi Zhang posted \"Elliptic Curve Discrete Logarithms in L[1/2] Time\" on GitHub, claiming a classical algorithm for the discrete-log problem on arbitrary elliptic curves, with part of the proof checked in Lean 4. The repository says the preprint is \"primarily AI-generated\" with OpenAI Codex and that no part has yet been both checked and understood by a human. Per Bitcoin Magazine, Zhang estimates about 2^151 operations for a 256-bit curve versus about 2^128 for Pollard's rho, and Tim Ruffing, Matt Corallo and Adam Back said it poses no practical threat to Bitcoin, though Corallo called it a notable theoretical weakness. The paper has not been independently reviewed.",
+    "zh": "清华大学博士后 Kaiyi Zhang 在 GitHub 发布《L[1/2] 时间内的椭圆曲线离散对数》，声称给出了适用于任意椭圆曲线离散对数问题的经典算法，部分证明经 Lean 4 检验。代码库说明该预印本“主要由 AI 生成”，使用了 OpenAI Codex，且尚无任何部分经人类既检查又理解。据 Bitcoin Magazine 报道，Zhang 估计 256 位曲线需约 2^151 次运算，而 Pollard rho 约为 2^128；Tim Ruffing、Matt Corallo 和 Adam Back 表示它对比特币没有实际威胁，但 Corallo 称其是值得注意的理论弱点。该论文尚未经过独立审查。"
+   },
+   "src": [
+    "zhang",
+    "bm1216"
    ]
   }
  ],
