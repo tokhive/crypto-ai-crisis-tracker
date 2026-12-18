@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -581,6 +581,22 @@
     "zh": "awesome-astra-side-channel（GitHub 测试汇总）"
    },
    "url": "https://github.com/sumleo/awesome-astra-side-channel"
+  },
+  "tb1217drake": {
+   "name": "The Block",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926"
+  },
+  "ct1217tc": {
+   "name": "Cointelegraph",
+   "url": "https://cointelegraph.com/news/justin-drake-urges-tornado-cash-users-to-exit-over-the-coming-days"
+  },
+  "cn1217vb": {
+   "name": "Cryptonews.net",
+   "url": "https://cryptonews.net/news/ethereum/33914404/"
+  },
+  "ctimes1217": {
+   "name": "The Crypto Times",
+   "url": "https://www.cryptotimes.io/2026/12/17/vitalik-buterin-teases-ethereum-3-0-as-quantum-safe-upgrade-race-speeds-up/"
   }
  },
  "events": [
@@ -1841,6 +1857,42 @@
     "rw1212",
     "ibt1216",
     "astrasc"
+   ]
+  },
+  {
+   "id": "drake-webinar-1216",
+   "d": "2026-12-16",
+   "cat": "dev",
+   "st": "rep",
+   "title": {
+    "en": "Justin Drake: EF researchers found a \"much more devastating\" unpublished elliptic-curve attack; Tornado Cash users should exit \"over the coming days\"",
+    "zh": "Justin Drake：以太坊基金会研究人员发现一种\"更具破坏性\"且未公开的椭圆曲线攻击；Tornado Cash 用户应\"在未来几天内\"撤出"
+   },
+   "text": {
+    "en": "In a webinar hosted by Ethereum Institutional, Ethereum Foundation researcher Justin Drake said a team of seven EF researchers had found a \"much more devastating attack\" on elliptic-curve cryptography than the one disclosed earlier that week; it is unpublished, and he named no curve or cost, saying the team is working to \"publish in a responsible way\". He said a \"very bad attack on BN254\" is \"plausible\" and urged Tornado Cash users (more than $362 million still in the protocol, per ETHBEAT) to withdraw \"over the coming days\", shorter than the EF's Dec 6 \"coming weeks\" guidance. He told large institutions with exposed public keys to \"move your funds relatively soon\" and said Binance is moving to \"bunker mode\". This account comes from The Block and Cointelegraph; the recording was not reviewed, and no attack details have been made public.",
+    "zh": "在 Ethereum Institutional 主办的网络研讨会上，以太坊基金会研究员 Justin Drake 表示，基金会一个七人研究团队发现了一种比当周早些时候披露的攻击\"更具破坏性得多\"的椭圆曲线密码攻击；该攻击尚未公开，他没有说明涉及哪条曲线或攻击成本，只称团队正努力\"以负责任的方式发布\"。他说针对 BN254 的\"非常严重的攻击\"是\"有可能的\"，并敦促 Tornado Cash 用户（据 ETHBEAT，协议中仍有超过 3.62 亿美元）\"在未来几天内\"撤出资金，比基金会 12 月 6 日\"未来几周内\"的建议更紧迫。他建议公钥已暴露的大型机构\"相对尽快转移资金\"，并称币安正进入\"掩体模式\"。以上内容来自 The Block 和 Cointelegraph 的报道；本站未核看录像，攻击细节也尚未公开。"
+   },
+   "src": [
+    "tb1217drake",
+    "ct1217tc"
+   ]
+  },
+  {
+   "id": "buterin-eth3-1217",
+   "d": "2026-12-17",
+   "cat": "voice",
+   "st": "rep",
+   "title": {
+    "en": "Vitalik Buterin: \"extremely confident\" Ethereum will soon be quantum- and AI-safe, calls it possibly \"Ethereum 3.0\"",
+    "zh": "Vitalik Buterin：\"非常有信心\"以太坊很快将能抵御量子与 AI 威胁，称其或可算\"以太坊 3.0\""
+   },
+   "text": {
+    "en": "In a post on X, Vitalik Buterin thanked contributors for speeding up Ethereum's \"PQAI\" (post-quantum and AI-resistant) transition and wrote: \"I am extremely confident that Ethereum will not just become quantum and AI-safe very soon.\" He said the changes might come to be called \"ethereum 3.0\", as the Merge was \"2.0\", and that he is \"super optimistic\" about privacy on a six-month timescale. He gave no mainnet date; reports differ on wording and on targets (Q1 2027 for Hegotá in some coverage, first half of 2027 on the EF's tracker).",
+    "zh": "Vitalik Buterin 在 X 上发文，感谢贡献者加快以太坊的\"PQAI\"（后量子与抗 AI）转型，并写道：\"我非常有信心，以太坊不仅会很快变得能抵御量子和 AI 威胁。\"他说这些变化可能会被称为\"以太坊 3.0\"，就像合并被视为\"2.0\"一样，并表示对未来六个月的隐私进展\"非常乐观\"。他没有给出主网日期；各报道对其措辞和目标时间说法不一（部分报道称 Hegotá 目标为 2027 年第一季度，基金会追踪页面写的是 2027 年上半年）。"
+   },
+   "src": [
+    "cn1217vb",
+    "ctimes1217"
    ]
   }
  ],
