@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -597,6 +597,35 @@
   "ctimes1217": {
    "name": "The Crypto Times",
    "url": "https://www.cryptotimes.io/2026/12/17/vitalik-buterin-teases-ethereum-3-0-as-quantum-safe-upgrade-race-speeds-up/"
+  },
+  "boc1217": {
+   "name": {
+    "en": "Bank of Canada",
+    "zh": "加拿大银行"
+   },
+   "url": "https://www.bankofcanada.ca/2026/12/letter-to-industry-preparing-for-threats-to-widely-used-cryptographic-methods/",
+   "primary": true
+  },
+  "dlvwst": {
+   "name": "Delving Bitcoin",
+   "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+   "primary": true
+  },
+  "cd1218wst": {
+   "name": "CoinDesk",
+   "url": "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers"
+  },
+  "dc1218wst": {
+   "name": "Decrypt",
+   "url": "https://decrypt.co/385362/bitcoin-developers-drop-tripwire-in-revised-quantum-era-upgrade-plan-dubbed-waystone"
+  },
+  "nbtc1217bn": {
+   "name": "NewsBTC",
+   "url": "https://www.newsbtc.com/crypto-news/binance-quantum-security-plan/"
+  },
+  "ctimes1218bn": {
+   "name": "The Crypto Times",
+   "url": "https://www.cryptotimes.io/2026/12/18/binance-targets-january-system-upgrades-in-10m-quantum-security-push/"
   }
  },
  "events": [
@@ -1893,6 +1922,60 @@
    "src": [
     "cn1217vb",
     "ctimes1217"
+   ]
+  },
+  {
+   "id": "boc-psp-1217",
+   "d": "2026-12-17",
+   "cat": "fin",
+   "st": "ok",
+   "title": {
+    "en": "Bank of Canada tells payment service providers to prepare for threats to widely used cryptography",
+    "zh": "加拿大银行要求支付服务提供商为广泛使用的密码面临的威胁做准备"
+   },
+   "text": {
+    "en": "In a letter to payment service providers, the Bank of Canada cited Canadian Cyber Centre guidance from Dec 5 that advances in frontier AI \"have accelerated research into complex mathematical and cryptographic problems\", while noting this does not show current encryption has been broken in practice. It says it expects providers to inventory where encryption is used, prioritize migration to post-quantum cryptography and build cryptographic agility, in line with the Cyber Centre's timeline of high-priority systems by 2031 and the rest by 2035. The Bank grounds the expectations in the Retail Payment Activities Act's operational-risk requirements.",
+    "zh": "加拿大银行在致支付服务提供商的信中援引加拿大网络安全中心 12 月 5 日的指引，称前沿 AI 的进展“加速了对复杂数学和密码问题的研究”，同时指出这并不表明当前加密已在实践中被攻破。信中表示，央行期望支付服务提供商清点其系统中使用加密的位置，优先迁移到后量子密码，并建立密码敏捷性，与网络安全中心“高优先级系统 2031 年前、其余系统 2035 年前完成”的时间表一致。央行将这些期望的依据定为《零售支付活动法》中的运营风险要求。"
+   },
+   "src": [
+    "boc1217"
+   ]
+  },
+  {
+   "id": "waystone-1217",
+   "d": "2026-12-17",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "Pieter Wuille posts \"Waystone\", a revised Bitcoin cryptography upgrade that drops the tripwire",
+    "zh": "Pieter Wuille 发布修订版比特币密码升级方案“Waystone”，取消“绊线”机制"
+   },
+   "text": {
+    "en": "On Delving Bitcoin, Pieter Wuille posted Waystone, a revision of the Dec 7 design: a new P2MR output type whose keys can be P-521 Schnorr, SHRINCS (BIP 363), or a hybrid of both. \"The most important change is the removal of Tripwire and expected disabling\", so backup SHRINCS branches are no longer required; an opt-in tripwire could be discussed separately. A secp256k1 key and signature can be added to any option for extra security, but standalone secp256k1 is excluded, so any \"bc1z\" address would mean \"safe against a weakened secp256k1\". It remains an early proposal.",
+    "zh": "Pieter Wuille 在 Delving Bitcoin 论坛发布 Waystone，这是对 12 月 7 日设计的修订：新增 P2MR 输出类型，其密钥可以是 P-521 Schnorr、SHRINCS（BIP 363），或两者的混合。“最重要的变化是取消绊线机制及预期的禁用”，因此不再要求备用 SHRINCS 分支；可选的绊线机制可另行讨论。任何选项都可附加 secp256k1 密钥和签名以增加安全性，但不允许单独使用 secp256k1，因此任何以“bc1z”开头的地址都意味着“能抵御被削弱的 secp256k1”。该方案仍处于早期阶段。"
+   },
+   "src": [
+    "dlvwst",
+    "cd1218wst",
+    "dc1218wst"
+   ]
+  },
+  {
+   "id": "binance-roadmap-1217",
+   "d": "2026-12-17",
+   "cat": "corp",
+   "st": "rep",
+   "title": {
+    "en": "Binance sets Jan 31 target for post-quantum infrastructure upgrades",
+    "zh": "币安将后量子基础设施升级目标定为 1 月 31 日"
+   },
+   "text": {
+    "en": "According to reports on a roadmap Binance published on Dec 17, the exchange aims to finish its first round of post-quantum upgrades to selected connections and key-management systems, using NIST's ML-KEM and ML-DSA, by Jan 31, 2027, and reported the work as about 80% done. It also targets the end of March to stop address reuse in eligible cold-wallet operations for Bitcoin and other major assets, and said 57 listed projects have expressed interest in working with it under its program of at least $10 million announced on Dec 5. Binance noted that full quantum resistance for Bitcoin depends on protocol-level changes. The original roadmap was not seen.",
+    "zh": "据有关币安 12 月 17 日发布的路线图的报道，该交易所计划在 2027 年 1 月 31 日前完成对部分连接和密钥管理系统的第一轮后量子升级，采用 NIST 的 ML-KEM 和 ML-DSA，并称该工作已完成约 80%。币安还计划在 3 月底前停止比特币等主要资产在符合条件的冷钱包操作中重复使用地址，并表示已有 57 个上架项目有意在其 12 月 5 日宣布的不少于 1000 万美元计划下与其合作。币安指出，比特币要实现完全抗量子，取决于协议层面的改动。未见路线图原文。"
+   },
+   "src": [
+    "nbtc1217bn",
+    "ctimes1218bn"
    ]
   }
  ],
