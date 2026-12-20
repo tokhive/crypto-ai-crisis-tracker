@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -626,6 +626,26 @@
   "ctimes1218bn": {
    "name": "The Crypto Times",
    "url": "https://www.cryptotimes.io/2026/12/18/binance-targets-january-system-upgrades-in-10m-quantum-security-push/"
+  },
+  "bbit1218citi": {
+   "name": "Bloomingbit",
+   "url": "https://en.bloomingbit.io/feed/news/126883"
+  },
+  "stw1218citi": {
+   "name": "Stocktwits (via Yahoo Finance)",
+   "url": "https://finance.yahoo.com/markets/crypto/articles/citi-slashes-strategy-price-target-035214509.html"
+  },
+  "w247_1218": {
+   "name": "24/7 Wall St.",
+   "url": "https://247wallst.com/investing/2026/12/18/kevin-oleary-says-bitcoin-could-easily-fall-to-25000-today-michael-saylors-strategy-is-down-4-as-citi-slashes-its-target-to-105/"
+  },
+  "tcc1219": {
+   "name": "The Company Chronicle",
+   "url": "https://thecompanychronicle.com/story/crypto-prices-today-december-19-2026"
+  },
+  "lb1218": {
+   "name": "Longbridge",
+   "url": "https://longbridge.com/en/news/309210976"
   }
  },
  "events": [
@@ -1976,6 +1996,43 @@
    "src": [
     "nbtc1217bn",
     "ctimes1218bn"
+   ]
+  },
+  {
+   "id": "citi-btc-target-1217",
+   "d": "2026-12-17",
+   "cat": "fin",
+   "st": "rep",
+   "title": {
+    "en": "Citi cuts its Bitcoin forecast, citing AI and quantum security fears",
+    "zh": "花旗以 AI 和量子安全担忧为由下调比特币预测"
+   },
+   "text": {
+    "en": "Citi cut its 12-month Bitcoin target to $72,597 from $113,000 and assumed no net inflows into spot crypto ETFs in 2027, according to reports on a client note. The bank said fears that AI and quantum computing could weaken today's encryption have already shaken some institutional investors, and that large inflows are hard to count on until Bitcoin's security upgrade plan is more concrete. On Dec 18 it also cut its Strategy (MSTR) price target to $105 from $240 while keeping a Buy rating. Reports differ on whether the Bitcoin note came out on Dec 17 or Dec 18; the note itself was not seen.",
+    "zh": "据有关一份客户报告的报道，花旗将比特币 12 个月目标价从 113,000 美元下调至 72,597 美元，并假设 2027 年现货加密 ETF 没有净流入。该行表示，对 AI 和量子计算可能削弱现有加密的担忧已经动摇了部分机构投资者的信心，在比特币的安全升级方案更加明确之前，难以指望大规模资金流入。12 月 18 日，花旗还将 Strategy（MSTR）目标价从 240 美元下调至 105 美元，维持“买入”评级。各报道对比特币报告发布于 12 月 17 日还是 18 日说法不一；未见报告原文。"
+   },
+   "src": [
+    "bbit1218citi",
+    "stw1218citi",
+    "w247_1218"
+   ]
+  },
+  {
+   "id": "btc-rebound-1219",
+   "d": "2026-12-19",
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "Bitcoin dips to about $44,000, then rebounds above $47,000",
+    "zh": "比特币跌至约 44,000 美元后反弹至 47,000 美元以上"
+   },
+   "text": {
+    "en": "Bitcoin fell to about $44,000 on Friday, Dec 18, as crypto stocks such as Strategy and Coinbase dropped, then climbed to about $47,250 early Saturday, up roughly 7% in 24 hours, with Ether up about 10% to $1,562. Some reports linked Friday's fall to Citi's quantum warning; The Company Chronicle pointed instead to a Bank of Japan rate hike and ETF outflows and found no specific catalyst for the rebound. The Fear & Greed Index stayed at \"Extreme Fear\" (12).",
+    "zh": "12 月 18 日周五，比特币随 Strategy、Coinbase 等加密股下跌而跌至约 44,000 美元，周六早间回升至约 47,250 美元，24 小时内上涨约 7%；以太坊上涨约 10% 至 1,562 美元。部分报道将周五的下跌与花旗的量子风险警告联系起来；The Company Chronicle 则将其归因于日本央行加息和 ETF 资金流出，并称未找到此次反弹的具体诱因。恐惧与贪婪指数仍处于“极度恐惧”（12）。"
+   },
+   "src": [
+    "tcc1219",
+    "lb1218"
    ]
   }
  ],
