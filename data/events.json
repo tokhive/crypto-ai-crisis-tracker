@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -646,6 +646,34 @@
   "lb1218": {
    "name": "Longbridge",
    "url": "https://longbridge.com/en/news/309210976"
+  },
+  "oabsd": {
+   "name": {
+    "en": "OpenAI preprint (GitHub)",
+    "zh": "OpenAI 预印本（GitHub）"
+   },
+   "url": "https://raw.githubusercontent.com/openai/math/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026/paper.pdf",
+   "primary": true
+  },
+  "sabsd": {
+   "name": "Scientific American",
+   "url": "https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/"
+  },
+  "holbsd": {
+   "name": "HOL",
+   "url": "https://hol.org/blog/openai-bsd-rank-claim"
+  },
+  "cnscar": {
+   "name": "crypto.news",
+   "url": "https://crypto.news/scaramucci-bitcoin-security-openai-paper-p521-backdoor/"
+  },
+  "bbsay": {
+   "name": "Bloomingbit",
+   "url": "https://en.bloomingbit.io/feed/news/126979"
+  },
+  "kctc1220": {
+   "name": "BlockBeats (via KuCoin)",
+   "url": "https://kucoin.com/news/flash/tornado-cash-net-outflow-of-118m-after-bn254-warning-security-funds-drop-to-368m"
   }
  },
  "events": [
@@ -2033,6 +2061,60 @@
    "src": [
     "tcc1219",
     "lb1218"
+   ]
+  },
+  {
+   "id": "openai-bsd-1219",
+   "d": "2026-12-19",
+   "cat": "lab",
+   "st": "ok",
+   "title": {
+    "en": "OpenAI posts a claimed proof of the Birch and Swinnerton-Dyer rank conjecture for elliptic curves",
+    "zh": "OpenAI 发布声称证明椭圆曲线 Birch 和 Swinnerton-Dyer 秩猜想的论文"
+   },
+   "text": {
+    "en": "OpenAI published a roughly 900-page preprint, with Lean code, in its public math repository claiming to prove that for every elliptic curve over the rational numbers the rank equals the order of vanishing of its L-function, the rank part of a Millennium Prize problem; the paper says it does not settle the leading-coefficient formula in general. Scientific American reports that MIT's Andrew Sutherland independently confirmed the Lean proof early on Dec 20, while other outlets note that no peer review has taken place. The work concerns curves over the rationals, not the finite fields used in Bitcoin and Ethereum signatures, and it shows no vulnerability in them; Scientific American adds that the methods could still deepen general understanding of elliptic curves.",
+    "zh": "OpenAI 在其公开数学代码库中发布了一篇约 900 页的预印本及 Lean 代码，声称证明了对有理数域上的每条椭圆曲线，其秩等于其 L 函数在 1 处的零点阶数，即一个千禧年大奖难题的“秩”部分；论文表示并未在一般情况下确定首项系数公式。据《科学美国人》报道，麻省理工学院的 Andrew Sutherland 于 12 月 20 日凌晨独立确认了 Lean 证明，而其他媒体指出该成果尚未经过同行评审。这项工作涉及有理数域上的曲线，而非比特币和以太坊签名所用的有限域，也未显示其中存在任何漏洞；《科学美国人》补充说，这些方法仍可能加深人们对椭圆曲线的整体理解。"
+   },
+   "src": [
+    "oabsd",
+    "sabsd",
+    "holbsd"
+   ]
+  },
+  {
+   "id": "scaramucci-saylor-1220",
+   "d": "2026-12-20",
+   "cat": "voice",
+   "st": "rep",
+   "title": {
+    "en": "Scaramucci and Saylor push back on Bitcoin security fears after OpenAI paper",
+    "zh": "OpenAI 论文发布后，Scaramucci 和 Saylor 反驳比特币安全担忧"
+   },
+   "text": {
+    "en": "Anthony Scaramucci wrote on X that OpenAI's elliptic-curve paper may be a milestone for mathematics but is not a threat to Bitcoin, and rejected online claims that the NSA had backdoored P-521, the curve in Pieter Wuille's Waystone proposal, saying Bitcoin does not use it today and \"no backdoor has ever been found in it\", per crypto.news. Michael Saylor wrote on X that \"the real risk lies in a rushed response\" and that a fear-driven upgrade \"could introduce new attack vectors\", per Bloomingbit citing Bitcoin.com.",
+    "zh": "据 crypto.news 报道，Anthony Scaramucci 在 X 上表示，OpenAI 的椭圆曲线论文可能是数学上的里程碑，但不会威胁比特币；他还驳斥了网上关于 NSA 在 P-521（Pieter Wuille 的 Waystone 提案所用曲线）中植入后门的说法，称比特币目前并不使用该曲线，且“从未在其中发现过任何后门”。据 Bloomingbit 援引 Bitcoin.com 报道，Michael Saylor 在 X 上写道，“真正的风险在于仓促应对”，出于恐惧的升级“可能引入新的攻击途径”。"
+   },
+   "src": [
+    "cnscar",
+    "bbsay"
+   ]
+  },
+  {
+   "id": "tornado-outflow-1220",
+   "d": "2026-12-20",
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "Tornado Cash net outflows reach about $118 million since the BN254 warning",
+    "zh": "BN254 警告发布以来，Tornado Cash 净流出约 1.18 亿美元"
+   },
+   "text": {
+    "en": "Citing ETHBEAT data, BlockBeats reported that Tornado Cash has seen about $197.6 million withdrawn and $79.3 million deposited since the Ethereum Foundation's BN254 warning, a net outflow of about $118.2 million, leaving about $367.7 million in the protocol. No exploit or theft tied to BN254 has been reported.",
+    "zh": "BlockBeats 援引 ETHBEAT 数据报道，自以太坊基金会发布 BN254 警告以来，Tornado Cash 累计提取约 1.976 亿美元、存入约 7,930 万美元，净流出约 1.182 亿美元，协议内剩余约 3.677 亿美元。目前尚无与 BN254 相关的攻击或盗窃报告。"
+   },
+   "src": [
+    "kctc1220"
    ]
   }
  ],
