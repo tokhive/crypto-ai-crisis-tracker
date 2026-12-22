@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -674,6 +674,27 @@
   "kctc1220": {
    "name": "BlockBeats (via KuCoin)",
    "url": "https://kucoin.com/news/flash/tornado-cash-net-outflow-of-118m-after-bn254-warning-security-funds-drop-to-368m"
+  },
+  "dbhash": {
+   "name": "Delving Bitcoin (James O'Beirne)",
+   "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
+   "primary": true
+  },
+  "tphash": {
+   "name": "TokenPost",
+   "url": "https://www.tokenpost.com/news/technology/79578"
+  },
+  "anchsm": {
+   "name": {
+    "en": "Anchorage Digital white paper",
+    "zh": "Anchorage Digital 白皮书"
+   },
+   "url": "https://www.anchorage.com/insights/post-quantum-signing-inside-hsm",
+   "primary": true
+  },
+  "bcanch": {
+   "name": "Bitcoin.com News",
+   "url": "https://news.bitcoin.com/security/anchorage-digital-tests-quantum-resistant-bitcoin-transactions-eyes-2027-rollout"
   }
  },
  "events": [
@@ -2083,6 +2104,24 @@
    ]
   },
   {
+   "id": "hashstone-1219",
+   "d": "2026-12-19",
+   "cat": "dev",
+   "st": "ok",
+   "title": {
+    "en": "James O'Beirne posts \"Hashstone\", a rival Bitcoin upgrade draft that keeps standalone secp256k1",
+    "zh": "James O'Beirne 发布“Hashstone”，一份保留单独 secp256k1 的比特币升级竞争草案"
+   },
+   "text": {
+    "en": "On Delving Bitcoin, James O'Beirne proposed Hashstone: his earlier Hashcover plan (P2MR outputs and SHRINCS hash-based signatures) plus P-521 signature verification. Like Pieter Wuille's Waystone it uses P-521, SHRINCS and P2MR, but unlike Waystone it allows keys that use secp256k1 alone, and O'Beirne calls Waystone's combined key types \"needlessly complicated and constrained\". Replies were split: some developers backed keeping secp256k1 as an option, while others, including Jonas Schnelli, leaned toward leaving it out of the new output type for now. Both plans remain drafts.",
+    "zh": "James O'Beirne 在 Delving Bitcoin 上提出 Hashstone：即他此前的 Hashcover 方案（P2MR 输出和 SHRINCS 哈希签名）再加上 P-521 签名验证。与 Pieter Wuille 的 Waystone 一样，它采用 P-521、SHRINCS 和 P2MR，但与 Waystone 不同的是，它允许仅使用 secp256k1 的密钥；O'Beirne 称 Waystone 的组合密钥类型“不必要地复杂且受限”。回复意见分歧：一些开发者支持保留 secp256k1 作为选项，另一些人（包括 Jonas Schnelli）则倾向于暂时不在新输出类型中纳入它。两个方案都仍是草案。"
+   },
+   "src": [
+    "dbhash",
+    "tphash"
+   ]
+  },
+  {
    "id": "scaramucci-saylor-1220",
    "d": "2026-12-20",
    "cat": "voice",
@@ -2115,6 +2154,24 @@
    },
    "src": [
     "kctc1220"
+   ]
+  },
+  {
+   "id": "anchorage-pq-1221",
+   "d": "2026-12-21",
+   "cat": "fin",
+   "st": "ok",
+   "title": {
+    "en": "Anchorage Digital publishes post-quantum HSM results and reports test transactions on Bitcoin mainnet",
+    "zh": "Anchorage Digital 公布后量子 HSM 测试结果，并报告在比特币主网进行了测试交易"
+   },
+   "text": {
+    "en": "US crypto bank Anchorage Digital published a white paper saying one development unit of its next-generation hardware security module completed 29,663 ML-DSA-44 operations per second. Bitcoin.com reports that the firm also ran experimental post-quantum transactions on Bitcoin mainnet on Dec 4, 7 and 13 using hash-based constructions that need no soft fork, that no client assets were involved, and that it plans to add post-quantum signing to production custody in 2027.",
+    "zh": "美国加密银行 Anchorage Digital 发布白皮书称，其新一代硬件安全模块（HSM）的一台开发样机每秒完成 29,663 次 ML-DSA-44 操作。据 Bitcoin.com 报道，该公司还于 12 月 4 日、7 日和 13 日在比特币主网上进行了实验性后量子交易，所用的哈希构造无需软分叉；这些实验未涉及客户资产，公司计划于 2027 年在生产托管系统中加入后量子签名。"
+   },
+   "src": [
+    "anchsm",
+    "bcanch"
    ]
   }
  ],
