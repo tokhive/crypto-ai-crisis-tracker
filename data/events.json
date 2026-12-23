@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -695,6 +695,43 @@
   "bcanch": {
    "name": "Bitcoin.com News",
    "url": "https://news.bitcoin.com/security/anchorage-digital-tests-quantum-resistant-bitcoin-transactions-eyes-2027-rollout"
+  },
+  "metapq": {
+   "name": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+   "primary": true
+  },
+  "iemeta": {
+   "name": "Interesting Engineering",
+   "url": "https://interestingengineering.com/ai-robotics/meta-post-quantum-cryptography-2027-deadline"
+  },
+  "anthnotes": {
+   "name": {
+    "en": "Anthropic crypto-notes (GitHub)",
+    "zh": "Anthropic crypto-notes（GitHub）"
+   },
+   "url": "https://github.com/anthropics/crypto-notes",
+   "primary": true
+  },
+  "anthnote11": {
+   "name": {
+    "en": "Anthropic crypto-notes: note 000011",
+    "zh": "Anthropic crypto-notes：第 000011 号笔记"
+   },
+   "url": "https://github.com/anthropics/crypto-notes/blob/main/notes/000011-bitcoin-upgrade/README.md",
+   "primary": true
+  },
+  "ocnotes": {
+   "name": "OfficeChai",
+   "url": "https://officechai.com/ai/anthropic-quietly-dumps-222-cryptography-research-notes-on-github-including-claimed-proofs-of-decades-old-open-problems/"
+  },
+  "cnbcrally": {
+   "name": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html"
+  },
+  "bcrally": {
+   "name": "Bitcoin.com News",
+   "url": "https://news.bitcoin.com/market-updates/anthropics-claude-ignites-bitcoin-and-zcash-rally-with-quantum-research/"
   }
  },
  "events": [
@@ -2172,6 +2209,61 @@
    "src": [
     "anchsm",
     "bcanch"
+   ]
+  },
+  {
+   "id": "meta-pq-1221",
+   "d": "2026-12-21",
+   "cat": "corp",
+   "st": "ok",
+   "title": {
+    "en": "Meta speeds up its post-quantum migration to finish by end of 2027 and starts rolling out post-quantum WhatsApp encryption",
+    "zh": "Meta 加快后量子迁移，目标 2027 年底完成，并开始为 WhatsApp 推出后量子加密"
+   },
+   "text": {
+    "en": "In an engineering blog post, Meta said \"recent AI-assisted cryptanalysis\" has narrowed the estimated security margins of current encryption standards and that it plans to complete its planned mitigations by the end of 2027, starting with critical systems; it added that this \"doesn't mean\" such methods can currently break encryption. Hybrid post-quantum protection is rolling out in WhatsApp end-to-end encryption, starting with one-to-one messages on mobile and web, with more surfaces to follow in the first half of 2027. Meta named ML-KEM, ML-DSA, HQC and SLH-DSA, and said some systems are moving from P-256 to P-384 as a stopgap where hybrids are not yet possible.",
+    "zh": "Meta 在工程博客中表示，\"近期 AI 辅助的密码分析\"缩小了现行加密标准的估计安全余量，公司计划在 2027 年底前完成既定的缓解措施，并优先处理关键系统；同时称这\"并不意味着\"此类方法目前能够破解加密。WhatsApp 端到端加密正在推出混合后量子保护，先从移动端和网页端的一对一消息开始，更多场景将在 2027 年上半年跟进。Meta 点名了 ML-KEM、ML-DSA、HQC 和 SLH-DSA，并表示在暂时无法采用混合方案的地方，部分系统正从 P-256 改用 P-384 作为过渡。"
+   },
+   "src": [
+    "metapq",
+    "iemeta"
+   ]
+  },
+  {
+   "id": "anth-crypto-notes-1222",
+   "d": "2026-12-22",
+   "cat": "lab",
+   "st": "ok",
+   "title": {
+    "en": "Anthropic posts a public GitHub repository of Claude-written cryptography research notes",
+    "zh": "Anthropic 在 GitHub 公开一个由 Claude 撰写的密码学研究笔记库"
+   },
+   "text": {
+    "en": "Anthropic published the repository anthropics/crypto-notes without a blog post; its README calls the contents \"rough notes and working ideas\" shared \"as is\" and says pull requests and issues will not be accepted. Reports count 222 numbered notes, each signed \"By Claude\", including claimed proofs of several open problems that have not been peer reviewed. Note 000011 reviews the Dec 7 Bitcoin upgrade design by Antoine Poinsot and others, which adds a hash-based SHRINCS backup path; it does not say Bitcoin is quantum-safe or give any attack timeline, although some coverage described the release as showing there is no immediate threat.",
+    "zh": "Anthropic 未发布博客，直接公开了 anthropics/crypto-notes 代码库；其 README 称内容是\"粗略的笔记和初步想法\"，\"按原样\"提供，且不接受拉取请求和议题。据报道，库中共有 222 篇编号笔记，每篇署名\"By Claude\"，其中包括若干未经同行评审的、声称证明了公开难题的结果。第 000011 号笔记评审了 Antoine Poinsot 等人 12 月 7 日提出的比特币升级设计，该设计增加了基于哈希的 SHRINCS 备用路径；笔记既未称比特币已能抵御量子攻击，也未给出任何攻击时间表，尽管部分报道将此次发布描述为表明并无迫在眉睫的威胁。"
+   },
+   "src": [
+    "anthnotes",
+    "anthnote11",
+    "ocnotes"
+   ]
+  },
+  {
+   "id": "btc-rally-1222",
+   "d": "2026-12-22",
+   "cat": "mkt",
+   "st": "rep",
+   "title": {
+    "en": "Bitcoin jumps 7–8% to above $48,000 after Anthropic's notes appear; Zcash gains about 22%",
+    "zh": "Anthropic 笔记发布后比特币上涨 7–8% 至 48,000 美元以上；Zcash 涨约 22%"
+   },
+   "text": {
+    "en": "CNBC, citing Coin Metrics, reported Bitcoin up 8% to $48,411 on Tuesday evening, tying the move to Anthropic's GitHub release and noting that short covering and thin holiday trading added to it. Bitcoin.com reported an intraday high of $49,537 on Bitstamp around 5:25 p.m. ET, about $121 million in liquidations in one hour that were roughly 95% short positions, and Zcash up about 22% to $756.50. Figures differ by source and time of day.",
+    "zh": "CNBC 援引 Coin Metrics 数据报道，比特币周二晚间上涨 8% 至 48,411 美元，并将其与 Anthropic 在 GitHub 上的发布联系起来，同时指出空头回补和假日交易清淡也推动了涨势。Bitcoin.com 报道称，美东时间下午 5:25 左右比特币在 Bitstamp 上触及日内高点 49,537 美元，一小时内约 1.21 亿美元仓位被清算，其中约 95% 为空头；Zcash 上涨约 22% 至 756.50 美元。各来源及不同时点的数据有所出入。"
+   },
+   "src": [
+    "cnbcrally",
+    "bcrally"
    ]
   }
  ],
