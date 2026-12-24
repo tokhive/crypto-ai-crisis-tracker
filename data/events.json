@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -732,6 +732,24 @@
   "bcrally": {
    "name": "Bitcoin.com News",
    "url": "https://news.bitcoin.com/market-updates/anthropics-claude-ignites-bitcoin-and-zcash-rally-with-quantum-research/"
+  },
+  "houseltr": {
+   "name": "House Financial Services and Intelligence committees (letter PDF)",
+   "url": "https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf",
+   "primary": true
+  },
+  "csltr": {
+   "name": "CyberScoop",
+   "url": "https://cyberscoop.com/house-leaders-press-financial-industry-on-quantum-era-encryption/"
+  },
+  "icbaltr": {
+   "name": "ICBA",
+   "url": "https://www.icba.org/w/house-leaders-urge-transition-to-post-quantum-cryptography"
+  },
+  "mlhash": {
+   "name": "Bitcoin Development Mailing List",
+   "url": "https://mailing-list.bitcoindevs.xyz/bitcoindev/aywgyIkujouk6_zl@console/T/#t",
+   "primary": true
   }
  },
  "events": [
@@ -2264,6 +2282,47 @@
    "src": [
     "cnbcrally",
     "bcrally"
+   ]
+  },
+  {
+   "id": "house-fin-letter-1222",
+   "d": "2026-12-22",
+   "cat": "gov",
+   "st": "ok",
+   "title": {
+    "en": "House Financial Services and Intelligence committee leaders urge banks to \"immediately transition\" to post-quantum cryptography",
+    "zh": "众议院金融服务委员会和情报委员会领导人敦促金融机构\"立即过渡\"到后量子密码"
+   },
+   "text": {
+    "en": "In a letter dated Dec 22, the chairs and ranking members of the two committees (Rick Crawford, Jim Himes, French Hill and Maxine Waters) told financial institutions to \"immediately transition to post-quantum cryptography\" and called for a \"cryptographic sprint\". The letter says frontier AI capability in \"cybersecurity and mathematics has accelerated in ways that were unthinkable just last year\" and warns of criminal groups using \"open-weight models\". It was copied to 48 trade groups, including the American Bankers Association, SWIFT and the Blockchain Association, calls the shift a \"no-fail mission\" and sets no deadline.",
+    "zh": "在一封日期为 12 月 22 日的信中，两个委员会的主席和首席少数党成员（Rick Crawford、Jim Himes、French Hill 和 Maxine Waters）要求金融机构\"立即过渡到后量子密码\"，并呼吁开展一场\"密码冲刺\"。信中称，前沿 AI 在\"网络安全和数学领域的能力以一年前无法想象的方式加速\"，并警告犯罪组织会利用\"开放权重模型\"。该信抄送 48 个行业团体，包括美国银行家协会、SWIFT 和区块链协会，称这次转型是一项\"不容失败的任务\"，但未设定期限。"
+   },
+   "src": [
+    "houseltr",
+    "csltr",
+    "icbaltr"
+   ]
+  },
+  {
+   "id": "hashstone-ml-1223",
+   "d": "2026-12-23",
+   "cat": "dev",
+   "st": "ok",
+   "t": {
+    "en": "00:36 UTC",
+    "zh": "00:36 UTC"
+   },
+   "title": {
+    "en": "Hashstone working group sends draft BIPs and Bitcoin Core reference code to the developer mailing list",
+    "zh": "Hashstone 工作组向比特币开发者邮件列表提交 BIP 草案和 Bitcoin Core 参考代码"
+   },
+   "text": {
+    "en": "Brandon Black, writing for a working group with Eric Voskuil and James O'Beirne, posted Hashstone to the Bitcoin Development Mailing List with two draft BIPs (P-521 Schnorr signatures and a new tapscript version 0xc2) and a reference patch for Bitcoin Core. The new script version would allow 6,000-byte stack items and verify both SHRINCS and P-521 signatures in P2MR and P2TR outputs. The authors say P-521 verification costs about five times as much as secp256k1 and could raise worst-case block validation time by 20–50%. After waxwing (AdamISZ) questioned the choice of SHAKE256 as the hash function, Black replied that the P-521 part is a placeholder for testing and the spec is still expected to change.",
+    "zh": "Brandon Black 代表与 Eric Voskuil、James O'Beirne 组成的工作组，在比特币开发者邮件列表上发布了 Hashstone，附有两份 BIP 草案（P-521 Schnorr 签名和新的 tapscript 版本 0xc2）以及一个 Bitcoin Core 参考补丁。新脚本版本将允许 6,000 字节的栈元素，并在 P2MR 和 P2TR 输出中验证 SHRINCS 和 P-521 签名。作者称 P-521 验证的开销约为 secp256k1 的五倍，可能使最坏情况下的区块验证时间增加 20–50%。waxwing（AdamISZ）对选用 SHAKE256 作为哈希函数提出质疑后，Black 回复称 P-521 部分只是用于测试的占位方案，规范预计仍会修改。"
+   },
+   "src": [
+    "mlhash",
+    "dbhash"
    ]
   }
  ],
