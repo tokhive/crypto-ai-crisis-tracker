@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -750,6 +750,18 @@
    "name": "Bitcoin Development Mailing List",
    "url": "https://mailing-list.bitcoindevs.xyz/bitcoindev/aywgyIkujouk6_zl@console/T/#t",
    "primary": true
+  },
+  "cncb92": {
+   "name": "crypto.news",
+   "url": "https://crypto.news/coinbase-says-92-of-its-bitcoin-holdings-are-now-quantum-resistant/"
+  },
+  "ccrh": {
+   "name": "ChainCatcher",
+   "url": "https://www.chaincatcher.com/en/article/2314894"
+  },
+  "blkrh": {
+   "name": "Blockonomi",
+   "url": "https://blockonomi.com/robinhood-sets-march-2027-deadline-for-bitcoin-quantum-security/"
   }
  },
  "events": [
@@ -2248,6 +2260,23 @@
    ]
   },
   {
+   "id": "coinbase-custody-1221",
+   "d": "2026-12-21",
+   "cat": "corp",
+   "st": "rep",
+   "title": {
+    "en": "Coinbase says 92% of the bitcoin it stores now sits at addresses with unexposed keys",
+    "zh": "Coinbase 称其存管的比特币已有 92% 位于未暴露公钥的地址"
+   },
+   "text": {
+    "en": "In a post on X, Coinbase CISO Jeff Lunglhofer said 92% of the bitcoin stored on Coinbase is \"resistant to quantum and other known cryptographic attacks\" and that all of its BTC cold wallets now use single-use keys, according to crypto.news. Across all assets the figure is 76%, below an 85% target for February; Coinbase expects to finish the remaining bitcoin migrations by January 19, 2027, and to start on ether, USDC and other tokens on January 6. This protection comes from keeping public keys hidden until coins are spent, not from a change to Bitcoin's protocol.",
+    "zh": "据 crypto.news 报道，Coinbase 首席信息安全官 Jeff Lunglhofer 在 X 上发文称，Coinbase 存管的比特币中有 92%\"能够抵御量子及其他已知密码攻击\"，其全部 BTC 冷钱包现已使用一次性密钥。就全部资产而言，这一比例为 76%，低于 2 月份 85% 的目标；Coinbase 预计在 2027 年 1 月 19 日前完成剩余比特币的迁移，并于 1 月 6 日开始迁移以太币、USDC 及其他代币。这种保护来自在币被花费前隐藏公钥，而不是比特币协议本身的改变。"
+   },
+   "src": [
+    "cncb92"
+   ]
+  },
+  {
    "id": "anth-crypto-notes-1222",
    "d": "2026-12-22",
    "cat": "lab",
@@ -2301,6 +2330,24 @@
     "houseltr",
     "csltr",
     "icbaltr"
+   ]
+  },
+  {
+   "id": "robinhood-pq-1222",
+   "d": "2026-12-22",
+   "cat": "corp",
+   "st": "rep",
+   "title": {
+    "en": "Robinhood plans to move customer BTC and ETH to unexposed-key addresses by end of March 2027",
+    "zh": "Robinhood 计划在 2027 年 3 月底前将客户的 BTC 和 ETH 转入未暴露公钥的地址"
+   },
+   "text": {
+    "en": "Robinhood Crypto said on X that it will move customer bitcoin and ether to addresses whose public keys have not been revealed before the end of the first quarter of 2027, and expects all assets on its platform to be quantum-resistant by the end of 2027, depending on each blockchain's own upgrades, according to ChainCatcher and Blockonomi. It plans to move internal systems to larger-parameter versions of current algorithms by March 2027, then to post-quantum algorithms once the industry agrees on them, and cited the NSA's December 2 advisory.",
+    "zh": "据 ChainCatcher 和 Blockonomi 报道，Robinhood Crypto 在 X 上表示，将在 2027 年第一季度末前把客户的比特币和以太币转入从未暴露公钥的地址，并预计到 2027 年底平台上所有资产都具备抗量子能力，但这取决于各条区块链自身的升级。公司计划在 2027 年 3 月前将内部系统改用现有算法的更大参数版本，待业界就后量子算法达成共识后再进一步迁移，并援引了 NSA 12 月 2 日的公告。"
+   },
+   "src": [
+    "ccrh",
+    "blkrh"
    ]
   },
   {
