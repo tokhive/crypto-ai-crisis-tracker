@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "status": {
   "lvl": {
    "en": "Elevated",
@@ -762,6 +762,27 @@
   "blkrh": {
    "name": "Blockonomi",
    "url": "https://blockonomi.com/robinhood-sets-march-2027-deadline-for-bitcoin-quantum-security/"
+  },
+  "pqupd": {
+   "name": {
+    "en": "Ethereum Foundation (pq.ethereum.org updates)",
+    "zh": "以太坊基金会（pq.ethereum.org 动态）"
+   },
+   "url": "https://pq.ethereum.org/updates/",
+   "primary": true
+  },
+  "eip8560": {
+   "name": "EIP-8560",
+   "url": "https://eips.ethereum.org/EIPS/eip-8560",
+   "primary": true
+  },
+  "ctorbit": {
+   "name": "Cointelegraph",
+   "url": "https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade"
+  },
+  "kcorbit": {
+   "name": "KuCoin",
+   "url": "https://www.kucoin.com/blog/ethereum-pq-orbit-izar-upgrade"
   }
  },
  "events": [
@@ -2348,6 +2369,27 @@
    "src": [
     "ccrh",
     "blkrh"
+   ]
+  },
+  {
+   "id": "eth-izar-pqorbit-1222",
+   "d": "2026-12-22",
+   "cat": "dev",
+   "st": "ok",
+   "key": 1,
+   "title": {
+    "en": "Ethereum core developers pick PQ Orbit as the lead change for the Izar upgrade and confirm a pause on attester slashings",
+    "zh": "以太坊核心开发者选定 PQ Orbit 作为 Izar 升级的核心变更，并确认暂停证明者罚没"
+   },
+   "text": {
+    "en": "On All Core Devs Consensus call #194, developers made PQ Orbit (EIP-8558), which replaces validators' BLS signatures with hash-based leanXMSS signatures, the lead change for Izar, the planned post-quantum consensus fork; Izar is to be staged in two upgrades, the first halting key registrations. The call also confirmed EIP-8560, which treats blocks containing attester slashings as invalid until Izar because a recovered BLS aggregate key could be used to slash many validators at once; the EIP entered Last Call on Dec 23 and lists Jan 7, 2027 as its start on mainnet. Izar has no mainnet date and its final parameters remain open; reports say several client teams called a Q1 2027 target unrealistic and suggested late April or early May.",
+    "zh": "在第 194 次全体核心开发者共识层会议上，开发者将 PQ Orbit（EIP-8558）定为 Izar 的核心变更。PQ Orbit 会把验证者的 BLS 签名换成基于哈希的 leanXMSS 签名，Izar 则是计划中的后量子共识层分叉；Izar 将分两次升级进行，第一次先停止处理密钥注册。会议还确认了 EIP-8560：在 Izar 之前，包含证明者罚没的区块一律视为无效，原因是一旦恢复出 BLS 聚合密钥，就可能借此同时罚没大量验证者；该 EIP 于 12 月 23 日进入 Last Call，所列主网生效时间为 2027 年 1 月 7 日。Izar 尚无主网日期，最终参数也未确定；据报道，多个客户端团队认为 2027 年第一季度的目标不现实，建议改为 4 月底或 5 月初。"
+   },
+   "src": [
+    "pqupd",
+    "eip8560",
+    "ctorbit",
+    "kcorbit"
    ]
   },
   {
